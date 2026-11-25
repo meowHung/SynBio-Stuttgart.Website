@@ -1,0 +1,6 @@
+# macOS and Python clutter
+.DS_Store
+__pycache__/
+
+# the SMTP password never goes into git (it is not in this folder; this is a guard)
+mail-config*.php
