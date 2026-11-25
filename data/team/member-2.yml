@@ -1,0 +1,9 @@
+name: '[Name]'
+slug: member-2
+programme: '[Study programme]'
+areas:
+- lab
+- funding
+photo: null
+consent: false
+order: 4

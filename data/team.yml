@@ -18,24 +18,7 @@ areas:                       # from "What we do" (about.html); the team's real s
 roles:                       # [GAP: confirm the two project leads and their names]
   lead:       { name: Project lead,      icon: lead }
 
-members:                     # project leads first: they also open the About preview and the brobiotics* team
-  - { name: "[Name]", slug: lead-1, programme: "[Study programme]", roles: [lead], areas: [], photo: null, consent: false }
-  - { name: "[Name]", slug: lead-2, programme: "[Study programme]", roles: [lead], areas: [], photo: null, consent: false }
-  - { name: "[Name]", slug: member-1, programme: "[Study programme]", areas: [outreach], photo: null, consent: false }
-  - { name: "[Name]", slug: member-2, programme: "[Study programme]", areas: [lab, funding], photo: null, consent: false }
-  - { name: "[Name]", slug: member-3, programme: "[Study programme]", areas: [funding, design], photo: null, consent: false }
-  - { name: "[Name]", slug: member-4, programme: "[Study programme]", areas: [modeling], photo: null, consent: false }
-  - { name: "[Name]", slug: member-5, programme: "[Study programme]", areas: [lab, modeling], photo: null, consent: false }
-  - { name: "[Name]", slug: member-6, programme: "[Study programme]", areas: [modeling, outreach, design], photo: null, consent: false }
-  - { name: "[Name]", slug: member-7, programme: "[Study programme]", areas: [outreach], photo: null, consent: false }
-  - { name: "[Name]", slug: member-8, programme: "[Study programme]", areas: [modeling, funding], photo: null, consent: false }
-  - { name: "[Name]", slug: member-9, programme: "[Study programme]", areas: [modeling, interviews], photo: null, consent: false }
-  - { name: "[Name]", slug: member-10, programme: "[Study programme]", areas: [modeling], photo: null, consent: false }
-  - { name: "[Name]", slug: member-11, programme: "[Study programme]", areas: [outreach, interviews, design], photo: null, consent: false }
-  - { name: "[Name]", slug: member-12, programme: "[Study programme]", areas: [lab, outreach], photo: null, consent: false }
-  - { name: "[Name]", slug: member-13, programme: "[Study programme]", areas: [lab, interviews, design], photo: null, consent: false }
-  - { name: "[Name]", slug: member-14, programme: "[Study programme]", areas: [funding], photo: null, consent: false }
-  - { name: "[Name]", slug: member-15, programme: "[Study programme]", areas: [funding, outreach, interviews], photo: null, consent: false }
+# members: one file per person in data/team/<slug>.yml, sorted by `order` (project leads first: they also open the About preview and the brobiotics* team)
 
 advisors:                    # [GAP: names and roles of the current advisors]
   - { name: "[Advisor]", role: "[Role]" }

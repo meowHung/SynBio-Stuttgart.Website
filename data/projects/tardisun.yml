@@ -1,0 +1,23 @@
+slug: tardisun
+year: 2021
+name: TardiSun
+summary: Using Dsup, the DNA-protecting protein of tardigrades, as UV protection for cells and UV-sensitive surfaces.
+statement: A tardigrade protein as protection against UV light.
+field: Health and materials
+organism: E. coli (expression), HeLa cells (tests)
+medal: Silver
+awards: []
+members: 10 students
+wiki: https://2021.igem.org/Team:Stuttgart
+archive: null
+logo: { file: tardisun.png, width: 354, height: 355, alt: "TardiSun logo: a tardigrade inside a red and blue DNA ring with yellow sun rays" }
+palette: { ground: "#171F30", a: "#B39A37", b: "#BC4945", c: "#5F84BF" }
+game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
+  id: dsup-shield
+  title: Dsup Shield
+  how: "UV rays come from four sides towards the tardigrade. Turn the Dsup shield towards each ray before it arrives. Every blocked ray counts, every hit costs one of three lives."
+  controls: "Arrow keys turn the shield; on touch, swipe or tap the side"
+sources:
+  - { label: "Medal confirmed by the team (2026-11-17)", url: null }
+  - { label: "iGEM wiki 2021 (Team, Description, Contribution pages, read via search index)", url: "https://2021.igem.org/Team:Stuttgart" }
+order: 4

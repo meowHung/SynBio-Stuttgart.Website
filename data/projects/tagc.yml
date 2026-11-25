@@ -1,0 +1,24 @@
+slug: tagc
+year: 2018
+name: The Anti-Germ Coating
+short: TAGC
+summary: A bio-based antimicrobial surface coating from chitosan linked to the antimicrobial compounds nisin and rhamnolipid.
+statement: An antimicrobial surface coating from biological building blocks.
+field: Health and materials
+organism: Escherichia coli, Pseudomonas putida
+medal: Gold
+awards: []
+members: "[GAP: number of members]"
+wiki: https://2018.igem.org/Team:Stuttgart
+archive: "https://web.archive.org/web/20240811020401/https://2018.igem.org/Team:Stuttgart"
+logo: { file: tagc.png, width: 640, height: 132, alt: "TAGC logo: the letters T, A, G, C, with a red octagon on the G" }
+palette: { ground: "#251D1C", a: "#DC7D71", b: "#BC4A3F", c: "#8A817F" }
+game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
+  id: coat
+  title: Coat
+  how: "The coating starts in the top-left corner. Each move gives it a new colour, and it takes over every neighbouring patch of that colour. Cover the whole surface within 16 moves to reach the next one."
+  controls: "Keys 1 to 4 choose a colour, or arrows and Space; on touch, tap a colour or a patch"
+sources:
+  - { label: "iGEM wiki 2018 (home, Description)", url: "https://2018.igem.org/Team:Stuttgart/Description" }
+  - { label: "University of Stuttgart press release 101/18: gold medal in Boston", url: "https://www.uni-stuttgart.de/en/university/news/all/University-of-Stuttgart-team-wins-gold-medal-in-Boston/" }
+order: 7

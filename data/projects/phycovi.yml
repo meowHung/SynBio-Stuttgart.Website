@@ -1,0 +1,24 @@
+slug: phycovi
+year: 2019
+name: PhyCoVi
+summary: Faster protein production in the fast-growing bacterium Vibrio natriegens, fed by algae that grow from salt water, CO₂ and light.
+statement: Proteins out of air and sun.
+field: Foundational research and sustainability
+organism: Vibrio natriegens, phototrophic algae
+medal: Bronze
+awards: ["Prize for the most innovative reactor, bioreactor competition of the Netzwerk Bioverfahrenstechnik (Bioprocess Engineering Network), 2019, not an iGEM award"]
+members: "[GAP: number of members]"
+wiki: https://2019.igem.org/Team:Stuttgart
+archive: "https://web.archive.org/web/20240217150009/https://2019.igem.org/Team:Stuttgart"
+logo: { file: phycovi.png, width: 309, height: 117, alt: "PhyCoVi logo: a network of blue and green nodes next to the word PhyCoVi" }
+palette: { ground: "#062426", a: "#72AD65", b: "#1577C8", c: "#3E9674" }
+game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
+  id: bloom
+  title: Bloom
+  how: "A chain of Vibrio cells collects light and CO₂ from the algae culture and grows with every particle. It speeds up as it grows. Hitting the wall or the chain itself ends the round."
+  controls: "Arrow keys steer; on touch, swipe, or tap beside the head to turn that way"
+sources:
+  - { label: "Medal confirmed by the team (2026-11-17)", url: null }
+  - { label: "iGEM wiki 2019 (Description)", url: "https://2019.igem.org/Team:Stuttgart/Description" }
+  - { label: "University of Stuttgart: prize for the most innovative reactor", url: "https://www.uni-stuttgart.de/en/university/news/all/Students-of-the-iGEM-Team-win-the-prize-for-the-most-innovative-reactor/" }
+order: 6

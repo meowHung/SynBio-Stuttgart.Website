@@ -1,0 +1,24 @@
+slug: lutp
+year: 2017
+name: Light up the Pipe
+short: LUTP
+summary: A biological drain cleaner, E. coli that secretes enzymes against hair and fat and signals its work with a rose scent.
+statement: A biological drain cleaner instead of corrosive chemicals.
+field: Environment and household
+organism: Escherichia coli
+medal: Bronze
+awards: [First iGEM team of the University of Stuttgart]
+members: "[GAP: number of members]"
+wiki: https://2017.igem.org/Team:Stuttgart
+archive: "https://web.archive.org/web/20240811111321/https://2017.igem.org/Team:Stuttgart"
+logo: { file: lutp.png, width: 640, height: 640, alt: "Light up the Pipe logo: yellow lettering on dark blue pipes with yellow clamps" }
+palette: { ground: "#151F30", a: "#BD9536", b: "#4C73BA", c: "#B27423" }
+game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
+  id: unclog
+  title: Unclog
+  how: Turn the pipe pieces so the enzymes can flow from the inlet on the left to the outlet on the right before the fat plug closes the drain. Every cleared drain brings the next one, with less time.
+  controls: Arrow keys move, Space turns the piece; on touch, tap a piece to turn it
+sources:
+  - { label: "iGEM wiki 2017 (home, Description)", url: "https://2017.igem.org/Team:Stuttgart/Description" }
+  - { label: "iGEM wiki 2017 (Demonstrate: bronze requirements)", url: "https://2017.igem.org/Team:Stuttgart/Demonstrate" }
+order: 8

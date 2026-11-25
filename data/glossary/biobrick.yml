@@ -1,0 +1,7 @@
+slug: biobrick
+en: BioBrick (standard biological part)
+de: BioBrick (biologisches Standardbauteil)
+match: [standard biological parts, BioBrick, BioBricks]
+en_text: A DNA sequence with a defined function and standard ends, so that parts can be combined like building blocks.
+de_text: Eine DNA-Sequenz mit festgelegter Funktion und genormten Enden, sodass sich Teile wie Bausteine kombinieren lassen.
+order: 4

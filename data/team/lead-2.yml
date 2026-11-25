@@ -1,0 +1,9 @@
+name: '[Name]'
+slug: lead-2
+programme: '[Study programme]'
+roles:
+- lead
+areas: []
+photo: null
+consent: false
+order: 2

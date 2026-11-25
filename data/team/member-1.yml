@@ -1,0 +1,8 @@
+name: '[Name]'
+slug: member-1
+programme: '[Study programme]'
+areas:
+- outreach
+photo: null
+consent: false
+order: 3
