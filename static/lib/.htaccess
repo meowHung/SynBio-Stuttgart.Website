@@ -1,0 +1,2 @@
+# Library code is only included by send-mail.php, never opened directly
+Require all denied

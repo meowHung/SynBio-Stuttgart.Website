@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """The automatic part of docs/REVIEW.md, run over the built pages.
 
-    python3 tools/check.py [path/to/send-mail.php]
+    python3 tools/check.py [path/to/send-mail.php]      (default: static/send-mail.php)
 
-Checks every page in dist/ and the stylesheet. Prints one line per finding and
+Checks every page in dist/ and the stylesheet, and that the archived wikis in
+dist/ are byte-identical to tools/archives.sha256 (TECH §6). Prints one line per finding and
 a summary; exit code 1 if anything that must not ship was found. Gap markers
 are counted, not failed (the mockup shows them on purpose). Standard library only.
 """
+import hashlib
 import html
 import re
 import sys
@@ -16,6 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent   # the repository root
 SITE = ROOT / "dist"
 CSS = SITE / "assets" / "site.css"
+ARCHIVES = re.compile(r"^projects/(aralex|dentozym|brobiotics_old)/")   # the archived iGEM wikis (TECH §6)
 
 BANNED = re.compile(r"\b(empower\w*|unlock\w*|seamless\w*|leverag\w*|harness\w*|cutting-edge|innovative|next-generation|"
                     r"state-of-the-art|game-changing|world-class|ultra-sensitive|journey|passionate|revolutioni[sz]\w*|supercharg\w*|unleash\w*)\b", re.I)
@@ -50,7 +53,8 @@ def form_contract(php):
 
 
 def check_pages(contract):
-    pages = sorted(SITE.rglob("*.html"))
+    # our pages only: the archived wikis are other teams' sites, kept as they are
+    pages = sorted(p for p in SITE.rglob("*.html") if not ARCHIVES.match(p.relative_to(SITE).as_posix()))
     for page in pages:
         rel = str(page.relative_to(SITE))
         doc = page.read_text(encoding="utf-8")
@@ -99,8 +103,6 @@ def check_pages(contract):
                     add(rel, f"anchor #{frag} missing")
                 continue
             target = (page.parent / path).resolve()
-            if re.search(r"/projects/(aralex|dentozym|brobiotics_old)/", str(target)):
-                continue                                       # archived wikis: not copied into the mockup
             if not target.exists():
                 add(rel, f"broken link {href}")
             elif frag and target.suffix == ".html" and f'id="{frag}"' not in target.read_text(encoding="utf-8"):
@@ -179,12 +181,33 @@ def check_lettering():
             add("lettering", f"missing font file {url}")
 
 
+def check_archives():
+    """Every file of the archived wikis in dist/ matches tools/archives.sha256, and
+    no file is missing or added (an accidental edit must not ship)."""
+    manifest = ROOT / "tools" / "archives.sha256"
+    if not manifest.exists():
+        add("archives", "tools/archives.sha256 is missing")
+        return
+    want = dict(reversed(line.split("  ", 1)) for line in manifest.read_text(encoding="utf-8").splitlines() if line)
+    have = {p.relative_to(SITE).as_posix() for p in SITE.rglob("*") if p.is_file() and ARCHIVES.match(p.relative_to(SITE).as_posix())
+            and p.name != ".DS_Store"}
+    for rel in sorted(set(want) - have):
+        add("archives", f"missing {rel}")
+    for rel in sorted(have - set(want)):
+        add("archives", f"not in the manifest: {rel}")
+    for rel in sorted(have & set(want)):
+        if hashlib.sha256((SITE / rel).read_bytes()).hexdigest() != want[rel]:
+            add("archives", f"changed: {rel}")
+
+
 def main():
-    php = sys.argv[1] if len(sys.argv) > 1 else None
+    default = ROOT / "static" / "send-mail.php"
+    php = sys.argv[1] if len(sys.argv) > 1 else (str(default) if default.exists() else None)
     contract = form_contract(php) if php else None
     pages = check_pages(contract)
     check_css()
     check_lettering()
+    check_archives()
     for f in findings:
         print(f)
     print(f"\n{len(pages)} pages, {len(findings)} findings")
