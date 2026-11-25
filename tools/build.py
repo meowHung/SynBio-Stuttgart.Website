@@ -26,6 +26,8 @@ import render as r  # noqa: E402  (Build B's generator, unchanged)
 ROOT = HERE.parent          # the repository root
 SRC = ROOT                  # sources live at the root (TECH.md §2)
 SITE = ROOT / "dist"        # output, git-ignored; never written into the sources
+STATIC = ROOT / "static"    # copied to dist/ byte for byte (TECH.md §6)
+ARCHIVES = re.compile(r"^projects/(aralex|dentozym|brobiotics_old)/")
 
 r.ROOT, r.CONTENT, r.DATA, r.TEMPLATES = SITE, SRC / "content", SRC / "data", SRC / "templates"
 esc, fill, front_matter, read_yaml = r.esc, r.fill, r.front_matter, r.read_yaml
@@ -792,6 +794,22 @@ def rim_tokens(projects):
     return "\n".join(out) + "\n"
 
 
+def copy_static():
+    """static/ goes to dist/ byte for byte (TECH.md §6): the archived wikis,
+    send-mail.php with PHPMailer, .htaccess, robots.txt. Never parsed, and never
+    allowed to overwrite a generated file."""
+    if not STATIC.exists():
+        return
+    for src in sorted(STATIC.rglob("*")):
+        if src.is_dir() or src.name == ".DS_Store":
+            continue
+        dest = SITE / src.relative_to(STATIC)
+        if dest.exists():
+            raise SystemExit(f"static/{src.relative_to(STATIC).as_posix()} would overwrite a generated file")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+
+
 # ---------------------------------------------------------------------------
 # the overview of all pages (overview.html at the root, git-ignored)
 # ---------------------------------------------------------------------------
@@ -890,7 +908,8 @@ def main():
     for i, p in enumerate(projects):
         render_project(site, p, projects[i - 1] if i else None, projects[i + 1] if i + 1 < len(projects) else None, partials)
     render_overview(projects)
-    pages = sorted(str(p.relative_to(SITE)) for p in SITE.rglob("*.html"))
+    copy_static()
+    pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html") if not ARCHIVES.match(p.relative_to(SITE).as_posix()))
     print(f"{len(pages)} pages in dist/:", ", ".join(pages))
 
 

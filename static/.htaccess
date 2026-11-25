@@ -1,0 +1,35 @@
+# keep the SMTP settings unreachable (unchanged)
+<FilesMatch "^mail-config.*\.php$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+# never serve dot-files (.git, .gitignore, .DS_Store); .well-known stays reachable (certificates).
+# Round 15: the old site exposed /.git (docs/FIX-git-exposure.md)
+RedirectMatch 404 "/\.(?!well-known(/|$))"
+
+RewriteEngine On
+
+# archived wikis: served exactly as they are, no rewriting
+RewriteRule ^projects/(aralex|dentozym|brobiotics_old)/.+ - [L]
+
+# old Build A addresses → new ones (301)
+RewriteRule ^projects/LOTP/index_LOTP\.html$          /projects/lutp       [R=301,L]
+RewriteRule ^projects/TAGC/index_TAGC\.html$          /projects/tagc       [R=301,L]
+RewriteRule ^projects/PhyCoVi/index_PhyCoVi\.html$    /projects/phycovi    [R=301,L]
+RewriteRule ^projects/lac-man/index_lac-man\.html$    /projects/lac-man    [R=301,L]
+RewriteRule ^projects/tardisun/index_tardisun\.html$  /projects/tardisun   [R=301,L]
+RewriteRule ^projects/brobiotics/index_brobiotics\.html$ /projects/brobiotics [R=301,L]
+RewriteRule ^sponsor(\.html)?$                       /contributors        [R=301,L]
+
+# /page.html → /page (301), but never for the PHP handler or the archives
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
+RewriteCond %{REQUEST_URI} !^/projects/(aralex|dentozym|brobiotics_old)/
+RewriteRule ^ /%1 [R=301,L]
+
+# /page → page.html, also where a directory of the same name exists (/projects/aralex)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
