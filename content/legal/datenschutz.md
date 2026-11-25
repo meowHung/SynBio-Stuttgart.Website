@@ -4,7 +4,7 @@ title: Privacy policy – SynBioTeam Stuttgart
 description: Privacy policy of the SynBio Team website.
 statement: Privacy policy
 updated: "Last updated: November 2026"
-note: "[VERIFY: text unchanged from the current site. Review before going live: section 5 names the work-in-progress notice, which is gone (the colour-theme choice is still stored); section 6 lists birthday and registration number, which the Join form no longer asks for; team names and photos on the team page and the editing service for the news (Pages CMS) are not covered; section 6 still names the \"Sponsoring form\", and the team cannot accept sponsoring.]"
+note: "[VERIFY: text from the current site; only section 6 was updated for the new forms (2026-11-25: no birthday or registration number; the contributor form). Review before going live, section 6 included: section 5 names the work-in-progress notice, which is gone (the colour-theme choice is still stored); team names and photos on the team page and the editing service for the news (Pages CMS) are not covered.]"
 ---
 
 ## 1. Who is responsible {Responsible}
@@ -49,10 +49,10 @@ If you close the “Work in Progress” notice or change the colour theme, the w
 If you contact us by email or through one of the forms on this website, we process the data you send us only to answer your request. This is:
 
 - Contact form: your name, email address, subject and message,
-- Application form (“Join the team”): your first and last name, birthday, study programme and term, email address, registration number, your motivation and, if you add one, an uploaded file,
-- Sponsoring form: your first and last name, company or organisation, email address, your message and, if you give them, your phone number, website and an uploaded file.
+- Application form (“Join the team”): your first and last name, study programme and semester, email address, your motivation and, if you add one, an uploaded file,
+- Contributor form (“Become a contributor”): your first and last name, company or organisation, email address, your message and, if you give them, your phone number, website and an uploaded file.
 
-Form entries are forwarded by our web server as an email to our team mailbox; they are not stored on the website. You also receive a short confirmation email at the address you entered; it contains none of your entries. To protect the forms against spam, the server keeps a pseudonymised (hashed) form of your IP address for one hour and then deletes it. To let you correct your email address after sending, your browser keeps your text entries (not uploaded files) in its session storage until you close the browser tab; this data stays on your device. The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or to joining or sponsoring the team, and Art. 6(1)(f) GDPR otherwise; our legitimate interest is responding to the enquiries sent to us. We delete your data once your request has been fully dealt with – application data at the latest when the selection for the team is complete – unless legal retention periods require us to keep it.
+Form entries are forwarded by our web server as an email to our team mailbox; they are not stored on the website. You also receive a short confirmation email at the address you entered; it contains none of your entries. To protect the forms against spam, the server keeps a pseudonymised (hashed) form of your IP address for one hour and then deletes it. To let you correct your email address after sending, your browser keeps your text entries (not uploaded files) in its session storage until you close the browser tab; this data stays on your device. The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or to joining or contributing to the team, and Art. 6(1)(f) GDPR otherwise; our legitimate interest is responding to the enquiries sent to us. We delete your data once your request has been fully dealt with – application data at the latest when the selection for the team is complete – unless legal retention periods require us to keep it.
 
 ## 7. Links to other websites {Links}
 

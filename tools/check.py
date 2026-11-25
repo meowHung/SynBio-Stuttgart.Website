@@ -54,11 +54,11 @@ def visible_text(doc):
 
 
 def form_contract(php):
-    """{form: [field names]} from send-mail.php's $FORMS, read as text."""
+    """{form: (page, [field names])} from send-mail.php's $FORMS, read as text."""
     text = Path(php).read_text(encoding="utf-8")
     out = {}
-    for name, block in re.findall(r"'(\w+)'\s*=>\s*\[\s*'page'.*?'fields'\s*=>\s*\[(.*?)\]\s*,\s*\]", text, re.S):
-        out[name] = re.findall(r"'(\w+)'\s*=>\s*\[", block)
+    for name, page, block in re.findall(r"'(\w+)'\s*=>\s*\[\s*'page'\s*=>\s*'([^']+)'.*?'fields'\s*=>\s*\[(.*?)\]\s*,\s*\]", text, re.S):
+        out[name] = (page, re.findall(r"'(\w+)'\s*=>\s*\[", block))
     return out
 
 
@@ -147,10 +147,14 @@ def check_pages(contract):
                 add(rel, f"{fid}: honeypot website_url missing")
             if 'action="send-mail.php"' not in form or 'method="post"' not in form:
                 add(rel, f"{fid}: action or method wrong")
-            if contract and fid in contract:
-                want = [n for n in contract[fid] if not (fid == "join" and n in ("birthday", "registration_number"))]
+            if contract and fid not in contract:
+                add(rel, f"{fid}: send-mail.php has no form of that name")
+            elif contract:
+                back, want = contract[fid]
                 if names != want:
                     add(rel, f"{fid}: fields {names} != send-mail.php {want}")
+                if back != rel:                                # where send-mail.php sends the visitor back on an error
+                    add(rel, f"{fid}: send-mail.php returns to {back}, the form is on {rel}")
     return pages
 
 
@@ -257,7 +261,7 @@ def main():
     print(f"\n{len(pages)} pages, {len(findings)} findings")
     print("gap and verify markers per page: " + ", ".join(f"{p} {n}" for p, n in sorted(gaps.items()) if n))
     if contract:
-        print("send-mail.php fields: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in contract.items()))
+        print("send-mail.php fields: " + "; ".join(f"{k} ({page}): {', '.join(v)}" for k, (page, v) in contract.items()))
     sys.exit(1 if findings else 0)
 
 

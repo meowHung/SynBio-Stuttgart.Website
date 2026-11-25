@@ -38,4 +38,5 @@ forms:                                               # texts around every form (
   remove_file: Remove the selected file
   trap: Leave this field empty
   error: "Sorry, the message could not be sent. Please try again later or email us at {email}."
-  mockup_note: "[Mockup: sending is not connected]"
+  sending: "Sending…"                                   # the button while assets/form.js sends
+  too_big: "This file is too large. Please choose a file of at most 10 MB."   # = send-mail.php MAX_UPLOAD

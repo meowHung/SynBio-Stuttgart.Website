@@ -145,8 +145,9 @@ def member_cards(members, team, base="", indent="        "):
 
 
 def form_html(spec, site, indent="        "):
-    """A form whose fields match send-mail.php (docs/CONTENT.md §8). Not
-    connected in the mockup: it says so beside the button."""
+    """A form whose fields match send-mail.php (docs/CONTENT.md §8; check.py compares
+    them). assets/form.js sends it in the background; without JavaScript it is a
+    normal form post and send-mail.php redirects."""
     f = site["forms"]
     fid = spec["form"]
     rows = []
@@ -169,17 +170,17 @@ def form_html(spec, site, indent="        "):
             control = f'<input id="{iid}" name="{name}" type="{esc(fld["type"])}"{mx}{auto}{mode}{req}{desc}>'
         wide = " field--wide" if fld["type"] in ("textarea", "file") else ""
         rows.append(f'{indent}  <div class="field{wide}"><label for="{iid}">{esc(fld["label"])}{opt}</label>{control}{hint}</div>')
-    enctype = ' enctype="multipart/form-data" data-max-upload="10485760"' if spec.get("upload") else ""
+    enctype = (f' enctype="multipart/form-data" data-max-upload="10485760" data-too-big="{esc(f["too_big"])}"'
+               if spec.get("upload") else "")
     error = esc(f["error"]).replace("{email}", f'<a href="mailto:{esc(site["email"])}">{esc(site["email"])}</a>')
     return (
-        f'{indent}<form class="form js-mail-form" id="{fid}Form" action="send-mail.php" method="post"{enctype} onsubmit="return false">\n'
+        f'{indent}<form class="form js-mail-form" id="{fid}Form" action="send-mail.php" method="post"{enctype} data-sending="{esc(f["sending"])}">\n'
         f'{indent}  <input type="hidden" name="form" value="{fid}">\n'
         f'{indent}  <p class="form-notice" hidden>{esc(spec["notice"])}</p>\n'
         + "\n".join(rows) + "\n"
         f'{indent}  <div class="trap" aria-hidden="true"><label>{esc(f["trap"])} '
         f'<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>\n'
-        f'{indent}  <div class="form__actions"><button class="button" type="submit">{esc(spec["button"])}</button>'
-        f'<span class="gap">{esc(f["mockup_note"])}</span></div>\n'
+        f'{indent}  <div class="form__actions"><button class="button" type="submit">{esc(spec["button"])}</button></div>\n'
         f'{indent}  <p class="form-error" id="formError" role="alert" hidden>{icon("alert")}<span>{error}</span></p>\n'
         f'{indent}</form>'
     )
