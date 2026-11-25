@@ -1,0 +1,7 @@
+slug: and-gate
+en: AND gate
+de: UND-Gatter
+match: [AND gate]
+en_text: A logic element that gives an output only when both of its inputs are present. In brobiotics, the agent is produced only when both inflammation markers are detected.
+de_text: Ein Logikelement, das nur dann ein Ausgangssignal gibt, wenn beide Eingänge vorliegen. Bei brobiotics wird der Wirkstoff nur gebildet, wenn beide Entzündungsmarker erkannt werden.
+order: 6

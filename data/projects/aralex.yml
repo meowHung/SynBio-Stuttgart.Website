@@ -1,0 +1,26 @@
+slug: aralex
+year: 2025
+name: ARALEX
+summary: Recovering platinum-group metals from used car catalysts by bioleaching with oxalic acid from engineered Corynebacterium glutamicum.
+statement: Microbes that recover platinum metals from old car catalysts.
+field: Resources and recycling
+organism: Corynebacterium glutamicum
+medal: Gold
+awards: [Nominated for Best Measurement]
+members: 18 students, 4 supervisors
+team_names: [Alexander Hene, Noemi Reusing, Theresa Maurer, Yazan Ahmad, Nathanael Strom, Amasia Schneider Rocha, Amelie Waller, Ayleen Titus, Daniel Dorta Bechel, Daniel Ringel, Janina Strauß, Johannes Meingast, Julius Stark, Lea Wührl, Manuel Baumann, Nio Jess, Olivia Ronczka, Paul Schart]   # Build A projects.html
+supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann, Marvin Höninger]
+wiki: https://2025.igem.wiki/stuttgart/
+archive: projects/aralex/index_aralex.html
+logo: { file: aralex.png, width: 484, height: 640, alt: "ARALEX logo: a chrome bird with spread wings above the word ARALEX" }
+palette: { ground: "#1C2023", a: "#969CA3", b: "#6E757D", c: "#7E848A" }
+game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
+  id: leach
+  title: Leach
+  how: "Each acid drop dissolves a connected cluster of one metal, platinum, rhodium or palladium, and the tiles above fall down. Bigger clusters recover more metal. The round ends when the acid runs out or no cluster of two or more is left."
+  controls: "Arrow keys move, Space dissolves; on touch, tap a cluster"
+sources:
+  - { label: "iGEM wiki 2025", url: "https://2025.igem.wiki/stuttgart/" }
+  - { label: "Local wiki archive, index_aralex.html:424-494", url: null }
+  - { label: "IBVT news: Gold Medal at iGEM 2025", url: "https://www.ibvt.uni-stuttgart.de/institute/news/news/Gold-Medal-for-the-University-of-Stuttgart-Team-at-iGEM-2025/" }
+order: 2

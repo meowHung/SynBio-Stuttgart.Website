@@ -1,0 +1,28 @@
+slug: brobiotics
+year: 2027
+name: brobiotics
+current: true
+tagline: they've gut your back
+summary: An engineered E. coli Nissle 1917 that releases a therapeutic agent in the gut only when it detects two inflammation markers at once.
+statement: Smart gut bacteria against chronic inflammatory bowel disease.
+field: Health
+organism: E. coli Nissle 1917
+medal: null
+awards: []
+members: "[GAP: number of members]"
+wiki: null                       # follows when the iGEM 2027 season starts
+archive: null
+logo: { file: brobiotics.png, width: 900, height: 261, alt: "brobiotics – they’ve gut your back" }
+# mark and accent: one red, darker than the flyer's, for markers, stairs and the page accent:
+# tone a looked like TAGC's (round 6); the whole page in red (round 7). Light text on it, 4.97:1
+palette: { ground: "#2E1719", a: "#CC8A6E", b: "#BE4A40", c: "#6E9150", mark: "#B4433A", accent: "#B4433A", on_accent: "#F4F3EE", wm: 14 }
+game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
+  id: two-keys
+  title: Two Keys
+  how: Signals for two inflammation markers travel along two lanes. Press only when both reach the sensors at the same time, like the AND gate in the bacterium. A false response or a missed pair costs one of three lives.
+  controls: Space or Enter, or tap the playfield
+flyer: { file: downloads/brobiotics-flyer-de.pdf, label: Flyer for outreach events, note: "German, PDF, 0.6 MB" }
+sources:
+  - { label: "Flyer for the outreach events, German (Plakat Brobiotics Outreach-Events)", url: null }
+  - { label: "The earlier brobiotics project page of the team site", url: null }
+order: 1

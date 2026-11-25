@@ -1,0 +1,9 @@
+project: brobiotics
+type: science-day
+title: Tag der Wissenschaft
+title_en: Science Day              # [VERIFY: official English name]
+date: "[GAP: date]"
+place: "[GAP: place]"
+text: "[GAP: one or two sentences: what the team showed, for whom]"
+photo: null
+order: 3

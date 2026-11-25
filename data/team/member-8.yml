@@ -1,0 +1,9 @@
+name: '[Name]'
+slug: member-8
+programme: '[Study programme]'
+areas:
+- modeling
+- funding
+photo: null
+consent: false
+order: 10

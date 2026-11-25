@@ -1,0 +1,7 @@
+slug: chassis
+en: Chassis
+de: Chassis (Wirtsorganismus)
+match: [chassis]
+en_text: The host organism into which engineered DNA is put, for example E. coli or Vibrio natriegens.
+de_text: Der Wirtsorganismus, in den veränderte DNA eingebracht wird, zum Beispiel E. coli oder Vibrio natriegens.
+order: 10

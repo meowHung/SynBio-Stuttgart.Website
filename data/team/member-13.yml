@@ -1,0 +1,10 @@
+name: '[Name]'
+slug: member-13
+programme: '[Study programme]'
+areas:
+- lab
+- interviews
+- design
+photo: null
+consent: false
+order: 15

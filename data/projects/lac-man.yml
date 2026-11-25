@@ -1,0 +1,23 @@
+slug: lac-man
+year: 2020
+name: LAC-MAN
+summary: Laccase enzymes, immobilised on silica foam, that break down pharmaceutical residues such as diclofenac and carbamazepine in wastewater.
+statement: Enzymes that clean pharmaceuticals out of wastewater.
+field: Environment
+organism: Laccases from Trametes versicolor and Streptomyces cyaneus
+medal: Gold
+awards: []
+members: 14 students
+wiki: https://2020.igem.org/Team:Stuttgart
+archive: "https://web.archive.org/web/20240528173126/https://2020.igem.org/Team:Stuttgart"
+logo: { file: lac-man.png, width: 639, height: 640, alt: "LAC-MAN logo: a blue droplet with the word MAN between a large L and C on a pale teal hexagon" }
+palette: { ground: "#08232B", a: "#2BAAD3", b: "#017DB4", c: "#21968B" }
+game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
+  id: filter-bed
+  title: Filter Bed
+  how: "Drops fall into the treatment plant. Catch the pharmaceutical molecules, marked D for diclofenac and C for carbamazepine, with the silica-foam bar and let clean water pass. A molecule that gets through, or water held back, costs a life."
+  controls: "Left and right arrow keys move the bar; on touch, tap where the bar should go"
+sources:
+  - { label: "iGEM wiki 2020 (home, Description)", url: "https://2020.igem.org/Team:Stuttgart" }
+  - { label: "University of Stuttgart: iGEM 2020", url: "https://www.uni-stuttgart.de/en/university/news/all/igem-2020/" }
+order: 5
