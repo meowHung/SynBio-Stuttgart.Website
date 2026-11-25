@@ -1,7 +1,9 @@
 """One renderer per page (DESIGN.md §12): each reads its text from content/ and its
 facts from data/ and fills its template. Plus overview.html, the list of every page."""
 
-from .common import ROOT, SRC, esc, fill, front_matter, r, read_yaml
+import re
+
+from .common import ROOT, SITE, SRC, esc, fill, front_matter, r, read_yaml
 from .design import lettering_marks, logo_lettering
 from .parts import (contributor_items, current_of, form_html, gapify, go, icon, member_cards,
                     para, t, write)
@@ -10,6 +12,19 @@ from .parts import (contributor_items, current_of, form_html, gapify, go, icon, 
 # ---------------------------------------------------------------------------
 # pages
 # ---------------------------------------------------------------------------
+def render_404(site):
+    """B's 404 page (render.render_404) with every address written from the site root:
+    Apache serves it for any missing address at any depth (ErrorDocument 404 /404.html),
+    where relative addresses would point one folder too deep (no stylesheet, broken
+    links). So it is styled only when served; opened from disk its addresses lead nowhere."""
+    r.render_404(site, SITE)
+    page = SITE / "404.html"
+    text = page.read_text(encoding="utf-8")
+    assert "srcset=" not in text, "404.html: srcset needs rewriting too"
+    text = re.sub(r'(\s(?:href|src)=")(?![a-zA-Z][a-zA-Z0-9+.-]*:|/|#)', r"\1/", text)
+    page.write_text(text, encoding="utf-8")
+
+
 def render_home(site, projects, contributors):
     meta, _ = front_matter((r.CONTENT / "home.md").read_text(encoding="utf-8"))
     igem, _ = front_matter((r.CONTENT / "igem.md").read_text(encoding="utf-8"))

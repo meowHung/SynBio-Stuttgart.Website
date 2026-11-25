@@ -40,6 +40,13 @@ def add(page, what):
     findings.append(f"{page}: {what}")
 
 
+def target_of(page, path):
+    """The file an address on a page points to; one starting with / is read from dist/
+    (the 404 page writes its addresses from the site root, since Apache serves it at any depth)."""
+    path = unquote(path)
+    return (SITE / path.lstrip("/")).resolve() if path.startswith("/") else (page.parent / path).resolve()
+
+
 def visible_text(doc):
     body = doc.split("<body", 1)[1]
     body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", body, flags=re.S)
@@ -106,7 +113,7 @@ def check_pages(contract):
                     continue
                 if re.match(r"(?i)([a-z][a-z0-9+.-]*:|//)", url):
                     add(rel, f"image from another server (privacy policy): {url[:60]}")
-                elif not (page.parent / unquote(html.unescape(url))).resolve().exists():
+                elif not target_of(page, html.unescape(url)).exists():
                     add(rel, f"missing image {url}")
         ids = Counter(re.findall(r'\sid="([^"]+)"', doc))
         for i, n in ids.items():
@@ -121,7 +128,7 @@ def check_pages(contract):
                 if frag and f'id="{frag}"' not in doc:
                     add(rel, f"anchor #{frag} missing")
                 continue
-            target = (page.parent / unquote(path)).resolve()      # a CMS file name may hold %20
+            target = target_of(page, path)                        # a CMS file name may hold %20
             if not target.exists():
                 add(rel, f"broken link {href}")
             elif frag and target.suffix == ".html" and f'id="{frag}"' not in target.read_text(encoding="utf-8"):

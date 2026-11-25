@@ -18,7 +18,7 @@ pages:
   - { label: Privacy policy, href: datenschutz.html }
   - { label: Credits, href: credits.html }
   - { label: Glossary, href: glossary.html }
-  - { label: 404, href: 404.html }
+  - { label: "404 (styled only on a server: its addresses start at the site root)", href: 404.html }
 projects_heading: Project pages
 pairs_heading: Copies to review
 pairs_note: ""
