@@ -3,7 +3,7 @@
 Facts, kept apart from layout. Single files: `site.yml`, `lettering.yml`, `overview.yml`, and `team.yml` (areas, roles, advisors).
 Folders hold **one file per entry** (TECH.md §2), so Pages CMS can edit them as collections (TECH.md §7):
 `projects/`, `team/` (members), `contributors/`, `outreach/`, `glossary/`. Each entry has an `order` that sets its place;
-`tools/build.py` puts a folder back together in that order (`read_data`).
+The build puts a folder back together in that order (`read_data` in `tools/generator/common.py`).
 
 ## projects/
 

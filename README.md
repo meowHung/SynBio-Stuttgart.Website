@@ -27,7 +27,7 @@ Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.htm
 | `media/` | uploads from Pages CMS (`/media/…`) |
 | `fonts/lettering/` | the full lettering fonts and licences; not published, only their subsets in `assets/fonts/lettering/` |
 | `static/` | copied to `dist/` unchanged: `send-mail.php`, `lib/PHPMailer/`, `.htaccess`, `robots.txt`, the archived iGEM wikis in `projects/` |
-| `tools/` | `build.py` (with Build B's `render.py`), `check.py`, `archives.sha256`, `subset_lettering.py`, `mark_grids.py`, `checkfig.py`; `dev/` review helpers (see its README) |
+| `tools/` | `build.py` and its modules in `generator/` (with Build B's `render.py`), `check.py`, `archives.sha256`, `subset_lettering.py`, `mark_grids.py`, `checkfig.py`; `dev/` review helpers (see its README) |
 | `docs/` | the design system and decisions (below), `comparison/` (Build A vs fused, the team vote), `screenshots/` |
 
 ## Documents (`docs/`)
