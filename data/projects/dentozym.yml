@@ -4,7 +4,7 @@ name: DentoZym
 summary: Preventing tooth decay by breaking down dental biofilm with enzymes, antimicrobial peptides and glycerol monolaurate, for a mouthwash or toothpaste.
 statement: Breaking down dental biofilm before it causes decay.
 field: Health
-organism: "[GAP: production host]"
+organism: "Pichia pastoris (enzymes), E. coli (antimicrobial peptides)"   # wiki archive, description.html and results.html (2026-11-25)
 medal: Silver
 awards: []
 members: 15 students
