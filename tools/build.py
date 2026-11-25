@@ -30,7 +30,7 @@ from generator.images import IMAGES, MEDIA  # noqa: E402
 from generator.pages import (render_404, render_about, render_contact, render_contributors,  # noqa: E402
                              render_email_sent, render_glossary, render_home, render_igem, render_join,
                              render_legal, render_news_list, render_overview, render_project,
-                             render_projects_page, render_team)
+                             render_news_issues, render_projects_page, render_team)
 
 
 def copy_folder(folder, dest_root, skip=()):
@@ -90,7 +90,7 @@ def main():
     render_email_sent(site)
     render_glossary(site)
     render_legal(site)
-    r.render_news(site, projects, SITE)
+    render_news_issues(site, projects)
     render_news_list(site, projects)
     render_404(site)
     for i, p in enumerate(projects):

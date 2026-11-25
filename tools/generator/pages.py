@@ -358,6 +358,77 @@ def render_email_sent(site):
     write(site, "email-sent", meta, content)
 
 
+COPIES = SRC / "content" / "copies"     # review copies (DESIGN copies rule): built while a file is there
+
+
+def news_body(body):
+    """An issue's text as parts: '## Heading {Label}' starts a part with its label.
+    Text before the first heading (written in the CMS without one) opens the
+    article as it is, without a label, instead of being dropped (Q23, option A)."""
+    note, sections = r.markdown_sections(body, {})
+    parts = []
+    if note:
+        parts.append('      <div class="news-part news-part--open">\n'
+                     + "\n".join("        " + line for line in note) + "\n      </div>")
+    parts += [f'      <section class="news-part"><p class="label">{esc(sec["label"])}</p><h2>{esc(sec["heading"])}</h2>\n'
+              + "\n".join("        " + line for line in sec["html"]) + "\n      </section>" for sec in sections]
+    return "\n".join(parts)
+
+
+def write_issue(site, n, types, prev_n, next_n, name=None):
+    """One issue page (B's render_news, unchanged apart from news_body)."""
+    r.gloss_start("../")
+    body = news_body(n["body"])
+    r.gloss_stop()
+    short = "".join(
+        f'<li{" class=\"gap\"" if str(x).startswith("[") else ""}>{esc(x)}</li>' for x in n.get("in_short", []))
+    figure_html = ""
+    if n.get("figure"):
+        svg = (r.TEMPLATES / "figures" / f'{n["figure"]}.svg').read_text(encoding="utf-8")
+        svg = re.sub(r"<!--.*?-->\s*", "", svg, flags=re.S)
+        figure_html = (f'      <figure class="news-figure">{svg}'
+                       f'<figcaption class="label">{esc(n.get("figure_caption", ""))}</figcaption></figure>')
+    photo_html = r.figure(n["photo"], cls="pic--framed pic--quiet news-photo", base="../", indent="      ") \
+        if n.get("photo") else ""
+    pager = ""
+    if prev_n:
+        pager += (f'<a class="go news-pager__prev" href="{esc(prev_n["slug"])}.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>'
+                  f'Issue {prev_n["issue"]:02d}</a>')
+    if next_n:
+        pager += (f'<a class="go news-pager__next" href="{esc(next_n["slug"])}.html">Issue {next_n["issue"]:02d}'
+                  f'<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>')
+    date = str(n.get("date", ""))
+    values = {
+        "issue": f'{n["issue"]:02d}', "type": esc(types.get(n["type"], n["type"])), "type_key": esc(n["type"]),
+        "audience": esc(n.get("audience", "")),
+        "title": esc(n["title"]), "title_cls": "gap" if str(n["title"]).startswith("[") else "",
+        "date": esc(date), "date_cls": "gap" if date.startswith("[") else "",
+        "project": esc(n.get("project", "")), "project_name": esc(n["project_name"]),
+        "summary": esc(n.get("summary", "")), "summary_cls": "gap" if str(n.get("summary", "")).startswith("[") else "",
+        "in_short": short, "figure": figure_html, "photo": photo_html, "body": body, "pager": pager,
+    }
+    content = fill((r.TEMPLATES / "news-item.html").read_text(encoding="utf-8"), values)
+    item_meta = {"title": f'{n["title"]} – News from the lab', "description": str(n.get("summary", ""))}
+    r.write_page(site, f'news/{name or n["slug"]}', item_meta, content, SITE, base="../", nav_current="News")
+
+
+def render_news_issues(site, projects):
+    """Replaces B's render_news: one page per issue (the list is render_news_list).
+    A review copy in content/copies/news-*.md (front matter: issue, suffix; body:
+    an opening text) is built as news/<issue>-<suffix>.html beside its issue."""
+    meta, _ = front_matter((r.CONTENT / "news.md").read_text(encoding="utf-8"))
+    ordered = sorted(r.load_news(projects), key=lambda n: n["issue"])
+    (SITE / "news").mkdir(exist_ok=True)
+    for i, n in enumerate(ordered):
+        write_issue(site, n, meta["types"], ordered[i - 1] if i else None, ordered[i + 1] if i + 1 < len(ordered) else None)
+    for copy in sorted(COPIES.glob("news-*.md")) if COPIES.exists() else []:
+        cmeta, opening = front_matter(copy.read_text(encoding="utf-8"))
+        i = next(k for k, n in enumerate(ordered) if n["slug"] == cmeta["issue"])
+        n = {**ordered[i], "body": opening.strip() + "\n\n" + ordered[i]["body"]}
+        write_issue(site, n, meta["types"], ordered[i - 1] if i else None, ordered[i + 1] if i + 1 < len(ordered) else None,
+                    name=f'{n["slug"]}-{cmeta["suffix"]}')
+
+
 def render_news_list(site, projects):
     """news.html again, after B's render_news: the list gets its own (visually
     hidden) h2, so the headings don't jump from h1 to the rows' h3."""
