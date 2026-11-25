@@ -1,0 +1,9 @@
+# The build: python3 tools/build.py   (Python 3.12 or newer)
+# Install: python3 -m pip install -r tools/requirements.txt
+pyyaml==6.0.4
+markdown-it-py==4.3.0     # Markdown written in Pages CMS (TECH.md §1 item 4)
+pillow==13.0.0            # phone and tablet sizes of photos (TECH.md §1)
+
+# Only for tools/subset_lettering.py (after changing data/lettering.yml or a lettering font)
+fonttools==4.68.0
+brotli==1.2.1
