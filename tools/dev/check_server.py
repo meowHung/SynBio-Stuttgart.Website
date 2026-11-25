@@ -10,6 +10,8 @@ the blocked files. One line per check; exit code 1 if any check fails.
                   each answer's <title> is compared with the page that should answer
 
 Only reads public addresses, with a plain User-Agent. Standard library only.
+Run it with /usr/bin/python3 (Apple's, uses the Mac's certificates): the python.org
+Python fails every HTTPS address until its "Install Certificates.command" has run.
 """
 import html
 import re
