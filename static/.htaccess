@@ -25,10 +25,20 @@ RewriteRule ^projects/tardisun/index_tardisun\.html$  /projects/tardisun   [R=30
 RewriteRule ^projects/brobiotics/index_brobiotics\.html$ /projects/brobiotics [R=301,L]
 RewriteRule ^sponsor(\.html)?$                       /contributors        [R=301,L]
 
+# /index.html and /index → / (301). THE_REQUEST is the address as requested, so the
+# home page, which Apache serves internally as index.html, never redirects to itself
+RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?]
+RewriteRule ^ / [R=301,L]
+
 # /page.html → /page (301), but never for the PHP handler or the archives
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
 RewriteCond %{REQUEST_URI} !^/projects/(aralex|dentozym|brobiotics_old)/
 RewriteRule ^ /%1 [R=301,L]
+
+# /page/ → /page (301) where page.html exists: one address per page, and its relative
+# links keep working (also /projects/ and /projects/aralex/)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1 [R=301,L]
 
 # /page → page.html, also where a directory of the same name exists (/projects/aralex)
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f

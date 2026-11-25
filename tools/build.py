@@ -27,10 +27,10 @@ from generator import markdown  # noqa: E402,F401  (render.markdown_sections)
 from generator.common import ARCHIVES, SITE, SRC, STATIC, r, read_yaml  # noqa: E402
 from generator.design import hash_stylesheet, write_design  # noqa: E402
 from generator.images import IMAGES, MEDIA  # noqa: E402
-from generator.pages import (render_about, render_contact, render_contributors, render_email_sent,  # noqa: E402
-                             render_glossary, render_home, render_igem, render_join, render_legal,
-                             render_news_list, render_overview, render_project, render_projects_page,
-                             render_team)
+from generator.pages import (render_404, render_about, render_contact, render_contributors,  # noqa: E402
+                             render_email_sent, render_glossary, render_home, render_igem, render_join,
+                             render_legal, render_news_list, render_overview, render_project,
+                             render_projects_page, render_team)
 
 
 def copy_folder(folder, dest_root, skip=()):
@@ -83,7 +83,7 @@ def main():
     render_legal(site)
     r.render_news(site, projects, SITE)
     render_news_list(site, projects)
-    r.render_404(site, SITE)
+    render_404(site)
     for i, p in enumerate(projects):
         render_project(site, p, projects[i - 1] if i else None, projects[i + 1] if i + 1 < len(projects) else None, partials)
     render_overview(projects)
