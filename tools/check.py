@@ -230,6 +230,26 @@ def check_archives():
             add("archives", f"changed: {rel}")
 
 
+def check_news_sources():
+    """A news issue shows only what comes after a '## heading': text written above the
+    first heading (easy to do in the CMS) never reaches the page (Q23, decided B). It
+    stays in the repository, but nobody would notice, so it is a finding: the live
+    build stops until the issue starts with a heading."""
+    for path in sorted((ROOT / "content" / "news").glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        front = re.match(r"---\n.*?\n---\n", text, re.S)            # the front matter: title, date, …
+        body = text[front.end():] if front else text
+        before = []
+        for line in body.splitlines():
+            if re.match(r"##\s", line.strip()):
+                break
+            if line.strip():
+                before.append(line.strip())
+        if before:
+            add(f"content/news/{path.name}", f"text before the first ## heading is not shown on the page: "
+                f"start the issue with a heading (\"{before[0][:50]}\")")
+
+
 def check_permissions():
     """The web server runs as another user: every file in dist/ must be readable for
     everyone, every folder enterable (a private file came back as 403 on Strato)."""
@@ -251,6 +271,7 @@ def main():
     check_css()
     check_lettering()
     check_archives()
+    check_news_sources()
     check_permissions()
     if live:
         for page, n in sorted(gaps.items()):

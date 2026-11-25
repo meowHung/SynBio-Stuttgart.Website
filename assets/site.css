@@ -1174,7 +1174,6 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
 }
 .news-part { padding-top: var(--s-6); }
 .news-part:first-of-type { padding-top: 0; }
-.news-part--open + .news-part { padding-top: var(--s-6); }   /* text before the first heading (Q23) */
 .news-part h2 { font-size: var(--t-h2); margin: var(--s-2) 0 var(--s-4); }
 .news-short { border-top: var(--step) solid var(--ink); padding-top: var(--s-4); }
 .news-short .label { margin-bottom: var(--s-3); }
