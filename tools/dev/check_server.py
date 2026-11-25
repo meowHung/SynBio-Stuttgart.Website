@@ -116,6 +116,14 @@ def main():
         expect_redirect(f"/projects/{old}.html", f"/projects/{new}")
     expect_redirect("/sponsor", "/contributors")
     expect_redirect("/sponsor.html", "/contributors")
+    # addresses of the site that was online until the switch (old checkout, Sept 2026)
+    for old, new in (("BDO/index_BDO.html", "/projects/lutp"), ("AGBC/index_AGBC.html", "/projects/tagc"),
+                     ("VNOO/index_VNOO.html", "/projects/phycovi"), ("aralex/index_aralex.html", "/projects/aralex"),
+                     ("brobiotics/index_brobiotics.html", "/projects/brobiotics"),
+                     ("dentozym/index_dentozym.html", "/projects/dentozym"), ("lac-man/index_lac-man.html", "/projects/lac-man"),
+                     ("tardisun/index_tardisun.html", "/projects/tardisun"), ("brobiotics.html", "/projects/brobiotics"),
+                     ("project2.html", "/projects"), ("project3.html", "/projects")):
+        expect_redirect("/" + old, new)
 
     # the 404 page, also deep down, with a stylesheet that loads
     for path in ("/does-not-exist", "/projects/does-not/exist/deep"):

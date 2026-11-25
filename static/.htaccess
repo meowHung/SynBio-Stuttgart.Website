@@ -25,6 +25,19 @@ RewriteRule ^projects/tardisun/index_tardisun\.html$  /projects/tardisun   [R=30
 RewriteRule ^projects/brobiotics/index_brobiotics\.html$ /projects/brobiotics [R=301,L]
 RewriteRule ^sponsor(\.html)?$                       /contributors        [R=301,L]
 
+# addresses of the site that was online until the switch (an old checkout, Sept 2026;
+# its About page linked them): the project pages under their old names
+RewriteRule ^BDO/index_BDO\.html$                    /projects/lutp       [R=301,L]
+RewriteRule ^AGBC/index_AGBC\.html$                  /projects/tagc       [R=301,L]
+RewriteRule ^VNOO/index_VNOO\.html$                  /projects/phycovi    [R=301,L]
+RewriteRule ^aralex/index_aralex\.html$              /projects/aralex     [R=301,L]
+RewriteRule ^brobiotics/index_brobiotics\.html$      /projects/brobiotics [R=301,L]
+RewriteRule ^dentozym/index_dentozym\.html$          /projects/dentozym   [R=301,L]
+RewriteRule ^lac-man/index_lac-man\.html$            /projects/lac-man    [R=301,L]
+RewriteRule ^tardisun/index_tardisun\.html$          /projects/tardisun   [R=301,L]
+RewriteRule ^brobiotics\.html$                       /projects/brobiotics [R=301,L]
+RewriteRule ^project[23]\.html$                      /projects            [R=301,L]
+
 # /index.html and /index → / (301). THE_REQUEST is the address as requested, so the
 # home page, which Apache serves internally as index.html, never redirects to itself
 RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?]
