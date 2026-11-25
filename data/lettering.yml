@@ -1,0 +1,83 @@
+# The projects list (D52, docs/FUSION.md §10 and §11, DESIGN.md §4):
+# each project name set in the lettering of its logo, recreated from the logo
+# files as closely as free fonts allow: typeface, case, letter-spacing, the size
+# and weight of each part, and the logo's own marks. In ink only, without the
+# logo colours (ANTIPATTERNS #30, one accent per view).
+#
+# fonts: the full fonts and their licences are in source/fonts/lettering/ and are
+#   not published. tools/subset_lettering.py cuts each one down to the letters
+#   used in `names` and writes a small WOFF2 to assets/fonts/lettering/. Run it
+#   after changing a name or a font; tools/check.py reports subsets that are out
+#   of date. rename: needed where the licence reserves the font's name (SIL OFL
+#   "Reserved Font Name"): a cut-down copy is a modified version and must be
+#   published under another name.
+#
+# names: one entry per project.
+#   font:  a key of `fonts`; the stylesheet's .lt-font--<key> sets it
+#   frame: the open box line around the TAGC lettering
+#   parts: in reading order. A part is text with an optional style, or a mark.
+#     style: big, small, heavy, semi, ast, raise (CSS .lt-<style>; several with spaces)
+#     mark:  octagon, tooth, drop, aralex (symbols in templates/lettering-marks.svg);
+#            text on a mark is written inside it
+# The real name stays on the page for screen readers and search; the lettering
+# is hidden from them. A project without an entry keeps the site's typeface
+# (TardiSun: its logo has no lettering).
+
+fonts:
+  poppins:   { files: [Poppins-SemiBold.ttf, Poppins-Black.ttf], licence: poppins-OFL.txt }
+  archivo:   { files: [ArchivoBlack-Regular.ttf], licence: archivoblack-OFL.txt }
+  oswald:    { files: [Oswald-wght.ttf], licence: oswald-OFL.txt }        # also the small capitals of TAGC
+  tinos:     { files: [Tinos-Bold.ttf], licence: tinos-OFL.txt }
+  comfortaa: { files: [Comfortaa-wght.ttf], licence: comfortaa-OFL.txt, rename: Lettering Round }
+
+names:
+  brobiotics:        # heavy geometric lowercase, letters almost touching, raised asterisk
+    font: poppins
+    parts:
+      - { text: bro, style: heavy }
+      - { text: biotics, style: heavy }
+      - { text: "*", style: heavy ast }
+
+  tagc:              # large initials, the rest of each word in small capitals, stop sign on the G
+    font: archivo
+    frame: true
+    parts:
+      - { text: T, style: big }
+      - { text: HE, style: small }
+      - { text: A, style: big }
+      - { text: NTI, style: small }
+      - { text: G, style: big }
+      - { mark: octagon }
+      - { text: ERM, style: small }
+      - { text: C, style: big }
+      - { text: OATING, style: small }
+
+  phycovi:           # geometric sans; "Co" heavier than "Phy" and "Vi"
+    font: poppins
+    parts:
+      - { text: Phy, style: semi }
+      - { text: Co, style: heavy }
+      - { text: Vi, style: semi }
+
+  lutp:              # condensed bold capitals
+    font: oswald
+    parts:
+      - { text: LIGHT UP THE PIPE }
+
+  aralex:            # no font has these letters (the A with its cut left leg): the word traced from the logo
+    parts:
+      - { mark: aralex }
+
+  dentozym:          # bold serif, the n drawn as a tooth
+    font: tinos
+    parts:
+      - { text: De }
+      - { mark: tooth }
+      - { text: toZym }
+
+  lac-man:           # light rounded L and C on a diagonal, the A a drop with MAN inside
+    font: comfortaa
+    parts:
+      - { text: L, style: big }
+      - { mark: drop, text: MAN }
+      - { text: C, style: big raise }

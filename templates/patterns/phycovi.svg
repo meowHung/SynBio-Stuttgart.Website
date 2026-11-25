@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- PhyCoVi (2019): network nodes, after the node graph in the logo. -->
+  <rect width="240" height="240" fill="{ground}"/>
+  <g stroke="{c}" stroke-width="2" fill="none">
+    <path d="M60 50L150 40L200 110L120 120Z"/>
+    <path d="M120 120L40 150L90 200L180 195L200 110"/>
+    <path d="M60 50L120 120"/>
+    <path d="M150 40L120 0"/>
+    <path d="M90 200L120 240"/>
+    <path d="M0 80L40 150"/>
+    <path d="M240 80L280 150"/>
+    <path d="M0 80L-40 150"/>
+    <path d="M200 110L240 80"/>
+  </g>
+  <g fill="{b}">
+    <circle cx="150" cy="40" r="7"/>
+    <circle cx="120" cy="120" r="9"/>
+    <circle cx="90" cy="200" r="7"/>
+    <circle cx="0" cy="80" r="6"/>
+    <circle cx="240" cy="80" r="6"/>
+  </g>
+  <g fill="{a}">
+    <circle cx="60" cy="50" r="6"/>
+    <circle cx="200" cy="110" r="8"/>
+    <circle cx="40" cy="150" r="6"/>
+    <circle cx="180" cy="195" r="6"/>
+    <circle cx="120" cy="0" r="5"/>
+    <circle cx="120" cy="240" r="5"/>
+  </g>
+</svg>

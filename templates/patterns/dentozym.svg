@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- DentoZym (2023): helix strands and sparkles, after the DNA helix and the sparkle in the logo. -->
+  <rect width="240" height="240" fill="{ground}"/>
+  <g fill="none" stroke-width="7">
+    <path stroke="{a}" d="M60 0Q90 30 60 60T60 120T60 180T60 240"/>
+    <path stroke="{c}" d="M60 0Q30 30 60 60T60 120T60 180T60 240"/>
+    <path stroke="{a}" d="M180 0Q210 30 180 60T180 120T180 180T180 240"/>
+    <path stroke="{c}" d="M180 0Q150 30 180 60T180 120T180 180T180 240"/>
+  </g>
+  <g stroke="{b}" stroke-width="4">
+    <path d="M49 15L71 15"/>
+    <path d="M49 45L71 45"/>
+    <path d="M49 75L71 75"/>
+    <path d="M49 105L71 105"/>
+    <path d="M49 135L71 135"/>
+    <path d="M49 165L71 165"/>
+    <path d="M49 195L71 195"/>
+    <path d="M49 225L71 225"/>
+    <path d="M169 15L191 15"/>
+    <path d="M169 45L191 45"/>
+    <path d="M169 75L191 75"/>
+    <path d="M169 105L191 105"/>
+    <path d="M169 135L191 135"/>
+    <path d="M169 165L191 165"/>
+    <path d="M169 195L191 195"/>
+    <path d="M169 225L191 225"/>
+  </g>
+  <g fill="{a}">
+    <path d="M120 24Q123 37 136 40Q123 43 120 56Q117 43 104 40Q117 37 120 24Z"/>
+    <path d="M0 150Q3 161 14 164Q3 167 0 178Q-3 167 -14 164Q-3 161 0 150Z"/>
+    <path d="M240 150Q243 161 254 164Q243 167 240 178Q237 167 226 164Q237 161 240 150Z"/>
+    <path d="M120 170Q122 178 130 180Q122 182 120 190Q118 182 110 180Q118 178 120 170Z"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+  <section class="intro intro--text" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h1 id="intro-title">{{statement}}</h1>
+      <p class="lede">{{lede}}</p>
+      <a class="go" href="{{jump_href}}">{{jump_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+{{tab_faq}}
+    <div class="wrap">
+      <div class="sec-head"><h2 id="faq-title">{{faq_heading}}</h2></div>
+      <div class="faq">
+{{faq}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply" aria-labelledby="apply-title">
+{{tab_apply}}
+    <div class="wrap form-layout">
+      <div class="form-layout__main">
+        <h2 id="apply-title">{{apply_heading}}</h2>
+        <p class="section-lede">{{apply_intro}}</p>
+{{form}}
+      </div>
+      <aside class="form-layout__aside" aria-label="Other ways and your data">
+        <div class="aside-block">
+          <p class="label">By e-mail</p>
+          <a class="go" href="mailto:{{email}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{email}}</a>
+        </div>
+        <div class="aside-block">
+          <p class="label">Your data</p>
+          <p>{{privacy}}</p>
+        </div>
+      </aside>
+    </div>
+  </section>

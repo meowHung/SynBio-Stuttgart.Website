@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- Light up the Pipe (2017): pipes with clamps, after the logo. Flat, no gradients. -->
+  <rect width="240" height="240" fill="{ground}"/>
+  <g stroke="{b}" stroke-width="26" fill="none" stroke-linecap="butt">
+    <path d="M-20 80L80 -20"/>
+    <path d="M40 260L260 40"/>
+    <path d="M-20 200L200 -20"/>
+    <path d="M160 260L260 160"/>
+  </g>
+  <g stroke="{a}" stroke-width="8" fill="none" stroke-linecap="butt">
+    <path d="M12 12L48 48"/>
+    <path d="M102 162L138 198"/>
+    <path d="M192 72L228 108"/>
+    <path d="M42 102L78 138"/>
+    <path d="M132 12L168 48"/>
+    <path d="M192 192L228 228"/>
+  </g>
+  <g fill="{c}">
+    <rect x="96" y="28" width="8" height="8"/>
+    <rect x="28" y="196" width="8" height="8"/>
+    <rect x="204" y="140" width="8" height="8"/>
+  </g>
+</svg>

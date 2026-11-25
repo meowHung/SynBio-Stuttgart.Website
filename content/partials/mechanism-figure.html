@@ -1,0 +1,26 @@
+<figure class="figure mech" data-mech data-step-ms="320" data-again="Play again" data-done="Both signals reached the sensors at the same time: the bacterium responds.">
+  <div class="mech__art">
+    <img src="../assets/projects/brobiotics-mechanism.png" alt="Illustration: a green rod-shaped bacterium with two sensors on its surface. Signal waves run from two inflamed spots on the gut wall to the two sensors." width="1021" height="1024" loading="lazy">
+    <!-- Play marks the way of the two signals in ink, one step at a time (assets/mechanism.js):
+         1 the inflamed spots, 2-5 the waves from the gut wall to the sensors (both arrive
+         together), 6 the two sensors, 7 the response. Positions measured on the drawing. -->
+    <svg class="mech__marks" viewBox="0 0 1021 1024" aria-hidden="true">
+      <circle data-step="1" cx="824" cy="227" r="112"/>
+      <circle data-step="1" cx="819" cy="737" r="122"/>
+      <path data-step="2" d="M694 494A215 215 0 0 1 520 762"/>
+      <path data-step="3" d="M597 469A162 162 0 0 1 474 678"/>
+      <path data-step="3" d="M600 157A151 151 0 0 1 648 383"/>
+      <path data-step="4" d="M517 449A125 125 0 0 1 422 611"/>
+      <path data-step="4" d="M528 205A117 117 0 0 1 565 380"/>
+      <path data-step="5" d="M438 445A71 71 0 0 1 383 538"/>
+      <path data-step="5" d="M466 257A66 66 0 0 1 487 358"/>
+      <circle data-step="6" cx="415" cy="330" r="48"/>
+      <circle data-step="6" cx="351" cy="436" r="48"/>
+      <circle data-step="7" cx="259" cy="92" r="82"/>
+    </svg>
+  </div>
+  <button class="button mech__play" type="button" hidden>Play the signal</button>
+  <span class="sr-only mech__live" aria-live="polite"></span>
+  <figcaption class="label">The bacterium senses two inflammation signals from the gut wall. Illustration © SynBio Team Stuttgart</figcaption>
+</figure>
+<script src="../assets/mechanism.js" defer></script>

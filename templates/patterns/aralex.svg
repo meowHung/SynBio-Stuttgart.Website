@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- ARALEX (2025): feather blades in grey, after the chrome bird in the logo. -->
+  <rect width="240" height="240" fill="{ground}"/>
+  <g fill="{b}">
+    <path d="M30 20Q66 34 86 84Q50 74 30 20Z"/>
+    <path d="M150 140Q186 154 206 204Q170 194 150 140Z"/>
+  </g>
+  <g fill="{a}">
+    <path d="M200 30Q176 62 182 110Q210 84 200 30Z"/>
+    <path d="M80 150Q56 182 62 230Q90 204 80 150Z"/>
+  </g>
+  <g fill="{c}">
+    <path d="M120 70Q142 86 144 122Q118 110 120 70Z"/>
+    <path d="M0 96Q26 110 34 150Q6 138 0 96Z"/>
+    <path d="M240 96Q266 110 274 150Q246 138 240 96Z"/>
+  </g>
+  <g fill="{a}">
+    <path d="M96 -10Q114 4 118 36Q94 24 96 -10Z"/>
+    <path d="M96 230Q114 244 118 276Q94 264 96 230Z"/>
+  </g>
+</svg>

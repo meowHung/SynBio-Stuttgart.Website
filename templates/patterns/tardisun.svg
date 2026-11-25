@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- TardiSun (2021): DNA strands and sun rays, after the DNA ring and the rays in the logo. -->
+  <rect width="240" height="240" fill="{ground}"/>
+  <g fill="none" stroke-width="7">
+    <path stroke="{b}" d="M0 70Q30 40 60 70T120 70T180 70T240 70"/>
+    <path stroke="{c}" d="M0 70Q30 100 60 70T120 70T180 70T240 70"/>
+    <path stroke="{b}" d="M0 200Q30 170 60 200T120 200T180 200T240 200"/>
+    <path stroke="{c}" d="M0 200Q30 230 60 200T120 200T180 200T240 200"/>
+  </g>
+  <g stroke="{a}" stroke-width="4">
+    <path d="M15 59L15 81"/>
+    <path d="M45 59L45 81"/>
+    <path d="M75 59L75 81"/>
+    <path d="M105 59L105 81"/>
+    <path d="M135 59L135 81"/>
+    <path d="M165 59L165 81"/>
+    <path d="M195 59L195 81"/>
+    <path d="M225 59L225 81"/>
+    <path d="M15 189L15 211"/>
+    <path d="M45 189L45 211"/>
+    <path d="M75 189L75 211"/>
+    <path d="M105 189L105 211"/>
+    <path d="M135 189L135 211"/>
+    <path d="M165 189L165 211"/>
+    <path d="M195 189L195 211"/>
+    <path d="M225 189L225 211"/>
+  </g>
+  <g fill="{a}">
+    <circle cx="60" cy="135" r="9"/>
+    <circle cx="180" cy="135" r="9"/>
+  </g>
+  <g stroke="{a}" stroke-width="4" stroke-linecap="butt">
+    <path d="M74 135H83"/>
+    <path d="M70 145L76 151"/>
+    <path d="M60 149V158"/>
+    <path d="M50 145L44 151"/>
+    <path d="M46 135H37"/>
+    <path d="M50 125L44 119"/>
+    <path d="M60 121V112"/>
+    <path d="M70 125L76 119"/>
+    <path d="M194 135H203"/>
+    <path d="M190 145L196 151"/>
+    <path d="M180 149V158"/>
+    <path d="M170 145L164 151"/>
+    <path d="M166 135H157"/>
+    <path d="M170 125L164 119"/>
+    <path d="M180 121V112"/>
+    <path d="M190 125L196 119"/>
+  </g>
+</svg>

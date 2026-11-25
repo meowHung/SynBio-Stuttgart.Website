@@ -1,0 +1,93 @@
+  <section class="intro intro--statement" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h1 id="intro-title">{{statement}}</h1>
+    </div>
+  </section>
+
+  <!-- Torn paper strip (DESIGN.md §11): the current project. Links to the project
+       page now; to the iGEM wiki once it exists. -->
+  <a class="tear tear--strip theme-{{current_slug}}" href="{{current_href}}">
+    <span class="tear__pattern" aria-hidden="true"></span>
+    <span class="tear__edge tear__edge--top" aria-hidden="true"></span>
+    <span class="tear__edge tear__edge--bottom" aria-hidden="true"></span>
+    <span class="wrap">
+      <span class="tear__inner">
+        <span class="tear__plate">
+          <span class="label">Current project, iGEM {{current_year}}</span>
+          <span class="tear__name">{{current_name}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          <span class="tear__desc">{{current_summary}}</span>
+        </span>
+      </span>
+    </span>
+  </a>
+
+  <section class="section" id="who" aria-labelledby="who-title">
+{{tab_who}}
+    <div class="wrap who">
+      <div class="who__text">
+        <h2 id="who-title">{{who_heading}}</h2>
+{{who_text}}
+        <p class="more">{{who_links}}</p>
+      </div>
+{{who_photo}}
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-title">
+{{tab_projects}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="projects-title">{{projects_heading}}</h2>
+        <p class="sec-head__aside">{{projects_text}}</p>
+      </div>
+      <ol class="index" aria-label="Past projects">
+{{project_index}}
+      </ol>
+      <p class="more"><a class="go" href="projects.html">All projects <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="section section--short" id="igem" aria-labelledby="igem-title">
+{{tab_igem}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="igem-title">{{igem_heading}}</h2>
+        <div class="sec-head__aside">
+          <blockquote class="quote">
+            <p>“{{igem_quote}}”</p>
+            <footer class="label">{{igem_quote_source}}</footer>
+          </blockquote>
+          <p class="more"><a class="go" href="igem.html">How iGEM works <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <a class="go" href="{{igem_link_href}}">{{igem_link_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-title">
+{{tab_news}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="news-title">{{news_heading}}</h2>
+        <p class="sec-head__aside"><a class="go" href="news.html">All issues <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+      </div>
+      <ol class="log news">
+{{news}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="contributors" aria-labelledby="contributors-title">
+{{tab_contributors}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="contributors-title">{{contributors_heading}}</h2>
+        <div class="sec-head__aside">
+          <p>{{contributors_text}}</p>
+          <p class="more">{{contributors_link}}</p>
+        </div>
+      </div>
+      <ul class="contributor-grid">
+{{contributors}}
+      </ul>
+    </div>
+  </section>

@@ -1,0 +1,47 @@
+  <section class="intro intro--text" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h1 id="intro-title">{{statement}}</h1>
+      <p class="lede">{{lede}}</p>
+      <a class="go" href="{{jump_href}}">{{jump_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section" id="routes" aria-labelledby="routes-title">
+{{tab_routes}}
+    <div class="wrap">
+      <div class="sec-head"><h2 id="routes-title">{{routes_heading}}</h2></div>
+      <ul class="routes">
+{{routes}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="message" aria-labelledby="message-title">
+{{tab_message}}
+    <div class="wrap form-layout">
+      <div class="form-layout__main">
+        <h2 id="message-title">{{message_heading}}</h2>
+{{form}}
+      </div>
+      <aside class="form-layout__aside" aria-label="Address and other channels">
+        <div class="aside-block">
+          <p class="label">Address</p>
+          <p class="with-icon"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span>{{address}}</span></p>
+        </div>
+        <div class="aside-block">
+          <p class="label">E-mail</p>
+          <a class="go" href="mailto:{{email}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{email}}</a>
+        </div>
+        <div class="aside-block">
+          <p class="label">Elsewhere</p>
+          <ul class="socials">
+{{socials}}
+          </ul>
+        </div>
+        <div class="aside-block">
+          <p class="label">Your data</p>
+          <p>{{privacy}}</p>
+        </div>
+      </aside>
+    </div>
+  </section>

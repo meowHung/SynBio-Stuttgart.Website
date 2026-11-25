@@ -1,0 +1,59 @@
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs label">
+        <li><a href="../projects.html">Projects</a></li>
+        <li aria-current="page">{{name}}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Torn page header (DESIGN.md §11.7): the same component as the homepage strip,
+       here not a link. Pattern and accent come from the theme class on <body>. -->
+  <div class="tear tear--header">
+    <span class="tear__pattern" aria-hidden="true"></span>
+    <span class="tear__edge tear__edge--top" aria-hidden="true"></span>
+    <span class="tear__edge tear__edge--bottom" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="tear__inner">
+        <div class="tear__rim">
+        <div class="tear__plate">
+          <span class="label">{{header_label}}</span>
+          <h1><img src="../assets/projects/{{logo_file}}" alt="{{logo_alt}}" width="{{logo_width}}" height="{{logo_height}}"></h1>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-intro" aria-label="Summary">
+    <div class="wrap page-intro__grid">
+      <p class="statement">{{statement}}</p>
+      <dl class="facts">
+{{facts}}
+      </dl>
+    </div>
+  </section>
+
+{{sections}}
+
+  <section class="section" id="documentation" aria-labelledby="docs-title">
+{{tab_docs}}
+    <div class="wrap grid">
+      <div class="col-main prose">
+        <h2 id="docs-title">Documentation and sources</h2>
+        <ul class="linklist">
+{{links}}
+        </ul>
+        <p class="label sources__label">Sources for this page</p>
+        <ol class="sources">
+{{sources}}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Projects">
+    <div class="wrap">
+{{pager}}
+    </div>
+  </nav>

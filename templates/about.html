@@ -1,0 +1,72 @@
+  <section class="opening" aria-labelledby="intro-title">
+    <div class="wrap who">
+      <div class="who__text">
+        <h1 id="intro-title">{{heading}}</h1>
+{{text}}
+        <p class="label">{{programmes_label}}</p>
+        <ul class="stairs">
+{{programmes}}
+        </ul>
+        <p class="who__note">{{synbio_line}}</p>
+{{gaps}}
+        <p class="more"><a class="go" href="{{contact_href}}">{{contact_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+      </div>
+{{photo}}
+    </div>
+  </section>
+
+  <section class="section" id="what" aria-labelledby="what-title">
+{{tab_what}}
+    <div class="wrap">
+      <div class="sec-head"><h2 id="what-title">{{what_heading}}</h2></div>
+      <dl class="what what--flush">
+{{what}}
+      </dl>
+      <div class="goal">
+        <p>{{goal}}</p>
+        <a class="go" href="{{goal_href}}">{{goal_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="university" aria-labelledby="campus-title">
+{{tab_campus}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="campus-title">{{campus_heading}}</h2>
+        <div class="sec-head__aside">
+          <p>{{campus_text}}</p>
+          <p class="more"><a class="go" href="{{campus_href}}">{{campus_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></p>
+        </div>
+      </div>
+      <div class="band {{band_class}}">
+{{campus_photos}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lab" aria-labelledby="lab-title">
+{{tab_lab}}
+    <div class="wrap">
+      <div class="sec-head"><h2 id="lab-title">{{lab_heading}}</h2></div>
+      <div class="collage {{collage_class}}">
+{{lab_photos}}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="people" aria-labelledby="people-title">
+{{tab_people}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="people-title">{{people_heading}}</h2>
+        <div class="sec-head__aside">
+          <p>{{people_text}}</p>
+          <p class="more"><a class="go" href="{{people_href}}">{{people_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+        </div>
+      </div>
+      <ul class="members members--preview">
+{{people}}
+      </ul>
+    </div>
+  </section>

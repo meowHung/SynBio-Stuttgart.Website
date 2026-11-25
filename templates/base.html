@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{base}}assets/preview.png">
+  <script>
+    /* Theme before first paint: ?theme=dark|light (screenshots), then the
+       visitor's own choice from the toggle, otherwise the system setting. */
+    (function () {
+      var t = new URLSearchParams(location.search).get('theme');
+      if (!t) { try { t = localStorage.getItem('synbio-theme'); } catch (e) {} }
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{base}}assets/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="{{base}}assets/site.css">
+</head>
+<body{{body_class}}>
+<a class="skip" href="#main">Skip to content</a>
+
+{{icons}}
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{base}}index.html" aria-label="SynBioTeam, University of Stuttgart, home">
+      <img class="logo-light" src="{{base}}assets/SynBio_logo.svg" alt="" width="237" height="40">
+      <img class="logo-dark" src="{{base}}assets/SynBio_logo_white.svg" alt="" width="237" height="40">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <button class="theme-btn" type="button" aria-label="Switch to dark mode">
+        <svg class="icon theme-btn__dark" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon theme-btn__light" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span>
+      </button>
+      <ul id="nav-list">
+{{nav}}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{content}}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="{{base}}index.html" aria-label="SynBioTeam, home">
+          <img class="logo-light" src="{{base}}assets/SynBio_logo.svg" alt="" width="190" height="32">
+          <img class="logo-dark" src="{{base}}assets/SynBio_logo_white.svg" alt="" width="190" height="32">
+        </a>
+      </div>
+      <div>
+        <span class="label">Address</span>
+        <address>{{address}}</address>
+      </div>
+      <div>
+        <span class="label">Contact</span>
+        <ul class="socials">
+          <li><a href="mailto:{{email}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{email}}</a></li>
+{{socials}}
+        </ul>
+      </div>
+    </div>
+    <ul class="footer-legal">
+{{legal}}
+    </ul>
+    <p class="footer-line">{{footer_line}}</p>
+  </div>
+  {{footer_ring}}
+</footer>
+{{watermark}}
+<script src="{{base}}assets/watermark.js" defer></script>
+<script src="{{base}}assets/menu.js" defer></script>
+<script src="{{base}}assets/theme.js" defer></script>
+<script src="{{base}}assets/form.js" defer></script>
+</body>
+</html>

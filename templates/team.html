@@ -1,0 +1,42 @@
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs label">
+        <li><a href="about.html">About us</a></li>
+        <li aria-current="page">Team</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="intro intro--text" aria-labelledby="intro-title">
+    <div class="wrap">
+      <ul class="eyebrow label">{{eyebrow}}</ul>
+      <h1 id="intro-title">{{statement}}</h1>
+      <p class="lede">{{lede}}</p>
+      <p class="gap">{{note}}</p>
+    </div>
+  </section>
+
+  <section class="section" id="members" aria-labelledby="members-title">
+{{tab_members}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="members-title">{{members_heading}}</h2>
+        <p class="sec-head__aside">{{members_text}}</p>
+      </div>
+      <ul class="members">
+{{members}}
+      </ul>
+    </div>
+  </section>
+  <section class="section" id="advisors" aria-labelledby="advisors-title">
+{{tab_advisors}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="advisors-title">{{advisors_heading}}</h2>
+        <p class="sec-head__aside gap">{{advisors_text}}</p>
+      </div>
+      <ul class="advisors">
+{{advisors}}
+      </ul>
+    </div>
+  </section>
