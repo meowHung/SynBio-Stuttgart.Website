@@ -1,0 +1,50 @@
+<figure class="fig-block">
+  <!-- line figure (DESIGN.md §9c): the AND gate, redrawn in the line-figure style. -->
+  <svg class="figure-line" viewBox="0 0 640 300" role="img" aria-labelledby="dg-title dg-desc">
+    <title id="dg-title">The AND gate in brobiotics</title>
+    <desc id="dg-desc">Marker 1 is detected by sensor 1, marker 2 by sensor 2. Both sensor outputs feed an AND gate. Only when both are present is the active agent produced.</desc>
+
+    <text class="fl-label" x="16" y="26">in the gut</text>
+    <text class="fl-label" x="192" y="26">in the bacterium</text>
+    <text class="fl-label" x="536" y="26">the response</text>
+
+    <!-- marker 1, sensor 1 -->
+    <path class="fl-strand" d="M20 72C36 56 56 56 72 72"/>
+    <text class="fl-label" x="20" y="104">marker 1</text>
+    <path class="fl-line" d="M96 72H160M154 66L160 72L154 78"/>
+    <rect class="fl-piece" x="176" y="48" width="120" height="48"/>
+    <text class="fl-label" x="236" y="76" text-anchor="middle">sensor 1</text>
+
+    <!-- marker 2, sensor 2 -->
+    <path class="fl-strand" d="M20 228C36 212 56 212 72 228"/>
+    <text class="fl-label" x="20" y="260">marker 2</text>
+    <path class="fl-line" d="M96 228H160M154 222L160 228L154 234"/>
+    <rect class="fl-piece" x="176" y="204" width="120" height="48"/>
+    <text class="fl-label" x="236" y="232" text-anchor="middle">sensor 2</text>
+
+    <!-- both lines meet at the gate -->
+    <path class="fl-line" d="M296 72H344V132H392M386 126L392 132L386 138"/>
+    <path class="fl-line" d="M296 228H344V168H392M386 162L392 168L386 174"/>
+    <!-- the AND block is the one accent on this page (DESIGN.md §11.9) -->
+    <path class="fl-hot-fill" d="M408 108H448A42 42 0 0 1 448 192H408Z"/>
+    <text class="fl-on-hot" x="438" y="154" text-anchor="middle">AND</text>
+    <text class="fl-label" x="408" y="218">both, at the same time</text>
+
+    <!-- the output -->
+    <path class="fl-line" d="M492 150H552M546 144L552 150L546 156"/>
+    <rect class="fl-piece" x="560" y="126" width="72" height="48"/>
+    <text class="fl-label" x="596" y="154" text-anchor="middle">agent</text>
+  </svg>
+  <figcaption class="label">Illustration, not measured data. The markers and the agent are not named yet.</figcaption>
+</figure>
+
+<table class="truth">
+  <caption class="label">When does the bacterium respond?</caption>
+  <thead><tr><th scope="col">Marker 1</th><th scope="col">Marker 2</th><th scope="col">Active agent</th></tr></thead>
+  <tbody>
+    <tr><td>absent</td><td>absent</td><td>not produced</td></tr>
+    <tr><td>present</td><td>absent</td><td>not produced</td></tr>
+    <tr><td>absent</td><td>present</td><td>not produced</td></tr>
+    <tr><td>present</td><td>present</td><td class="on">produced</td></tr>
+  </tbody>
+</table>

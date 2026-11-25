@@ -1,0 +1,64 @@
+  <section class="intro intro--text" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h1 id="intro-title">{{statement}}</h1>
+      <p class="lede">{{lede}}</p>
+      <a class="go" href="{{jump_href}}">{{jump_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+    </div>
+  </section>
+
+  <section class="section section--short" id="offer" aria-labelledby="offer-title">
+{{tab_offer}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="offer-title">{{offer_heading}}</h2>
+        <div class="sec-head__aside">
+          <p>{{offer_text}}</p>
+          <p class="gap">{{offer_gap}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="form" aria-labelledby="form-title">
+{{tab_form}}
+    <div class="wrap form-layout">
+      <div class="form-layout__main">
+        <h2 id="form-title">{{form_heading}}</h2>
+        <p class="section-lede">{{form_intro}}</p>
+{{form}}
+      </div>
+      <aside class="form-layout__aside" aria-label="Other ways and your data">
+        <div class="aside-block">
+          <p class="label">By e-mail</p>
+          <a class="go" href="mailto:{{email}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>{{email}}</a>
+        </div>
+        <div class="aside-block">
+          <p class="label">Your data</p>
+          <p>{{privacy}}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="current" aria-labelledby="current-title">
+{{tab_current}}
+    <div class="wrap">
+      <div class="sec-head"><h2 id="current-title">{{current_heading}}</h2></div>
+      <ul class="contributor-grid">
+{{contributors}}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="press" aria-labelledby="press-title">
+{{tab_press}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="press-title">{{press_heading}}</h2>
+        <p class="sec-head__aside">{{press_text}}</p>
+      </div>
+      <ul class="downloads">
+{{press}}
+      </ul>
+    </div>
+  </section>

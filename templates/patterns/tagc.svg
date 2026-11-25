@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- The Anti-Germ Coating (2018): octagons, after the stop-sign octagon in the logo. -->
+  <rect width="240" height="240" fill="{ground}"/>
+  <path fill="{b}" d="M93 46L93 74L74 93L46 93L27 74L27 46L46 27L74 27Z"/>
+  <path fill="{c}" d="M213 166L213 194L194 213L166 213L147 194L147 166L166 147L194 147Z"/>
+  <path fill="none" stroke="{a}" stroke-width="6" d="M202 50L202 70L188 84L168 84L154 70L154 50L168 36L188 36Z"/>
+  <path fill="none" stroke="{a}" stroke-width="6" d="M86 170L86 190L72 204L52 204L38 190L38 170L52 156L72 156Z"/>
+  <g fill="{a}">
+    <path d="M18 112L18 128L7 139L-7 139L-18 128L-18 112L-7 101L7 101Z"/>
+    <path d="M258 112L258 128L247 139L233 139L222 128L222 112L233 101L247 101Z"/>
+  </g>
+  <g fill="{b}">
+    <path d="M138 -8L138 8L127 19L113 19L102 8L102 -8L113 -19L127 -19Z"/>
+    <path d="M138 232L138 248L127 259L113 259L102 248L102 232L113 221L127 221Z"/>
+  </g>
+</svg>

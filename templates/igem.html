@@ -1,0 +1,48 @@
+  <section class="intro intro--text" aria-labelledby="intro-title">
+    <div class="wrap">
+      <h1 id="intro-title">{{statement}}</h1>
+      <blockquote class="quote quote--large">
+        <p>“{{quote}}”</p>
+        <footer class="label">{{quote_source}}</footer>
+      </blockquote>
+      <p class="more"><a class="go" href="{{link_href}}">{{link_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="steps" aria-labelledby="steps-title">
+{{tab_steps}}
+    <div class="wrap">
+      <div class="sec-head"><h2 id="steps-title">{{steps_heading}}</h2></div>
+      <ol class="climb">
+{{steps}}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="villages" aria-labelledby="villages-title">
+{{tab_villages}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="villages-title">{{villages_heading}}</h2>
+        <div class="sec-head__aside">
+          <p>{{villages_text}}</p>
+          <p class="more"><a class="go" href="{{villages_href}}">{{villages_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></p>
+        </div>
+      </div>
+      <ul class="villages villages--marks">
+{{villages}}
+      </ul>
+      <p class="label credit-line">{{villages_credit}}</p>
+    </div>
+  </section>
+
+  <section class="section" id="years" aria-labelledby="years-title">
+{{tab_years}}
+    <div class="wrap">
+      <div class="sec-head"><h2 id="years-title">{{years_heading}}</h2><p class="sec-head__aside">{{years_note}}</p></div>
+      <ol class="years__chart">
+{{years}}
+      </ol>
+      <p class="label years__summary">{{years_summary}}</p>
+    </div>
+  </section>

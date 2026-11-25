@@ -1,0 +1,32 @@
+<!-- Marks in the lettering of the project logos (copy B, data/lettering.yml).
+     Filled in the text colour (currentColor); .lt-cut is drawn in the paper colour,
+     so the mark reads in both themes. build.py inlines each symbol as its own svg. -->
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- TAGC: the stop sign on the G, a filled octagon with an inner ring -->
+  <symbol id="lt-octagon" viewBox="0 0 24 24">
+    <path d="M7 1H17L23 7V17L17 23H7L1 17V7Z"/>
+    <path class="lt-cut" d="M7.8 3.2H16.2L20.8 7.8V16.2L16.2 20.8H7.8L3.2 16.2V7.8Z"/>
+  </symbol>
+  <!-- DentoZym: the tooth in place of the n -->
+  <symbol id="lt-tooth" viewBox="0 0 24 24">
+    <path d="M3 7C3 3.8 5.6 2.2 8.2 2.8C9.8 3.2 10.7 3.9 12 3.9C13.3 3.9 14.2 3.2 15.8 2.8C18.4 2.2 21 3.8 21 7C21 10 19.9 12 19.3 14.4L17.7 21.3C17.4 22.6 15.7 22.6 15.4 21.3L13.9 15.8C13.5 14.4 10.5 14.4 10.1 15.8L8.6 21.3C8.3 22.6 6.6 22.6 6.3 21.3L4.7 14.4C4.1 12 3 10 3 7Z"/>
+  </symbol>
+  <!-- ARALEX: the whole word, traced from the pixels of aralex.png (cap height 49px there).
+       No free font has its letters: both A's have a flat top, and the first A's left leg
+       is cut between the top and the crossbar (the second A's is whole); the strokes are a
+       fifth of the letter height; the X is a V over an inverted V, joined at a waist.
+       Letters at their places in the logo. -->
+  <symbol id="lt-aralex" viewBox="0 0 434 49">
+    <path d="M12 22L21 4Q23 0 27 0H42Q46 0 48 4L69 49H58L39 9H30L22 22Z M13 30H58L60 39H15L10 49H0L4 38Q6 30 13 30Z"/>
+    <path fill-rule="evenodd" transform="translate(73 0)" d="M0 0H50Q64 1 67 14V22Q67 28 63 30L54 36.5L68 49H51L37 37H11V49H0Z M11 9H47Q55 9 55 16V21Q55 28 48 28H11Z"/>
+    <path fill-rule="evenodd" transform="translate(144 0)" d="M0 49L20 5Q22 0 26 0H41Q47 0 50 4L70 49H59L55 39H16L11 49Z M29 10H43L52 30H20Z"/>
+    <path transform="translate(217 0)" d="M0 0H11V40H57V49H0Z"/>
+    <path transform="translate(280 0)" d="M0 0H62V9H10V20H44V30H10V40H62V49H0Z"/>
+    <path transform="translate(350 0)" d="M1 0H14L37 20H46L70 0H84L62 19L57 23.5L63 30L84 49H68L47 30H37L16 49H0L20 30L27 23.5L22 19Z"/>
+  </symbol>
+  <!-- LAC-MAN: the drop that stands for the A, with MAN written inside -->
+  <symbol id="lt-drop" viewBox="0 0 32 44">
+    <path d="M16 0C17.2 10 30 18 30 29A14 14 0 0 1 2 29C2 18 14.8 10 16 0Z"/>
+    <text class="lt-cut lt-drop-text" x="16" y="32" text-anchor="middle">{{text}}</text>
+  </symbol>
+</svg>

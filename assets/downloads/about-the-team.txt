@@ -1,0 +1,48 @@
+SynBioTeam, University of Stuttgart
+Short text for press and partners
+===================================
+
+SHORT (about 40 words)
+
+The SynBio Team is a student research team at the University of Stuttgart,
+based at the Institute of Biomedical Genetics. Bachelor's and Master's
+students from several STEM programmes run their own research project and
+take part in iGEM, the international competition for synthetic biology.
+
+
+LONG (about 90 words)
+
+The SynBio Team gives students of the University of Stuttgart the
+opportunity to carry out their own research project. We are Bachelor's and
+Master's students who organized ourselves into a team, advised by
+professors, PhD students and former team members in our weekly meetings.
+Besides the lab work, the team models its systems, raises its own funding,
+visits schools and designs everything it publishes. Since 2017 the team has
+taken part in iGEM, the international competition for synthetic biology,
+most recently with gold in 2025. Our current project is brobiotics, for
+iGEM 2027.
+
+
+CURRENT PROJECT
+
+brobiotics (iGEM 2027): an engineered E. coli Nissle 1917 that releases a
+therapeutic agent in the gut only when it detects two inflammation markers
+at once.
+
+
+CONTACT
+
+SynBio-Team of the University of Stuttgart
+Institute of Biomedical Genetics
+Department RNA-Biology & Bioinformatics
+Allmandring 31, 70569 Stuttgart, Germany
+synbioteam@ibmg.uni-stuttgart.de
+
+
+USING THE LOGO AND THE PHOTO
+
+- Please use the logo unchanged: do not recolour it, stretch it or take it
+  apart. On light backgrounds use the dark version, on dark backgrounds the
+  white one.
+- Photo credit: SynBio Team Stuttgart.
+- [GAP: whether the team wants to be asked before publication]

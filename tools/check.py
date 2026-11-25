@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""The automatic part of docs/REVIEW.md, run over the built pages.
+
+    python3 tools/check.py [path/to/send-mail.php]
+
+Checks every page in dist/ and the stylesheet. Prints one line per finding and
+a summary; exit code 1 if anything that must not ship was found. Gap markers
+are counted, not failed (the mockup shows them on purpose). Standard library only.
+"""
+import html
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent   # the repository root
+SITE = ROOT / "dist"
+CSS = SITE / "assets" / "site.css"
+
+BANNED = re.compile(r"\b(empower\w*|unlock\w*|seamless\w*|leverag\w*|harness\w*|cutting-edge|innovative|next-generation|"
+                    r"state-of-the-art|game-changing|world-class|ultra-sensitive|journey|passionate|revolutioni[sz]\w*|supercharg\w*|unleash\w*)\b", re.I)
+BANNED_OK = ["most innovative reactor"]                                   # ANTIPATTERNS §8
+EXCLAIM_OK = ["Join our research group!", "as soon as possible!",
+              "A confirmation Mail has been sent to your Mailbox!"]        # ANTIPATTERNS §8
+EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
+GLYPH_ARROWS = re.compile(r"[→►▶]|──|&rarr;|&#9662;")
+LEFTOVERS = re.compile(r"\bwf-|wireframe|--wf|\bpill\b|Share Tech|Plus Jakarta|Space Grotesk|JetBrains|#8E82FE|#7B6EED|#6455DC", re.I)
+GERMAN = ["Tag der Wissenschaft", "Studieninfotag", "Netzwerk Bioverfahrenstechnik"]
+
+findings, gaps = [], Counter()
+
+
+def add(page, what):
+    findings.append(f"{page}: {what}")
+
+
+def visible_text(doc):
+    body = doc.split("<body", 1)[1]
+    body = re.sub(r"<(script|style|svg)\b.*?</\1>", " ", body, flags=re.S)
+    return html.unescape(re.sub(r"<[^>]+>", " ", body))
+
+
+def form_contract(php):
+    """{form: [field names]} from send-mail.php's $FORMS, read as text."""
+    text = Path(php).read_text(encoding="utf-8")
+    out = {}
+    for name, block in re.findall(r"'(\w+)'\s*=>\s*\[\s*'page'.*?'fields'\s*=>\s*\[(.*?)\]\s*,\s*\]", text, re.S):
+        out[name] = re.findall(r"'(\w+)'\s*=>\s*\[", block)
+    return out
+
+
+def check_pages(contract):
+    pages = sorted(SITE.rglob("*.html"))
+    for page in pages:
+        rel = str(page.relative_to(SITE))
+        doc = page.read_text(encoding="utf-8")
+        text = visible_text(doc)
+        gaps[rel] = len(re.findall(r"\[(?:GAP|VERIFY)\b", text))
+        for m in BANNED.finditer(text):
+            ctx = text[max(0, m.start() - 40): m.end() + 40]
+            if not any(ok in ctx for ok in BANNED_OK):
+                add(rel, f'banned word "{m.group(0)}"')
+        for m in re.finditer(r"[^.!?\n]{0,60}!", text):
+            if not any(ok in text[max(0, m.start() - 20): m.end() + 5] for ok in EXCLAIM_OK):
+                add(rel, f'exclamation mark: "…{m.group(0).strip()[-50:]}"')
+        if re.search(r"[·•]", text):
+            add(rel, "middle dot or bullet used as separator")
+        if EMOJI.search(text):
+            add(rel, "emoji")
+        if GLYPH_ARROWS.search(re.sub(r"<(script|style)\b.*?</\1>", "", doc, flags=re.S)):
+            add(rel, "text-glyph arrow")
+        if re.search(r'\sstyle="', doc):
+            add(rel, "inline style attribute")
+        tags = " ".join(re.findall(r"<[^>]+>", doc))           # class names and attributes, not visible text
+        if LEFTOVERS.search(tags):
+            add(rel, f"wireframe leftover: {LEFTOVERS.search(tags).group(0)}")
+        h1 = len(re.findall(r"<h1\b", doc))
+        if h1 != 1:
+            add(rel, f"{h1} <h1> elements")
+        levels = [int(x) for x in re.findall(r"<h([1-6])\b", doc)]
+        for a, b in zip(levels, levels[1:]):
+            if b > a + 1:
+                add(rel, f"heading level skips h{a} → h{b}")
+                break
+        for img in re.findall(r"<img\b[^>]*>", doc):
+            if " alt=" not in img:
+                add(rel, f"img without alt: {img[:60]}")
+        ids = Counter(re.findall(r'\sid="([^"]+)"', doc))
+        for i, n in ids.items():
+            if n > 1:
+                add(rel, f'duplicate id "{i}" ×{n}')
+        for href in re.findall(r'\shref="([^"]+)"', doc):
+            if re.match(r"(https?:|mailto:|tel:|data:)", href):
+                continue
+            path, _, frag = html.unescape(href).partition("#")
+            path = path.split("?")[0]
+            if path == "":
+                if frag and f'id="{frag}"' not in doc:
+                    add(rel, f"anchor #{frag} missing")
+                continue
+            target = (page.parent / path).resolve()
+            if re.search(r"/projects/(aralex|dentozym|brobiotics_old)/", str(target)):
+                continue                                       # archived wikis: not copied into the mockup
+            if not target.exists():
+                add(rel, f"broken link {href}")
+            elif frag and target.suffix == ".html" and f'id="{frag}"' not in target.read_text(encoding="utf-8"):
+                add(rel, f"anchor {href} missing in target")
+        for name in GERMAN:
+            if name in text and f'<span lang="de">{name}</span>' not in doc:
+                add(rel, f'German name "{name}" without lang="de"')
+        for form in re.findall(r"<form\b.*?</form>", doc, re.S):
+            fid = re.search(r'name="form" value="(\w+)"', form)
+            if not fid:
+                add(rel, "form without hidden form field")
+                continue
+            fid = fid.group(1)
+            names = [n for n in re.findall(r'\sname="(\w+)"', form) if n not in ("form", "website_url", "attachment")]
+            if "website_url" not in form:
+                add(rel, f"{fid}: honeypot website_url missing")
+            if 'action="send-mail.php"' not in form or 'method="post"' not in form:
+                add(rel, f"{fid}: action or method wrong")
+            if contract and fid in contract:
+                want = [n for n in contract[fid] if not (fid == "join" and n in ("birthday", "registration_number"))]
+                if names != want:
+                    add(rel, f"{fid}: fields {names} != send-mail.php {want}")
+    return pages
+
+
+def check_css():
+    css = CSS.read_text(encoding="utf-8")
+    own = css.split("Project theme classes, generated", 1)[0]      # the generated block may hold palette hex
+    own = own.split("Copies under review", 1)[0]                    # copies break rules on purpose until decided
+    # the project lettering (D52) is the one documented exception to the type rules:
+    # it is checked like the rest, except for weights and font sizes
+    start, end = "Project lettering (D52)", "end of project lettering"
+    lettering = own[own.index(start): own.index(end)] if start in own else ""
+    own = own.replace(lettering, "") if lettering else own
+
+    def clean(text):
+        text = re.sub(r":root[^{]*\{[^}]*\}", "", text)              # token blocks may hold hex
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+        return re.sub(r'url\("data:[^"]*"\)', "url()", text)
+    body, lettering = clean(own), clean(lettering.split("*/", 1)[-1])
+    rules = [(r"#[0-9a-fA-F]{3,8}\b", "raw hex outside the tokens"), (r"rgba?\(", "rgba()"),
+             (r"box-shadow|text-shadow", "shadow"), (r"gradient\(", "gradient"),
+             (r"backdrop-filter|blur\(", "blur"), (r"transition:\s*all", "transition: all"),
+             (r"@media[^{]*max-width", "max-width media query"),
+             (r"border-radius:(?!\s*(?:var\(--radius\)|0\b))", "radius other than 0")]
+    weight = [(r"font-weight:\s*(?:[1-3]00|[7-9]00)\b(?!\s+\d)", "weight outside 400/500/600")]
+    for text, checks in ((body, rules + weight), (lettering, rules)):
+        for pattern, what in checks:
+            for m in re.finditer(pattern, text):
+                add("site.css", f"{what}: {text[max(0, m.start() - 30): m.end() + 20].strip()!r}")
+    sizes = set(re.findall(r"font-size:\s*([^;}]+)", body))
+    allowed = {"var(--t-display)", "var(--t-h1)", "var(--t-h2)", "var(--t-h3)", "var(--t-body)", "var(--t-small)",
+               "var(--t-label)", "var(--t-year)", "11px", "22px", "inherit"}
+    for s in sorted(sizes - allowed):
+        add("site.css", f"font size off the scale: {s.strip()}")
+    if body.count("!important"):
+        add("site.css", f"!important ×{body.count('!important')} (reduced-motion override)")
+
+
+def check_lettering():
+    """The lettering fonts are subsets (tools/subset_lettering.py): they must hold every
+    letter the names in data/lettering.yml draw, and every font the stylesheet loads must exist."""
+    try:
+        import yaml
+    except ImportError:
+        return
+    src = ROOT
+    data = yaml.safe_load((src / "data" / "lettering.yml").read_text(encoding="utf-8"))
+    want = {" "} | {c for spec in data["names"].values() for part in spec["parts"] for c in str(part.get("text", ""))}
+    manifest = src / "fonts" / "lettering" / "subset-chars.txt"
+    have = set(manifest.read_text(encoding="utf-8").rstrip("\n")) if manifest.exists() else set()
+    if want - have:
+        add("lettering", f"font subsets lack {''.join(sorted(want - have))!r}: run tools/subset_lettering.py")
+    for url in re.findall(r'url\("(fonts/lettering/[^"]+)"\)', CSS.read_text(encoding="utf-8")):
+        if not (SITE / "assets" / url).exists():
+            add("lettering", f"missing font file {url}")
+
+
+def main():
+    php = sys.argv[1] if len(sys.argv) > 1 else None
+    contract = form_contract(php) if php else None
+    pages = check_pages(contract)
+    check_css()
+    check_lettering()
+    for f in findings:
+        print(f)
+    print(f"\n{len(pages)} pages, {len(findings)} findings")
+    print("gap and verify markers per page: " + ", ".join(f"{p} {n}" for p, n in sorted(gaps.items()) if n))
+    if contract:
+        print("send-mail.php fields: " + "; ".join(f"{k}: {', '.join(v)}" for k, v in contract.items()))
+    sys.exit(1 if findings else 0)
+
+
+if __name__ == "__main__":
+    main()

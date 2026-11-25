@@ -1,0 +1,41 @@
+# Site-wide facts. Every page reads these; nothing here is repeated in layout code.
+name: SynBioTeam
+legal_name: SynBio-Team of the University of Stuttgart
+institute: Institute of Biomedical Genetics          # full English name (FUSION Q26)
+department: Department RNA-Biology & Bioinformatics
+address:
+  - Allmandring 31
+  - 70569 Stuttgart, Germany
+email: synbioteam@ibmg.uni-stuttgart.de             # decided 2026-11-17
+
+nav:                                                 # FUSION Q11: B's six
+  - { label: Projects, href: "projects.html" }
+  - { label: iGEM,     href: "igem.html" }
+  - { label: About,    href: "about.html" }          # Team is a subpage of About
+  - { label: News,     href: "news.html" }
+  - { label: Join,     href: "join.html" }
+  - { label: Contact,  href: "contact.html" }
+
+socials:                                             # icons: DESIGN.md §9
+  - { label: Instagram, href: "https://www.instagram.com/igem_stuttgart/", icon: instagram }
+  - { label: LinkedIn,  href: "https://www.linkedin.com/company/synbio-team-stuttgart/", icon: linkedin }
+  - { label: Institute of Biomedical Genetics, href: "https://www.ibmg.uni-stuttgart.de/", icon: institute }
+
+legal:                                               # footer legal row (FUSION Q15, Q24, Q9)
+  - { label: Legal notice,   href: "impressum.html" }
+  - { label: Privacy policy, href: "datenschutz.html" }
+  - { label: Credits,        href: "credits.html" }
+  - { label: Glossary,       href: "glossary.html" }
+
+footer_line: ["© 2026 SynBioTeam, University of Stuttgart"]   # Build B (V2 decided, round 5)
+
+current_project: brobiotics                          # drives the torn strip on the homepage
+copyright_year: 2026
+
+forms:                                               # texts around every form (Build A join/contact/sponsor.html)
+  optional: optional
+  accept: ".pdf,.doc,.docx,.odt,.txt,.jpg,.jpeg,.png"   # = send-mail.php UPLOAD_TYPES
+  remove_file: Remove the selected file
+  trap: Leave this field empty
+  error: "Sorry, the message could not be sent. Please try again later or email us at {email}."
+  mockup_note: "[Mockup: sending is not connected]"

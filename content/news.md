@@ -1,0 +1,21 @@
+---
+# News from the lab: a small newsletter. One Markdown file per issue in
+# content/news/, numbered in order (01, 02, …); the newest is shown first.
+# type: technique (a method explained) | breakthrough (a result) | team (anything else)
+# Front matter: title, type, audience, date, project, summary, in_short (three points),
+# figure (optional, a line graphic from templates/figures/), photo (optional).
+title: News from the lab – SynBioTeam Stuttgart
+description: A small newsletter from the SynBio Team's lab, with techniques explained and results as they come in.
+eyebrow: [Newsletter, brobiotics, iGEM 2027]
+statement: News from the lab.
+lede: Techniques we use, explained for everyone, and results as they come in. Newest issue first.
+home_heading: News from the lab
+list_heading: All issues
+home_count: 1        # the homepage shows the newest issue only (2026-11-18)
+# audience: who the issue is written for; shown next to the type.
+audiences: [For everyone, For students in the lab]
+types:
+  technique: Technique
+  breakthrough: Breakthrough
+  team: From the team
+---

@@ -1,0 +1,37 @@
+  <div class="wrap">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs label">
+        <li><a href="../news.html">News from the lab</a></li>
+        <li aria-current="page">Issue {{issue}}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <article class="news-item news-item--{{type_key}}" aria-labelledby="news-title">
+    <header class="wrap news-masthead">
+      <p class="news-masthead__bar"><span class="news-masthead__name">News from the lab</span><span class="news-masthead__issue">Issue {{issue}}</span></p>
+      <p class="news-kicker label"><span class="news-kicker__type">{{type}}</span><span class="{{date_cls}}">{{date}}</span><a href="../projects/{{project}}.html">{{project_name}}</a><span class="news-kicker__for">{{audience}}</span></p>
+      <h1 id="news-title" class="news-item__title {{title_cls}}">{{title}}</h1>
+      <p class="news-item__lede {{summary_cls}}">{{summary}}</p>
+    </header>
+
+    <div class="wrap news-layout">
+      <div class="news-layout__main prose">
+{{figure}}
+{{body}}
+      </div>
+      <aside class="news-layout__aside" aria-label="In short">
+        <div class="news-short">
+          <p class="label">In short</p>
+          <ol class="news-short__list">{{in_short}}</ol>
+        </div>
+{{photo}}
+        <div class="aside-block">
+          <p class="label">Questions about this issue?</p>
+          <a class="go" href="../contact.html?subject=News%20issue%20{{issue}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="wrap news-pager" aria-label="Issues">{{pager}}</nav>
+  </article>

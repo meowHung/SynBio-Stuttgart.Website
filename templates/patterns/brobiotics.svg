@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <!-- brobiotics (2027): the squiggle tile from the outreach flyer banner. Unchanged motif. -->
+  <rect width="240" height="240" fill="{ground}"/>
+  <g fill="none" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="{a}" d="M-20 40H60Q92 40 92 72Q92 100 124 100H148Q180 100 180 68Q180 40 212 40H260"/>
+    <path stroke="{b}" d="M-20 168H24Q52 168 52 196Q52 216 76 216H140Q168 216 168 188V184Q168 168 184 168H260"/>
+    <path stroke="{c}" d="M20 92V116Q20 132 36 132H60"/>
+    <path stroke="{c}" d="M108 150H124Q140 150 140 134"/>
+    <path stroke="{b}" d="M228 92V128"/>
+  </g>
+  <g fill="none" stroke="{ground}" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 14">
+    <path d="M-20 40H60Q92 40 92 72Q92 100 124 100H148Q180 100 180 68Q180 40 212 40H260"/>
+    <path d="M-20 168H24Q52 168 52 196Q52 216 76 216H140Q168 216 168 188V184Q168 168 184 168H260"/>
+    <path d="M20 92V116Q20 132 36 132H60"/>
+    <path d="M228 92V128"/>
+  </g>
+  <g>
+    <circle cx="128" cy="24" r="3" fill="{c}"/>
+    <circle cx="16" cy="72" r="3" fill="{a}"/>
+    <circle cx="84" cy="140" r="3" fill="{a}"/>
+    <circle cx="200" cy="132" r="3" fill="{c}"/>
+    <circle cx="60" cy="74" r="2.5" fill="{b}"/>
+    <circle cx="236" cy="228" r="2.5" fill="{a}"/>
+    <circle cx="108" cy="232" r="3" fill="{c}"/>
+    <circle cx="6" cy="214" r="2.5" fill="{c}"/>
+    <circle cx="204" cy="96" r="2.5" fill="{a}"/>
+    <circle cx="140" cy="60" r="2.5" fill="{b}"/>
+  </g>
+</svg>
