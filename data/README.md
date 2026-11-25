@@ -29,7 +29,7 @@ Folders hold **one file per entry** (TECH.md §2), so Pages CMS can edit them as
 # Contributors (called sponsors on the old site; the team cannot accept sponsoring, 2026-11-18).
 # Entries, logos and links unchanged from the live site (Build A index.html), decided 2026-11-17.
 # Dr. Monika Hann: Build A's category text (FUSION C19).
-# logo: file in assets/sponsors/; individuals have no logo.
+# logo: file in images/contributors/; individuals have no logo.
 ```
 
 ## outreach/

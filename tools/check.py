@@ -16,6 +16,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent   # the repository root
 SITE = ROOT / "dist"
@@ -91,6 +92,22 @@ def check_pages(contract):
         for img in re.findall(r"<img\b[^>]*>", doc):
             if " alt=" not in img:
                 add(rel, f"img without alt: {img[:60]}")
+            if " width=" not in img or " height=" not in img:          # the page would jump while it loads
+                add(rel, f"img without width and height: {img[:60]}")
+        for pic in re.findall(r"<picture>.*?</picture>", doc, re.S):
+            if 'alt=""' in pic:                                       # photos (CMS uploads too) need a description
+                src = re.search(r'<img\b[^>]*\ssrc="([^"]+)"', pic)
+                add(rel, "photo without a description (alt): " + (src.group(1) if src else pic[:60]))
+        for tag in re.findall(r"<(?:img|source)\b[^>]*>", doc):       # every image address, srcset included
+            urls = re.findall(r'\ssrc="([^"]+)"', tag)
+            urls += [u.split()[0] for s in re.findall(r'\ssrcset="([^"]+)"', tag) for u in s.split(",") if u.strip()]
+            for url in urls:
+                if url.startswith("data:"):
+                    continue
+                if re.match(r"(?i)([a-z][a-z0-9+.-]*:|//)", url):
+                    add(rel, f"image from another server (privacy policy): {url[:60]}")
+                elif not (page.parent / unquote(html.unescape(url))).resolve().exists():
+                    add(rel, f"missing image {url}")
         ids = Counter(re.findall(r'\sid="([^"]+)"', doc))
         for i, n in ids.items():
             if n > 1:
@@ -104,7 +121,7 @@ def check_pages(contract):
                 if frag and f'id="{frag}"' not in doc:
                     add(rel, f"anchor #{frag} missing")
                 continue
-            target = (page.parent / path).resolve()
+            target = (page.parent / unquote(path)).resolve()      # a CMS file name may hold %20
             if not target.exists():
                 add(rel, f"broken link {href}")
             elif frag and target.suffix == ".html" and f'id="{frag}"' not in target.read_text(encoding="utf-8"):

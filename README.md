@@ -22,7 +22,9 @@ Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.htm
 | `content/` | page texts (Markdown with front matter): pages, `legal/`, `news/`, `projects/`, `partials/` |
 | `data/` | facts: site, projects, team, contributors, outreach, glossary, lettering, the overview's texts |
 | `templates/` | page templates, icon sprite, pixel pictures, pattern tiles, iGEM village marks, watermark marks |
-| `assets/` | stylesheet, scripts, fonts, photos, logos, games |
+| `assets/` | stylesheet, scripts, fonts, games, downloads |
+| `images/` | photos and logos (copied into `dist/assets/`) |
+| `media/` | uploads from Pages CMS (`/media/…`) |
 | `fonts/lettering/` | the full lettering fonts and licences; not published, only their subsets in `assets/fonts/lettering/` |
 | `static/` | copied to `dist/` unchanged: `send-mail.php`, `lib/PHPMailer/`, `.htaccess`, `robots.txt`, the archived iGEM wikis in `projects/` |
 | `tools/` | `build.py` (with Build B's `render.py`), `check.py`, `archives.sha256`, `subset_lettering.py`, `mark_grids.py`, `checkfig.py`; `dev/` review helpers (see its README) |
