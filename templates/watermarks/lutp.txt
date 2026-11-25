@@ -1,4 +1,4 @@
-; Watermark mark (DESIGN §2c): the bent pipe, 25 x 25 cells, traced from assets/projects/lutp.png.
+; Watermark mark (DESIGN §2c): the bent pipe, 25 x 25 cells, traced from images/projects/lutp.png.
 ; Made by tools/dev/trace_marks.py (round 14; ARALEX retraced in round 16). '#' cell, '.' empty.
 .................#####...
 ................#####...#

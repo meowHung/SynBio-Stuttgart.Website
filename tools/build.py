@@ -6,7 +6,7 @@
                                       on any finding or any [GAP:/[VERIFY: marker (TECH.md §1)
     (Python 3.12 or newer; packages in tools/requirements.txt; Pillow makes photo sizes)
 
-Reads   content/ data/ templates/ assets/ static/ (the repository root, TECH.md §2)
+Reads   content/ data/ templates/ assets/ images/ media/ static/ (the repository root, TECH.md §2)
 Writes  dist/                    the site: opens from disk, no server needed (git-ignored)
         overview.html            overview of every page and any copies under review (git-ignored)
 
@@ -21,6 +21,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -134,26 +135,138 @@ r.gloss_start = lambda base="": r.GLOSS.update(active=False)    # F28: no glossa
 r.line_figure = lambda slug, caption="": ""                     # F20: line figures after team review
 
 
-def responsive(file):
-    """B's resized photos without Pillow: use the copies in assets/img/ if they
-    exist (B made them), otherwise the original (DESIGN.md §2b, TECH.md §1)."""
-    src = SITE / "assets" / file
-    if src.suffix.lower() not in (".jpg", ".jpeg") or not src.exists():
+# ---------------------------------------------------------------------------
+# Images (TECH.md §2, switch step 2d). Two source folders, one way to name a file:
+#   images/  photos and logos the team manages, named from images/ ('photos/lab.jpg';
+#            'images/photos/lab.jpg' works too). Copied into dist/assets/, so their
+#            addresses stay what they were before the folders were split.
+#   media/   uploads from Pages CMS, named the way the CMS writes them
+#            ('/media/news/x.jpg'; .pages.yml: media output /media). Copied to dist/media/.
+# Every JPEG photo gets its phone and tablet sizes (Pillow, tools/requirements.txt),
+# and a photo whose data has no width and height gets them from the file, so a
+# CMS upload needs neither. Without Pillow, pages use the original files.
+# ---------------------------------------------------------------------------
+IMAGES = ROOT / "images"
+MEDIA = ROOT / "media"
+SIZES = SITE / "assets" / "img"      # the made sizes of every photo
+
+
+def image_file(ref):
+    """An image named in content or data → (its file in dist/, its address from the site root)."""
+    rel = unquote(str(ref).strip()).lstrip("/")
+    if not rel.startswith("media/"):
+        rel = "assets/" + rel.removeprefix("images/")
+    return SITE / rel, quote(rel)
+
+
+def svg_size(svg):
+    """(width, height) of an SVG, from its viewBox (or its width and height)."""
+    text = svg.read_text(encoding="utf-8", errors="ignore")[:2000]
+    vb = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', text)
+    if vb:
+        return float(vb.group(1)), float(vb.group(2))
+    return float(re.search(r'\swidth="([\d.]+)', text).group(1)), float(re.search(r'\sheight="([\d.]+)', text).group(1))
+
+
+def image_size(src):
+    """(width, height) of an image file as it is shown: a phone photo stored on its
+    side (EXIF orientation 5–8) counts as turned upright."""
+    if src.suffix.lower() == ".svg":
+        return tuple(round(x) for x in svg_size(src))
+    if r._PIL is None:
+        raise SystemExit(f"{src.relative_to(SITE).as_posix()}: no width and height in the data, and Pillow "
+                         "(tools/requirements.txt) is not installed to read them from the file")
+    with r._PIL.open(src) as im:
+        turned = im.getexif().get(0x0112, 1) in (5, 6, 7, 8)
+        return (im.height, im.width) if turned else (im.width, im.height)
+
+
+def sized_copies(src, address):
+    """render.responsive for images/ and media/ alike: the sizes of a JPEG photo, made
+    once per build in dist/assets/img/ (same widths and quality), turned upright first.
+    [(width, jpg address, webp address)] from the site root, or None (no Pillow,
+    not a JPEG, or the file is missing)."""
+    if r._PIL is None or src.suffix.lower() not in (".jpg", ".jpeg") or not src.exists():
         return None
-    stem = src.stem.replace(" ", "-")
+    from PIL import ImageOps
+    SIZES.mkdir(exist_ok=True)
+    rel = src.relative_to(SITE)
+    # images/ keeps B's names (lab-960.webp); a media/ upload carries its folder (media-news-x-960.webp)
+    stem = (src.stem if rel.parts[0] == "assets" else "-".join(rel.with_suffix("").parts)).replace(" ", "-")
     variants = []
-    for webp in sorted((SITE / "assets" / "img").glob(f"{stem}-*.webp"),
-                       key=lambda p: int(p.stem.rsplit("-", 1)[1])):
-        w = int(webp.stem.rsplit("-", 1)[1])
-        jpg = webp.with_suffix(".jpg")
-        variants.append((w, f"img/{jpg.name}" if jpg.exists() else file, f"img/{webp.name}"))
-    return variants or None
+    with r._PIL.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        widths = [w for w in r.IMAGE_WIDTHS if w < im.width] + [min(im.width, r.IMAGE_WIDTHS[-1])]
+        for w in sorted(set(widths)):
+            full = w >= im.width                     # full size: the original JPEG is used as is
+            jpg = src if full else SIZES / f"{stem}-{w}.jpg"
+            webp = SIZES / f"{stem}-{w}.webp"
+            if not (webp.exists() and (full or jpg.exists())):    # a photo used on two pages is made once
+                small = im if full else im.resize((w, round(im.height * w / im.width)), r._PIL.LANCZOS)
+                if not full:
+                    small.save(jpg, "JPEG", quality=82, optimize=True, progressive=True)
+                small.save(webp, "WEBP", quality=80, method=6)
+            variants.append((w, address if full else f"assets/img/{quote(jpg.name)}", f"assets/img/{quote(webp.name)}"))
+    return variants
 
 
-if r._PIL is None:   # without Pillow: B's resized copies in assets/img/, or the original
-    r.responsive = responsive
-# with Pillow (tools/requirements.txt), render's own responsive() makes any missing
-# size in dist/assets/img/, so new photos get their phone sizes too (TECH.md §1)
+def picture(file, alt, width=None, height=None, base="", sizes="(min-width: 1024px) 60vw, 100vw"):
+    """Replaces render.picture: <picture> with WebP and JPEG sizes, or a plain <img>.
+    Takes images/ and media/ files; width and height from the file when not given."""
+    src, address = image_file(file)
+    if not (width and height) and src.exists():
+        width, height = image_size(src)
+    size = f' width="{esc(width)}" height="{esc(height)}"' if width and height else ""   # check.py reports it if missing
+    v = sized_copies(src, address)
+    if not v:
+        return f'<img src="{base}{esc(address)}" alt="{esc(alt)}"{size} loading="lazy">'
+    webp = ", ".join(f"{base}{esc(w2)} {w}w" for w, _, w2 in v)
+    jpg = ", ".join(f"{base}{esc(j)} {w}w" for w, j, _ in v)
+    fallback = next((j for w, j, _ in v if w == 960), v[-1][1])
+    return (f'<picture><source type="image/webp" srcset="{webp}" sizes="{sizes}">'
+            f'<img src="{base}{esc(fallback)}" srcset="{jpg}" sizes="{sizes}" alt="{esc(alt)}"{size} loading="lazy"></picture>')
+
+
+_figure = r.figure
+
+
+def figure(photo, **kwargs):
+    """render.figure, also for a photo given as just a file name (a CMS image field) or
+    without width and height (a CMS upload): those come from the file."""
+    photo = {"file": photo} if isinstance(photo, str) else dict(photo)
+    photo.setdefault("alt", "")                                  # check.py reports a photo without a description
+    if not (photo.get("width") and photo.get("height")):
+        src, _ = image_file(photo["file"])
+        photo["width"], photo["height"] = image_size(src) if src.exists() else ("", "")
+    return _figure(photo, **kwargs)
+
+
+r.picture, r.figure = picture, figure     # B's figure(), member_figure() and news pages use these too
+
+
+def md_image(self, tokens, idx, options, env):
+    """An image in Markdown text (from the CMS: ![What it shows](/media/news/x.jpg)):
+    the same <picture> as everywhere, with sizes, width and height. Its addresses are
+    written from the site root and made relative per page in base_page (from_root).
+    An image on another server is not loaded (that would send the visitor's address
+    there, which the privacy policy doesn't cover); it becomes a link to it."""
+    token = tokens[idx]
+    src = token.attrGet("src") or ""
+    alt = self.renderInlineAsText(token.children or [], options, env)
+    if re.match(r"(?i)([a-z][a-z0-9+.-]*:|//)", src):
+        return f'<a href="{esc(src)}">{esc(alt or src)}</a>'
+    return picture(src, alt, base="/")
+
+
+MD.add_render_rule("image", md_image)
+
+
+def from_root(page, base):
+    """Addresses written from the site root (/media/…, /assets/…: how the CMS names its
+    uploads) become relative to the page, so the site still opens from disk (TECH §1)."""
+    def fix(m):
+        return m.group(1) + re.sub(r"(^|,\s*)/(?=(?:media|assets)/)", lambda k: k.group(1) + base, m.group(2)) + '"'
+    return re.sub(r'(\s(?:src|srcset|href)=")([^"]*)"', fix, page)
 
 # ---------------------------------------------------------------------------
 # small helpers
@@ -234,7 +347,7 @@ def base_page(site, *, title, description, base, body_class, content, nav_curren
         "socials": socials, "legal": legal, "footer_line": line,
         "footer_ring": r.logo_ring(), "watermark": page_watermark(body_class),
     })
-    return finish(page)
+    return finish(from_root(page, base))
 
 
 r.base_page = base_page
@@ -252,14 +365,8 @@ def write(site, name, meta, content, *, base="", nav_current=None, body_class=""
 # shared pieces
 # ---------------------------------------------------------------------------
 def logo_size(svg, height=44):
-    """width and height attributes for an SVG logo, from its viewBox (or width/height)."""
-    text = svg.read_text(encoding="utf-8", errors="ignore")[:2000]
-    vb = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', text)
-    if vb:
-        vw, vh = float(vb.group(1)), float(vb.group(2))
-    else:
-        vw = float(re.search(r'\swidth="([\d.]+)', text).group(1))
-        vh = float(re.search(r'\sheight="([\d.]+)', text).group(1))
+    """width and height attributes for an SVG logo, scaled to a height."""
+    vw, vh = svg_size(svg)
     return round(height * vw / vh), height
 
 
@@ -906,20 +1013,27 @@ def hash_stylesheet():
     return name
 
 
-def copy_static():
-    """static/ goes to dist/ byte for byte (TECH.md §6): the archived wikis,
-    send-mail.php with PHPMailer, .htaccess, robots.txt. Never parsed, and never
-    allowed to overwrite a generated file."""
-    if not STATIC.exists():
+def copy_folder(folder, dest_root, skip=()):
+    """Every file of a source folder into dist/, byte for byte. Never allowed to
+    overwrite a file that is already there (a generated one, or one from another folder)."""
+    if not folder.exists():
         return
-    for src in sorted(STATIC.rglob("*")):
-        if src.is_dir() or src.name == ".DS_Store":
+    for src in sorted(folder.rglob("*")):
+        rel = src.relative_to(folder)
+        if src.is_dir() or src.name == ".DS_Store" or rel.as_posix() in skip:
             continue
-        dest = SITE / src.relative_to(STATIC)
+        dest = dest_root / rel
         if dest.exists():
-            raise SystemExit(f"static/{src.relative_to(STATIC).as_posix()} would overwrite a generated file")
+            raise SystemExit(f"{folder.name}/{rel.as_posix()} would overwrite "
+                             f"dist/{dest.relative_to(SITE).as_posix()}: rename one of them")
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest)
+
+
+def copy_static():
+    """static/ goes to dist/ byte for byte (TECH.md §6): the archived wikis,
+    send-mail.php with PHPMailer, .htaccess, robots.txt. Never parsed."""
+    copy_folder(STATIC, SITE)
 
 
 # ---------------------------------------------------------------------------
@@ -974,7 +1088,9 @@ def render_overview(projects):
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
-    shutil.copytree(SRC / "assets", SITE / "assets")
+    shutil.copytree(SRC / "assets", SITE / "assets", ignore=shutil.ignore_patterns(".DS_Store"))
+    copy_folder(IMAGES, SITE / "assets", skip={"README.md"})    # photos and logos keep their addresses
+    copy_folder(MEDIA, SITE / "media", skip={"README.md"})      # CMS uploads, at /media/ as the CMS writes them
     site = read_yaml(r.DATA / "site.yml")
     projects = read_yaml(r.DATA / "projects.yml")
     contributors = read_yaml(r.DATA / "contributors.yml")
