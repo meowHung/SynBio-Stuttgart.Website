@@ -10,7 +10,8 @@ The website of the SynBioTeam (University of Stuttgart, iGEM): the fused design 
 
 ## Build and check
 ```sh
-python3 tools/build.py      # Python >= 3.12 with PyYAML; writes dist/ and overview.html
+python3 -m pip install -r tools/requirements.txt   # once
+python3 tools/build.py      # Python >= 3.12; writes dist/ and overview.html
 python3 tools/check.py      # must end with "0 findings"
 ```
 Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.html` are generated: never edit them, change the sources and rebuild. Forms only send on the real server (Strato, with `mail-config.php`, which is never in this repository).

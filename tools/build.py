@@ -4,7 +4,7 @@
     python3 tools/build.py            preview: gap markers show, as in the mockup
     python3 tools/build.py --live     the same build, then tools/check.py --live: fails (exit 1)
                                       on any finding or any [GAP:/[VERIFY: marker (TECH.md §1)
-    (Python 3.12 or newer, PyYAML; Pillow optional)
+    (Python 3.12 or newer; packages in tools/requirements.txt; Pillow makes photo sizes)
 
 Reads   content/ data/ templates/ assets/ static/ (the repository root, TECH.md §2)
 Writes  dist/                    the site: opens from disk, no server needed (git-ignored)
@@ -86,7 +86,10 @@ def responsive(file):
     return variants or None
 
 
-r.responsive = responsive
+if r._PIL is None:   # without Pillow: B's resized copies in assets/img/, or the original
+    r.responsive = responsive
+# with Pillow (tools/requirements.txt), render's own responsive() makes any missing
+# size in dist/assets/img/, so new photos get their phone sizes too (TECH.md §1)
 
 # ---------------------------------------------------------------------------
 # small helpers
