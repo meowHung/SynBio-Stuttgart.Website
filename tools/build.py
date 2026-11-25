@@ -56,6 +56,15 @@ def copy_static():
     copy_folder(STATIC, SITE)
 
 
+def readable_for_the_server():
+    """Every folder 755 and file 644 in dist/. The web server runs as another user;
+    a source file that is private on the Mac (600) kept that mode in dist/, rsync
+    carried it to Strato, and the server answered 403 (2026-11-25, the .htaccess test)."""
+    SITE.chmod(0o755)
+    for p in SITE.rglob("*"):
+        p.chmod(0o755 if p.is_dir() else 0o644)
+
+
 def main():
     if SITE.exists():
         shutil.rmtree(SITE)
@@ -89,6 +98,7 @@ def main():
     render_overview(projects)
     hash_stylesheet()
     copy_static()
+    readable_for_the_server()
     pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html") if not ARCHIVES.match(p.relative_to(SITE).as_posix()))
     print(f"{len(pages)} pages in dist/:", ", ".join(pages))
     if "--live" in sys.argv[1:]:          # the live build: every check must pass, no gap marker may show

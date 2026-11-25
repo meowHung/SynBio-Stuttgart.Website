@@ -226,6 +226,17 @@ def check_archives():
             add("archives", f"changed: {rel}")
 
 
+def check_permissions():
+    """The web server runs as another user: every file in dist/ must be readable for
+    everyone, every folder enterable (a private file came back as 403 on Strato)."""
+    import stat
+    for p in sorted([SITE] + list(SITE.rglob("*"))):
+        mode = p.stat().st_mode
+        need = stat.S_IROTH | stat.S_IXOTH if p.is_dir() else stat.S_IROTH
+        if mode & need != need:
+            add("permissions", f"not readable for the web server: {p.relative_to(ROOT).as_posix()} ({stat.filemode(mode)})")
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     live = "--live" in sys.argv[1:]
@@ -236,6 +247,7 @@ def main():
     check_css()
     check_lettering()
     check_archives()
+    check_permissions()
     if live:
         for page, n in sorted(gaps.items()):
             if n:
