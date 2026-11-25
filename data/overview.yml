@@ -23,6 +23,7 @@ projects_heading: Project pages
 pairs_heading: Copies to review
 pairs_note: ""
 pair_labels: [page, copy]
-pairs: []   # none open (round 12 copies decided in round 13); a new copy goes here as { id, what, href, href2 }
+pairs:      # copies to review; a new copy goes here as { id, what, href, href2 }
+  - { id: Q23, what: "News: text written before the first heading opens the article (option A; the opening is a sample)", href: news/02-plate-reader.html, href2: news/02-plate-reader-copy-a.html }
 provisional_heading: Kept provisionally, judged on this mockup
 provisional: []   # none since round 13 (FUSION §16)
