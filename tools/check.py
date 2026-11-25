@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """The automatic part of docs/REVIEW.md, run over the built pages.
 
-    python3 tools/check.py [path/to/send-mail.php]      (default: static/send-mail.php)
+    python3 tools/check.py [--live] [path/to/send-mail.php]      (default: static/send-mail.php)
+
+--live (used by build.py --live): every [GAP:/[VERIFY: marker on a page is a finding too.
 
 Checks every page in dist/ and the stylesheet, and that the archived wikis in
 dist/ are byte-identical to tools/archives.sha256 (TECH §6). Prints one line per finding and
@@ -201,13 +203,19 @@ def check_archives():
 
 
 def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    live = "--live" in sys.argv[1:]
     default = ROOT / "static" / "send-mail.php"
-    php = sys.argv[1] if len(sys.argv) > 1 else (str(default) if default.exists() else None)
+    php = args[0] if args else (str(default) if default.exists() else None)
     contract = form_contract(php) if php else None
     pages = check_pages(contract)
     check_css()
     check_lettering()
     check_archives()
+    if live:
+        for page, n in sorted(gaps.items()):
+            if n:
+                add(page, f"{n} gap/verify marker{'s' if n > 1 else ''}: the live site must not show them")
     for f in findings:
         print(f)
     print(f"\n{len(pages)} pages, {len(findings)} findings")

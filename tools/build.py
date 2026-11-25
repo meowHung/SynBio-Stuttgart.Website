@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build the fused SynBioTeam mockup.
+"""Build the SynBioTeam website.
 
-    python3 tools/build.py            (Python 3.12 or newer, PyYAML; Pillow optional)
+    python3 tools/build.py            preview: gap markers show, as in the mockup
+    python3 tools/build.py --live     the same build, then tools/check.py --live: fails (exit 1)
+                                      on any finding or any [GAP:/[VERIFY: marker (TECH.md §1)
+    (Python 3.12 or newer, PyYAML; Pillow optional)
 
-Reads   content/ data/ templates/ assets/ (the repository root, TECH.md §2)
+Reads   content/ data/ templates/ assets/ static/ (the repository root, TECH.md §2)
 Writes  dist/                    the site: opens from disk, no server needed (git-ignored)
         overview.html            overview of every page and any copies under review (git-ignored)
 
@@ -11,7 +14,7 @@ B's tools/render.py is imported unchanged for the design machinery (pattern tile
 theme classes, torn edges and tongues, watermark, favicon, footer ring, pixel art,
 photos, medal stairs, games, news). The page renderers below implement the fused
 page structures of docs/DESIGN.md §12. Every string on a page comes from
-source/content or source/data; this file holds layout only.
+content/ or data/; this file holds layout only.
 """
 
 import re
@@ -938,6 +941,9 @@ def main():
     copy_static()
     pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html") if not ARCHIVES.match(p.relative_to(SITE).as_posix()))
     print(f"{len(pages)} pages in dist/:", ", ".join(pages))
+    if "--live" in sys.argv[1:]:          # the live build: every check must pass, no gap marker may show
+        import subprocess
+        sys.exit(subprocess.call([sys.executable, str(HERE / "check.py"), "--live"]))
 
 
 if __name__ == "__main__":
