@@ -487,7 +487,7 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
    Around it the torn rim (.tear__rim, round 13): a layer in a darker paper
    tone, 0–16px deeper and one step wider at the stepped sides, irregular, never
    a uniform offset, so it reads as torn paper, not as a shadow. All outlines
-   are generated per project by tools/build.py (tongue_detail). DESIGN.md §11.7. */
+   are generated per project by tools/generator/design.py (tongue_detail). DESIGN.md §11.7. */
 .tear--header { height: 376px; margin: var(--s-5) 0 0; }
 @media (min-width: 640px) { .tear--header { height: 440px; } }
 .tear--header .wrap { height: 100%; display: flex; align-items: flex-start; }
