@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent   # the repository root
 SITE = ROOT / "dist"
-CSS = SITE / "assets" / "site.css"
+CSS = next(iter(sorted((SITE / "assets").glob("site*.css"))), SITE / "assets" / "site.css")   # site.<hash>.css since step 2c
 ARCHIVES = re.compile(r"^projects/(aralex|dentozym|brobiotics_old)/")   # the archived iGEM wikis (TECH §6)
 
 BANNED = re.compile(r"\b(empower\w*|unlock\w*|seamless\w*|leverag\w*|harness\w*|cutting-edge|innovative|next-generation|"

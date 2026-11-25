@@ -824,6 +824,21 @@ def rim_tokens(projects):
     return "\n".join(out) + "\n"
 
 
+def hash_stylesheet():
+    """site.css becomes site.<hash>.css (TECH.md §1 item 6): the name changes whenever
+    the content does, so no browser keeps an old stylesheet. Every generated page
+    and the overview are pointed at the new name; the archived wikis are not touched."""
+    import hashlib
+    css = SITE / "assets" / "site.css"
+    name = f"site.{hashlib.sha256(css.read_bytes()).hexdigest()[:10]}.css"
+    css.rename(css.with_name(name))
+    for page in [p for p in SITE.rglob("*.html") if not ARCHIVES.match(p.relative_to(SITE).as_posix())] + [ROOT / "overview.html"]:
+        text = page.read_text(encoding="utf-8")
+        if "assets/site.css" in text:
+            page.write_text(text.replace("assets/site.css", f"assets/{name}"), encoding="utf-8")
+    return name
+
+
 def copy_static():
     """static/ goes to dist/ byte for byte (TECH.md §6): the archived wikis,
     send-mail.php with PHPMailer, .htaccess, robots.txt. Never parsed, and never
@@ -938,6 +953,7 @@ def main():
     for i, p in enumerate(projects):
         render_project(site, p, projects[i - 1] if i else None, projects[i + 1] if i + 1 < len(projects) else None, partials)
     render_overview(projects)
+    hash_stylesheet()
     copy_static()
     pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html") if not ARCHIVES.match(p.relative_to(SITE).as_posix()))
     print(f"{len(pages)} pages in dist/:", ", ".join(pages))
