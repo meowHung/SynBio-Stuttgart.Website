@@ -1,7 +1,8 @@
 <?php
 /*
  * Form handler for all mail forms on the site:
- *   contact.html (form=contact), join.html (form=join), sponsor.html (form=sponsor)
+ *   contact.html (form=contact), join.html (form=join),
+ *   contributors.html (form=sponsor: the old name of the form, kept, nobody sees it)
  *
  * 1. Sends the entries to the team mailbox (Reply-To = the visitor).
  * 2. Sends the visitor a short confirmation mail with a fixed text
@@ -9,7 +10,12 @@
  * 3. Answers with JSON when the page sends the form in the background (fetch);
  *    without JavaScript it redirects to email-sent.html or back to the form.
  *
- * Mail goes through STRATO SMTP with PHPMailer. Settings live in mail-config.php.
+ * Mail goes through STRATO SMTP with PHPMailer. Settings live in mail-config.php,
+ * best outside the web folder (it is looked for here and up to two folders above).
+ *
+ * The labels below are the ones on the pages: they appear in the error messages
+ * ("Last name is missing") and in the mail to the team. tools/check.py compares the
+ * field names and the page of each form with the built pages.
  */
 
 use PHPMailer\PHPMailer\Exception;
@@ -27,7 +33,7 @@ const SENT_PAGE    = 'email-sent.html';
 
 /*
  * Fields per form: name => [label, max length, required, type]
- * type: line (single line), text (multi-line), email, date, digits, url
+ * type: line (single line), text (multi-line), email, url
  */
 $FORMS = [
     'contact' => [
@@ -38,7 +44,7 @@ $FORMS = [
         'upload'  => false,
         'fields'  => [
             'name'    => ['Name', 100, true, 'line'],
-            'email'   => ['E-Mail', 254, true, 'email'],
+            'email'   => ['E-mail', 254, true, 'email'],
             'subject' => ['Subject', 150, true, 'line'],
             'message' => ['Message', 5000, true, 'text'],
         ],
@@ -50,27 +56,25 @@ $FORMS = [
         'name'    => function ($v) { return $v['first_name'] . ' ' . $v['last_name']; },
         'upload'  => true,
         'fields'  => [
-            'first_name'          => ['First Name', 60, true, 'line'],
-            'last_name'           => ['Last Name', 60, true, 'line'],
-            'birthday'            => ['Birthday', 10, true, 'date'],
-            'major_term'          => ['Major & Term', 100, true, 'line'],
-            'email'               => ['E-Mail', 254, true, 'email'],
-            'registration_number' => ['Registration Number', 10, true, 'digits'],
-            'message'             => ['Why do you want to join?', 5000, true, 'text'],
+            'first_name' => ['First name', 60, true, 'line'],
+            'last_name'  => ['Last name', 60, true, 'line'],
+            'major_term' => ['Study programme and semester', 100, true, 'line'],
+            'email'      => ['E-mail', 254, true, 'email'],
+            'message'    => ['Why do you want to join?', 5000, true, 'text'],
         ],
     ],
     'sponsor' => [
-        'page'    => 'sponsor.html',
-        'kind'    => 'sponsoring request',
-        'subject' => function ($v) { return '[Sponsoring] ' . $v['company'] . ' (' . $v['first_name'] . ' ' . $v['last_name'] . ')'; },
+        'page'    => 'contributors.html',
+        'kind'    => 'request to become a contributor',
+        'subject' => function ($v) { return '[Contributor] ' . $v['company'] . ' (' . $v['first_name'] . ' ' . $v['last_name'] . ')'; },
         'name'    => function ($v) { return $v['first_name'] . ' ' . $v['last_name']; },
         'upload'  => true,
         'fields'  => [
-            'first_name' => ['First Name', 60, true, 'line'],
-            'last_name'  => ['Last Name', 60, true, 'line'],
-            'company'    => ['Company / Organisation', 150, true, 'line'],
+            'first_name' => ['First name', 60, true, 'line'],
+            'last_name'  => ['Last name', 60, true, 'line'],
+            'company'    => ['Company or organisation', 150, true, 'line'],
             'phone'      => ['Phone', 40, false, 'line'],
-            'email'      => ['E-Mail', 254, true, 'email'],
+            'email'      => ['E-mail', 254, true, 'email'],
             'website'    => ['Website', 200, false, 'url'],
             'message'    => ['How would you like to support us?', 5000, true, 'text'],
         ],
@@ -217,18 +221,6 @@ foreach ($form['fields'] as $key => $field) {
                 respond(false, 'Please enter a valid e-mail address.', 422);
             }
             break;
-        case 'date':
-            $date = DateTime::createFromFormat('!Y-m-d', $value);
-            $age = $date ? $date->diff(new DateTime('today'))->y : -1;
-            if (!$date || $date->format('Y-m-d') !== $value || $date > new DateTime('today') || $age < 14 || $age > 100) {
-                respond(false, 'Please enter a valid birthday.', 422);
-            }
-            break;
-        case 'digits':
-            if (!preg_match('/^\d{5,10}$/', $value)) {
-                respond(false, 'Please enter your registration number (digits only).', 422);
-            }
-            break;
         case 'url':
             if (!preg_match('~^https?://~i', $value)) {
                 $value = 'https://' . $value;
@@ -264,11 +256,21 @@ if (rateLimited()) {
     respond(false, 'You have sent several messages already. Please try again later or email us directly.', 429);
 }
 
-$configFile = __DIR__ . '/mail-config.php';
-if (!is_file($configFile)) {
-    error_log('Mail form: mail-config.php is missing');
+/* mail-config.php: next to this file, or up to two folders above it. Outside the web
+   folder (in the home folder, above html/) it can never be downloaded, and the
+   upload, which replaces the web folder, never touches it. */
+$configFile = null;
+for ($dir = __DIR__, $up = 0; $up <= 2; $dir = dirname($dir), $up++) {
+    if (@is_file($dir . '/mail-config.php')) {   // @: outside PHP's open_basedir it is simply not found
+        $configFile = $dir . '/mail-config.php';
+        break;
+    }
+}
+if ($configFile === null || !is_readable($configFile)) {
+    error_log('Mail form: mail-config.php is missing or not readable');
     respond(false, 'Sorry, the message could not be sent. Please email us directly.', 500,
-        'mail-config.php was not found next to send-mail.php on the server.');
+        $configFile === null ? 'mail-config.php was not found next to send-mail.php or up to two folders above it.'
+                             : 'mail-config.php was found but PHP may not read it (file permissions).');
 }
 $config = require $configFile;
 $debug = !empty($config['debug']);
