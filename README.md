@@ -1,29 +1,42 @@
-# synbioteam-fused
+# Final_SynBio-Website
 
-The fusion of the two SynBioTeam website builds: Build A (the live code in `Website-Test-Environment`) and Build B (the redesign in its `docs/design/inputs/mockup`). Nothing here changes either build. No git repository: the maintainer decides what moves where.
+The website of the SynBioTeam (University of Stuttgart, iGEM): the fused design of Build A (the old live code) and Build B (the redesign), chosen by the team on 2026-11-25. This folder is being turned from the fused mockup into the real site, step by step (`docs/TECH.md` §10). It has its own git history and is not connected to GitHub yet.
 
 ## Start here
-- `comparison/`: Build A and the fused build side by side (all 27 pages, desktop and phone; two PDFs), for the team's design vote. **Result (2026-11-25): the fused build.**
-- `YOUR-TODO.md`: what Hung still needs to do personally (git, server, accounts, team content, legal), as a checklist
-- `HANDOFF.md`: notes for the next session: the rules, how to build and check, what was decided, what is still open
-- `mockups/index.html`: the fused site as a clickable mockup (since round 13 nothing is provisional and no copies are open)
-- `docs/PROPOSALS.md`: the prioritised list from Build A to the fused site, with the decisions still open
+- `HANDOFF.md`: the current state, the rules, what was decided, what is open, lessons
+- `YOUR-TODO.md`: what only Hung, the team or the server admin can do
+- `CLAUDE.md`: the rules for every work session
+- `overview.html` (after a build): every page, with light and dark links
+
+## Build and check
+```sh
+python3 tools/build.py      # Python >= 3.12 with PyYAML; writes dist/ and overview.html
+python3 tools/check.py      # must end with "0 findings"
+```
+Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.html` are generated: never edit them, change the sources and rebuild. Forms only send on the real server (Strato, with `mail-config.php`, which is never in this repository).
+
+## Folders
+| Folder | What |
+|---|---|
+| `content/` | page texts (Markdown with front matter): pages, `legal/`, `news/`, `projects/`, `partials/` |
+| `data/` | facts: site, projects, team, contributors, outreach, glossary, lettering, the overview's texts |
+| `templates/` | page templates, icon sprite, pixel pictures, pattern tiles, iGEM village marks, watermark marks |
+| `assets/` | stylesheet, scripts, fonts, photos, logos, games |
+| `fonts/lettering/` | the full lettering fonts and licences; not published, only their subsets in `assets/fonts/lettering/` |
+| `static/` | copied to `dist/` unchanged: `send-mail.php`, `lib/PHPMailer/`, `.htaccess`, `robots.txt`, the archived iGEM wikis in `projects/` |
+| `tools/` | `build.py` (with Build B's `render.py`), `check.py`, `archives.sha256`, `subset_lettering.py`, `mark_grids.py`, `checkfig.py`; `dev/` review helpers (see its README) |
+| `docs/` | the design system and decisions (below), `comparison/` (Build A vs fused, the team vote), `screenshots/` |
 
 ## Documents (`docs/`)
 | File | What |
 |---|---|
-| INVENTORY.md | step 1: both builds checked, page map, content conflicts C1–C39 |
-| FUSION.md | step 2: design ledger, structure ledger, feature review, contrast, all answers |
 | DESIGN.md | the one design system, page structures, components, what was dropped |
-| ANTIPATTERNS.md | what is forbidden, including the fusion leftovers, and the only exceptions |
+| ANTIPATTERNS.md | what is forbidden, and the only documented exceptions |
 | REVIEW.md | the checklist after every page, with consistency across pages |
-| CONTENT.md | the merged content with sources, gaps G1–G18 and the conflict register |
-| CLAUDE.draft.md | draft for the root of the fused site's repository |
-| TECH.md | step 4: generator, repository layout, forms, clean URLs, deploy to Strato, archives, Pages CMS |
-| REVIEW-mockup.md | step 5: the mockup checked against REVIEW.md |
-| PROPOSALS.md | step 6 |
-| FIX-git-exposure.md | for the server admin: close the readable `.git` folder on the live site (round 15) |
-| screenshots/ | `inventory/` (both builds), `clarify/` (F17, Q13, Q14; `round12/`, `round12-copies/`, `round14/`), `mockup/` (every page at 1440, 390 and 320px, light and dark, 2026-11-19 after round 15), `mockup-round6/` (the older set) |
-
-## Mockup (`mockups/`)
-See `mockups/README.md`. `python3 tools/build.py` rebuilds `site/`; `python3 tools/check.py <send-mail.php>` runs the automatic checks.
+| CONTENT.md | the merged content with sources, gaps G1–G20 and the conflict register |
+| TECH.md | generator, repository layout, forms, clean URLs, deploy to Strato, archives, Pages CMS, the order of the switch |
+| PROPOSALS.md | the prioritised list from the old site to this one, with the decisions |
+| FUSION.md | how the design was decided: ledgers and every round of decisions (1–17) |
+| INVENTORY.md | the starting point: both builds checked, conflicts C1–C39 |
+| REVIEW-mockup.md | review runs of the mockup |
+| FIX-git-exposure.md | the live server's readable `.git`, fixed on 2026-11-25 |
