@@ -13,8 +13,10 @@ areas:                       # from "What we do" (about.html); the team's real s
   modeling:   { name: Modeling,          icon: model }
   funding:    { name: Funding,           icon: funding }
   outreach:   { name: Outreach,          icon: outreach }
-  interviews: { name: Expert interviews, icon: interview }
   design:     { name: Design,            icon: design }
+  wetlab:     { name: Wet lab,           icon: flask }
+  drylab:     { name: Dry lab,           icon: model }
+  it:         { name: IT,                icon: it }
 
 roles:                       # [GAP: confirm the two project leads and their names]
   lead:       { name: Project lead,      icon: lead }

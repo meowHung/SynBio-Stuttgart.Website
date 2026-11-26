@@ -20,6 +20,7 @@
     <symbol id="i-model" viewBox="0 0 24 24"><path d="M4 3V20H21M7 16L11 11L14 13L19 6"/></symbol>
     <symbol id="i-funding" viewBox="0 0 24 24"><path d="M3 7H21V17H3ZM10 10H14V14H10ZM6 10V14M18 10V14"/></symbol>
     <symbol id="i-outreach" viewBox="0 0 24 24"><path d="M3 4H21V15H3ZM12 15V20M8 20H16M7 8H13M7 11H17"/></symbol>
+    <symbol id="i-it" viewBox="0 0 24 24"><path d="M8 7L3 12L8 17M16 7L21 12L16 17M14 4L10 20"/></symbol>
     <symbol id="i-interview" viewBox="0 0 24 24"><path d="M3 4H14V11H8L5 14V11H3ZM10 14V16H16L19 19V16H21V8H17"/></symbol>
     <symbol id="i-design" viewBox="0 0 24 24"><path d="M15 4L20 9L10 19H5V14ZM12 7L17 12"/></symbol>
     <!-- facts on project pages -->
