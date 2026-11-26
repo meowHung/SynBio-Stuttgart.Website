@@ -57,9 +57,21 @@ def form_contract(php):
     """{form: (page, [field names])} from send-mail.php's $FORMS, read as text."""
     text = Path(php).read_text(encoding="utf-8")
     out = {}
-    for name, page, block in re.findall(r"'(\w+)'\s*=>\s*\[\s*'page'\s*=>\s*'([^']+)'.*?'fields'\s*=>\s*\[(.*?)\]\s*,\s*\]", text, re.S):
+    for name, page, block in re.findall(r"'(\w+)'\s*=>\s*\[\s*(?://[^\n]*\s*)?'page'\s*=>\s*'([^']+)'.*?'fields'\s*=>\s*\[(.*?)\]\s*,\s*\]", text, re.S):
         out[name] = (page, re.findall(r"'(\w+)'\s*=>\s*\[", block))
     return out
+
+
+def php_choices(php):
+    """{field: [choices]} from send-mail.php's $CHOICES (the dropdowns), read as text."""
+    block = re.search(r"\$CHOICES\s*=\s*\[(.*?)\];", Path(php).read_text(encoding="utf-8"), re.S)
+    if not block:
+        return {}
+    return {name: [a or b for a, b in re.findall(r'"([^"]*)"|\'([^\']*)\'', values)]
+            for name, values in re.findall(r"'(\w+)'\s*=>\s*\[(.*?)\]", block.group(1), re.S)}
+
+
+CHOICES = {}
 
 
 def check_pages(contract):
@@ -148,6 +160,10 @@ def check_pages(contract):
                 add(rel, f"{fid}: honeypot website_url missing")
             if 'action="send-mail.php"' not in form or 'method="post"' not in form:
                 add(rel, f"{fid}: action or method wrong")
+            for name, body in re.findall(r'<select\b[^>]*\sname="(\w+)"[^>]*>(.*?)</select>', form, re.S):
+                offered = [html.unescape(v) for v in re.findall(r'<option value="([^"]+)"', body)]
+                if CHOICES and offered != CHOICES.get(name):
+                    add(rel, f"{fid}: dropdown {name} offers {offered}, send-mail.php accepts {CHOICES.get(name)}")
             if contract and fid not in contract:
                 add(rel, f"{fid}: send-mail.php has no form of that name")
             elif contract:
@@ -251,6 +267,34 @@ def check_news_sources():
                 f"start the issue with a heading (\"{before[0][:50]}\")")
 
 
+def check_apply_versions(contract):
+    """The three versions of Join's section 02 (content/apply/*.yml): the one chosen in
+    join.md must exist, and every version with a form must match send-mail.php (fields in
+    order, dropdown choices), also the ones not shown now, so switching never breaks a form."""
+    try:
+        import yaml
+    except ImportError:
+        return
+    folder = ROOT / "content" / "apply"
+    join = (ROOT / "content" / "join.md").read_text(encoding="utf-8")
+    chosen = re.search(r"^apply:\s*([\w-]+)", join, re.M)
+    if not chosen or not (folder / f"{chosen.group(1)}.yml").exists():
+        add("content/join.md", f"apply: {chosen.group(1) if chosen else '?'} is not one of {sorted(p.stem for p in folder.glob('*.yml'))}")
+    for path in sorted(folder.glob("*.yml")):
+        spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if not spec.get("fields"):
+            continue
+        names = [f["name"] for f in spec["fields"] if f["name"] != "attachment"]
+        if not contract or spec["form"] not in contract:
+            add(f"content/apply/{path.name}", f'form "{spec["form"]}" is not in send-mail.php')
+            continue
+        if names != contract[spec["form"]][1]:
+            add(f"content/apply/{path.name}", f"fields {names} != send-mail.php {contract[spec['form']][1]}")
+        for f in spec["fields"]:
+            if f["type"] == "select" and CHOICES and list(f["options"]) != CHOICES.get(f["name"]):
+                add(f"content/apply/{path.name}", f'dropdown {f["name"]} offers {f["options"]}, send-mail.php accepts {CHOICES.get(f["name"])}')
+
+
 def check_cms():
     """.pages.yml (Pages CMS) repeats some lists of the data: the team's areas and roles, the
     outreach kinds, the projects, the news types. They must agree, or the CMS offers a value
@@ -307,12 +351,14 @@ def main():
     default = ROOT / "static" / "send-mail.php"
     php = args[0] if args else (str(default) if default.exists() else None)
     contract = form_contract(php) if php else None
+    CHOICES.update(php_choices(php) if php else {})
     pages = check_pages(contract)
     check_css()
     check_lettering()
     check_archives()
     check_news_sources()
     check_cms()
+    check_apply_versions(contract)
     check_permissions()
     if live:
         for page, n in sorted(gaps.items()):

@@ -27,19 +27,6 @@ faq:
       a: We read your message and your CV, if you attached one. Then we invite you to an interview, and afterwards we take some time to decide whether you fit into the team.   # Hung, 2026-11-26
     - q: Do I get credits for it?
       a: You can earn 6 ECTS credits, but they are optional and have to be earned through real work. Ask the manager of your study programme whether the credits count for you. We are looking for people who join for the project, not for the credits, and who stay involved after they have earned them.   # Hung, 2026-11-26
-apply:
-  heading: Your application
-  intro: "To apply for the research group, fill out this form or contact us by e-mail: {email}"
-  privacy: We only use your details to answer you. See our privacy policy.
-  notice: Your entries are filled in again. Please correct your e-mail address and send the form once more (attach your file again if you added one).
-  button: Send application
-  form: join
-  upload: true
-  fields:
-    - { name: first_name, label: First name, type: text, max: 60, autocomplete: given-name, required: true }
-    - { name: last_name,  label: Last name,  type: text, max: 60, autocomplete: family-name, required: true }
-    - { name: major_term, label: Study programme and semester, type: text, max: 100, required: true, hint: "For example: Technical Biology, 3rd semester" }
-    - { name: email,      label: E-mail, type: email, max: 254, autocomplete: email, required: true }
-    - { name: message,    label: "Why do you want to join?", type: textarea, max: 5000, required: true }
-    - { name: attachment, label: Additional file, type: file, hint: "PDF, Word, OpenDocument, text, JPG or PNG, up to 10 MB." }
+apply: extended      # which version of section 02 is shown: original, extended or closed
+                     # (content/apply/<name>.yml); change it and rebuild
 ---
