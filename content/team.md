@@ -1,5 +1,5 @@
 ---
-# Team page (subpage of About). Members and advisors: data/team.yml (placeholders).
+# Team page (subpage of About). Members, professors and advisors: data/team.yml (placeholders).
 # V6 compares B's full grid (five frames and the table) with one frame and no table.
 title: Team – SynBioTeam Stuttgart
 description: The current SynBio Team of the University of Stuttgart.
@@ -10,6 +10,7 @@ note: "[Placeholder: names, study programmes and areas are not real yet. Names a
 tabs:
   members:  { name: Members,  meta: "{member_count} people" }
   areas:    { name: Areas,    meta: "{area_count} areas" }
+  professors: { name: Professors, meta: "{professor_count} professors" }
   advisors: { name: Advisors, meta: "" }
 members:
   heading: Who is in the team
@@ -17,6 +18,9 @@ members:
 areas:
   heading: Who works where
   caption: Areas per person. A filled cell means the person works in that area.
+professors:
+  heading: Professors
+  text: "[GAP: how the professors support the team]"
 advisors:
   heading: Advisors
   text: "[GAP: who advises the team, and how]"

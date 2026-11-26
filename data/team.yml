@@ -27,3 +27,8 @@ advisors:                    # [GAP: names and roles of the current advisors]
   - { name: "[Advisor]", role: "[Role]" }
   - { name: "[Advisor]", role: "[Role]" }
   - { name: "[Advisor]", role: "[Role]" }
+
+professors:                  # the three professors; role = chair or institute. [GAP: names and chairs]
+  - { name: "[Name]", role: "[Role]" }
+  - { name: "[Name]", role: "[Role]" }
+  - { name: "[Name]", role: "[Role]" }
