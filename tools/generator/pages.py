@@ -294,9 +294,9 @@ def render_team(site, out="team", body_class=""):
 
 
 def people_items(people):
-    """Professors and advisors: a pixel figure, the name, the role (data/team.yml)."""
+    """Professors and advisors: a pixel figure, the name, the institute (data/team.yml)."""
     return "\n".join(f'        <li class="advisor">{r.pixel_art("person", cell=4)}<span><strong>{t(a["name"])}</strong>'
-                     f'<span>{t(a["role"])}</span></span></li>' for a in people)
+                     f'<span>{t(a.get("institute", ""))}</span></span></li>' for a in people)
 
 
 def intro_values(meta):

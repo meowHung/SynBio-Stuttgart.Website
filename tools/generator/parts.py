@@ -12,7 +12,7 @@ from .images import from_root, svg_size
 # ---------------------------------------------------------------------------
 # small helpers
 # ---------------------------------------------------------------------------
-GAP_RE = re.compile(r"\[(?:GAP|VERIFY|Name|Study programme|Advisor|Role|Placeholder|Mockup)\b[^\]]*\]")
+GAP_RE = re.compile(r"\[(?:GAP|VERIFY|Name|Study programme|Advisor|Role|Institute|Placeholder|Mockup)\b[^\]]*\]")
 
 
 def gapify(escaped):
