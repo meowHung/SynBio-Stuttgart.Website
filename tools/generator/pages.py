@@ -462,8 +462,10 @@ def render_legal(site):
         if meta.get("after_link"):
             after = f'    <p class="more">{go(meta["after_link"]["label"], meta["after_link"]["href"])}</p>'
         updated = f'<p class="label">{esc(meta["updated"])}</p>' if meta.get("updated") else ""
+        # an empty "note:" (YAML null) means no note, not the word "None"
+        note = f'      <p class="gap legal__note">{esc(meta["note"])}</p>' if meta.get("note") else ""
         content = fill((r.TEMPLATES / "legal.html").read_text(encoding="utf-8"),
-                       {"statement": esc(meta["statement"]), "note": esc(meta.get("note", "")),
+                       {"statement": esc(meta["statement"]), "note": note,
                         "updated": updated, "sections": blocks, "after": after})
         write(site, name, meta, content)
 
