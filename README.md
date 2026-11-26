@@ -30,6 +30,7 @@ Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.htm
 | `tools/` | `build.py` and its modules in `generator/` (with Build B's `render.py`), `check.py`, `archives.sha256`, `subset_lettering.py`, `mark_grids.py`, `checkfig.py`; `dev/` review helpers (see its README) |
 | `docs/` | the design system and decisions (below), `comparison/` (Build A vs fused, the team vote), `screenshots/` |
 | `.github/workflows/` | `deploy.yml`: build, checks and upload to Strato on every push to `main` (TECH §5) |
+| `.pages.yml` | Pages CMS: what the team edits in the browser (news, outreach, team, contributors; TECH §7) |
 
 ## Documents (`docs/`)
 | File | What |
