@@ -1,6 +1,7 @@
 name: '[Name]'
 slug: member-18
 programme: '[Study programme]'
+semester: null
 areas:
 - it
 photo: null

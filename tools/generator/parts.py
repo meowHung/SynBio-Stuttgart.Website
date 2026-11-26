@@ -154,8 +154,22 @@ def member_cards(members, team, base="", indent="        "):
         items = "".join(f'<li>{icon(x["icon"])}<span>{esc(x["name"])}</span></li>' for x in tags)
         label = "Role and areas" if m.get("roles") else "Areas"
         cards.append(f'{indent}<li class="member">{r.member_figure(m, i)}<h3>{t(m["name"])}</h3>'
-                     f'<p class="member__prog">{t(m["programme"])}</p><ul class="member__areas" aria-label="{label}">{items}</ul></li>')
+                     f'<p class="member__prog">{programme_line(m, team)}</p><ul class="member__areas" aria-label="{label}">{items}</ul></li>')
     return "\n".join(cards)
+
+
+def programme_line(m, team):
+    """The line under a member's name: the study programme, and the semester where the
+    file gives one, as worded in data/team.yml → programme_line ("…, 5th semester")."""
+    sem = m.get("semester")
+    if sem is None or str(sem).strip() == "":                          # null or '' : not shown
+        return t(m["programme"])
+    if isinstance(sem, bool) or not str(sem).strip().isdigit() or int(sem) < 1:   # edited by hand: say what is wrong
+        raise SystemExit(f'data/team/{m.get("slug", "?")}.yml: semester "{sem}" is not a number; '
+                         f"write the semester of study as a number (5 or '5'), or leave it empty")
+    sem = int(sem)
+    nth = f"{sem}{'th' if 10 <= sem % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(sem % 10, 'th')}"
+    return t(team["programme_line"].replace("{programme}", str(m["programme"])).replace("{nth}", nth))
 
 
 def form_html(spec, site, indent="        "):

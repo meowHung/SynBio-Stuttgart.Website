@@ -6,7 +6,8 @@
 # areas belong to the person, not the other way round. Keys: see `areas` below.
 # consent: names and photos of real people only go online with their consent.
 #   false = the person is left off every page (still counted in the number of members);
-#   true  = name, programme, areas and, if there is one, the photo (Q25, 2026-11-26).
+#   true  = name, programme (with the semester, if given), areas and, if there is one,
+#           the photo (Q25, 2026-11-26).
 
 areas:                       # from "What we do" (about.html); the team's real subgroups: [GAP]
   lab:        { name: Lab work,          icon: flask }
@@ -17,6 +18,9 @@ areas:                       # from "What we do" (about.html); the team's real s
   drylab:     { name: Dry lab,           icon: model }
   it:         { name: IT,                icon: it }
   organisation: { name: Organisation,  icon: calendar }
+
+programme_line: "{programme}, {nth} semester"   # under a member's name when their file has a
+                             # semester (a number, 5 = "5th semester"); with semester: null only the programme
 
 roles:                       # [GAP: confirm the two project leads and their names]
   lead:       { name: Project lead,      icon: lead }
