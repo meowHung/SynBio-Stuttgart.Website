@@ -20,7 +20,7 @@ faq:
     - q: Do I have to work in the lab?
       a: No. Besides lab work there is modeling, IT, funding, outreach, organisation and design, and many members work in more than one area.   # areas as in data/team.yml (2026-11-26)
     - q: When does the next cycle start?
-      a: Around November 2027. That is when we start a new project and put the new team together.   # Hung, 2026-11-26
+      a: Probably around November 2027. That is when we plan to start a new project and put the new team together.   # Hung, 2026-11-26: not fixed yet
     - q: How much time does it take?
       a: "A lot: expect about 10 hours a week, sometimes more, depending on where the project stands."   # Hung, 2026-11-26
     - q: What happens after I apply?
