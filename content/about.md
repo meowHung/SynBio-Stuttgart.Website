@@ -11,7 +11,7 @@ text:                                                 # Build A about.html
   - We are Bachelor's and Master's students who organized ourselves into a team, advised by professors, PhD students and former team members in our weekly meetings.
   - The team first went public in 2017, with the iGEM project Light up the Pipe, and today has around 30 members.   # Hung, 2026-11-26 (questionnaire 1)
 programmes_label: Our study programmes
-programmes: [Technical Biology, Biochemistry, Chemical & Bioengineering]   # "Synthetic Biology" is not a programme (FUSION Q16)
+programmes: [Technical Biology, Biochemistry, Chemical and Bioengineering]   # "Synthetic Biology" is not a programme (FUSION Q16)
 synbio_line: "Whatever you study, in the team you can engage in synthetic biology, informatics, modeling and much more."
 gaps: []
 photo:
@@ -65,9 +65,9 @@ campus_photos:                                        # Build A about.html (alt 
 lab_heading: Some insight into our day-to-day life    # Build A about.html, sentence case
 lab_photos:                                           # Build A about.html; the first is framed
   - { file: photos/pipetting_into_tecan.jpeg, width: 1600, height: 1200, alt: Team member pipetting samples into the Tecan plate reader, caption: "Pipetting samples into the plate reader", credit: "Photo: SynBio Team Stuttgart" }
-  - { file: photos/lab_rightside.jpeg, width: 1600, height: 1200, alt: Right side of our student lab, caption: "SynBio lab partly left side", credit: "Photo: SynBio Team Stuttgart" }
+  - { file: photos/lab_leftside.jpeg, width: 1600, height: 1200, alt: Left side of our student lab, caption: "SynBio lab partly left side", credit: "Photo: SynBio Team Stuttgart" }
   - { file: photos/pipetting_in_schottflask.jpeg, width: 1600, height: 1200, alt: Team member pipetting into a Schott flask, caption: "Preparing a medium in a glass bottle", credit: "Photo: SynBio Team Stuttgart" }
-  - { file: photos/lab_leftside.jpeg, width: 1600, height: 1200, alt: Left side of our student lab, caption: "SynBio lab right side", credit: "Photo: SynBio Team Stuttgart" }
+  - { file: photos/lab_rightside.jpeg, width: 1600, height: 1200, alt: Right side of our student lab, caption: "SynBio lab right side", credit: "Photo: SynBio Team Stuttgart" }
   - { file: photos/students_pointing_at_monitor.jpeg, width: 1200, height: 1600, alt: Students pointing at results on a monitor, caption: "Students in the lab, 2026", credit: "Photo: SynBio Team Stuttgart" }
 
 people_heading: Who is in the team
