@@ -5,7 +5,7 @@ import re
 
 from .common import ROOT, SITE, SRC, esc, fill, front_matter, r, read_yaml
 from .design import lettering_marks, logo_lettering
-from .parts import (contributor_items, current_of, form_html, gapify, go, icon, member_cards,
+from .parts import (contributor_items, current_of, form_html, gapify, go, icon, member_cards, shown,
                     para, t, write)
 
 
@@ -87,7 +87,7 @@ def render_about(site):
         "collage_class": f"collage--{len(lab)}", "lab_photos": "\n".join(lab_html),
         "people_heading": esc(meta["people_heading"]), "people_text": t(meta["people_text"]),
         "people_href": esc(meta["people_link"]["href"]), "people_label": esc(meta["people_link"]["label"]),
-        "people": member_cards(team["members"][: meta["people_preview"]], team),
+        "people": member_cards(shown(team["members"])[: meta["people_preview"]], team),
     })
     write(site, "about", meta, content, nav_current="About")
 
@@ -144,7 +144,7 @@ def render_project(site, project, previous, following, partials):
     link = f'<p class="more">{go(pmeta["team_link"]["label"], pmeta["team_link"]["href"])}</p>'
     for sec in sections:      # the current team on the current project's page (About 04 People, 2026-11-18)
         if sec["label"] == "Team" and project.get("current"):
-            sec["html"] += [f'<ul class="members members--section">\n{member_cards(team["members"][: pmeta["team_preview"]], team)}\n        </ul>', link]
+            sec["html"] += [f'<ul class="members members--section">\n{member_cards(shown(team["members"])[: pmeta["team_preview"]], team)}\n        </ul>', link]
     if project.get("team_names") and not any(s["label"] == "Team" for s in sections):
         html = [f'<p class="label">{t(project.get("members") or "")}</p>',
                 '<ul class="names">' + "".join(f"<li>{esc(n)}</li>" for n in project["team_names"]) + "</ul>"]
@@ -282,7 +282,7 @@ def render_team(site, out="team", body_class=""):
         "eyebrow": "".join(f"<li>{esc(e)}</li>" for e in meta["eyebrow"]),
         "statement": esc(meta["statement"]), "lede": esc(meta["lede"]), "note": esc(meta["note"]),
         "members_heading": esc(meta["members"]["heading"]), "members_text": t(meta["members"]["text"]),
-        "members": member_cards(members, data),
+        "members": member_cards(shown(members), data),
         "advisors_heading": esc(meta["advisors"]["heading"]), "advisors_text": esc(meta["advisors"]["text"]),
         "advisors": advisor_items(data),
     })
