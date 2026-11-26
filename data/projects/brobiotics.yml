@@ -24,5 +24,5 @@ game:                            # minigame (DESIGN.md §14); text is content, t
 flyer: { file: downloads/brobiotics-flyer-de.pdf, label: Flyer for outreach events, note: "German, PDF, 0.6 MB" }
 sources:
   - { label: "Flyer for the outreach events, German (Plakat Brobiotics Outreach-Events)", url: null }
-  - { label: "The earlier brobiotics project page of the team site", url: null }
+  - { label: "Internal sources", url: null}
 order: 1

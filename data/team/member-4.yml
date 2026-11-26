@@ -1,9 +1,10 @@
-name: '[Name]'
+name: 'Daniel Wehrwein'
 slug: member-4
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '3'
 areas:
 - modeling
+- drylab
 photo: null
-consent: false
+consent: true
 order: 6

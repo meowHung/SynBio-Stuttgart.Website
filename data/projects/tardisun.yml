@@ -19,5 +19,5 @@ game:                            # minigame (DESIGN.md §14); text is content, t
   controls: "Arrow keys turn the shield; on touch, swipe or tap the side"
 sources:
   - { label: "Medal confirmed by the team (2026-11-17)", url: null }
-  - { label: "iGEM wiki 2021 (Team, Description, Contribution pages, read via search index)", url: "https://2021.igem.org/Team:Stuttgart" }
+  - { label: "iGEM wiki 2021", url: "https://2021.igem.org/Team:Stuttgart" }
 order: 4

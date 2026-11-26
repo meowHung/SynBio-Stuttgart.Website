@@ -1,9 +1,10 @@
-name: '[Name]'
+name: 'Firdaus Othman'
 slug: member-18
-programme: '[Study programme]'
-semester: null
+programme: 'Chemical- and Bioengineering, B.Sc.'
+semester: '3'
 areas:
-- it
+- modeling
+- lab
 photo: null
-consent: false
+consent: true
 order: 20

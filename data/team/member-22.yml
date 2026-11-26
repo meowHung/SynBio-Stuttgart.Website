@@ -1,10 +1,10 @@
-name: '[Name]'
+name: 'Inigo Sanchez de Tagle'
 slug: member-22
-programme: '[Study programme]'
-semester: null
+programme: 'Biochemistry, B.Sc.'
+semester: '3'
 areas:
 - funding
 - lab
 photo: null
-consent: false
+consent: true
 order: 24

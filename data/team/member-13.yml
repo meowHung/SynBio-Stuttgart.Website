@@ -1,10 +1,11 @@
-name: '[Name]'
+name: 'Sophie Ackermann'
 slug: member-13
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
+- funding
+- outreach
 - lab
-- design
 photo: null
-consent: false
+consent: true
 order: 15

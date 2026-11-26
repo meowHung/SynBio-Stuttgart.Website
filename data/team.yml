@@ -1,5 +1,5 @@
-# Current team (brobiotics*, iGEM 2027). PLACEHOLDERS: names, study programmes and
-# areas are not real yet; names are written [Name] (ANTIPATTERNS #57). Replace them when the team has agreed (DESIGN.md §12b).
+# Current team (brobiotics*, iGEM 2027): real names, programmes and areas since 2026-11-26 (Hung),
+# everyone with consent. A placeholder member is written [Name] (ANTIPATTERNS #57).
 #
 # roles: a responsibility (project lead), shown before the areas; only where a person has one.
 # areas: what a person works on. Many members work in several areas, so the
@@ -22,18 +22,17 @@ areas:                       # from "What we do" (about.html); the team's real s
 programme_line: "{programme}, {nth} semester"   # under a member's name when their file has a
                              # semester (a number, 5 = "5th semester"); with semester: null only the programme
 
-roles:                       # [GAP: confirm the two project leads and their names]
+roles:                       # the two project leads: data/team/lead-1.yml, lead-2.yml
   lead:       { name: Project lead,      icon: lead }
 
 # members: one file per person in data/team/<slug>.yml, sorted by `order` (project leads first: they also open the About preview and the brobiotics* team)
 
-advisors:                    # name and institute. [GAP: the current advisors]
-  - { name: "[Advisor]", institute: "[Institute]" }
-  - { name: "[Advisor]", institute: "[Institute]" }
-  - { name: "[Advisor]", institute: "[Institute]" }
-  - { name: "[Advisor]", institute: "[Institute]" }
+advisors:                    # name and institute (Hung, 2026-11-26)
+  - { name: "Marvin Höninger", institute: "Institute of Biochemical Engineering" }
+  - { name: "Natasha Sihler", institute: "Institute of Biochemical Engineering" }
+  - { name: "Kilian Klaus", institute: "Institute of Biochemistry" }
 
-professors:                  # the three professors: name and institute. [GAP: names and institutes]
-  - { name: "[Name]", institute: "[Institute]" }
-  - { name: "[Name]", institute: "[Institute]" }
-  - { name: "[Name]", institute: "[Institute]" }
+professors:                  # the three professors: name and institute (Hung, 2026-11-26)
+  - { name: "Prof. Dr. Martin Siemann-Herzberg", institute: "Institute of Biochemical Engineering" }
+  - { name: "Prof. Dr. Björn Voß", institute: "Institute of Biomedical Genetics" }
+  - { name: "Prof. Dr. Beat Christen", institute: "Institute of Microbiology" }

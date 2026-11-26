@@ -19,6 +19,6 @@ game:                            # minigame (DESIGN.md §14); text is content, t
   how: "Plaque appears on the tooth surface and grows in three stages; at the third stage it spreads to its neighbours. Move the enzyme mix and clear the spots before the biofilm covers half of the surface."
   controls: "Arrow keys move, Space clears; on touch, tap a spot"
 sources:
-  - { label: "Local wiki archive, description.html", url: null }
+  - { label: "2023 iGEM wiki", url: "https://2023.igem.wiki/stuttgart/" }
   - { label: "University of Stuttgart: DentoZym wins silver at iGEM 2023", url: "https://www.uni-stuttgart.de/en/university/news/all/Student-team-DentoZym-wins-silver-at-iGEM-2023/" }
 order: 3

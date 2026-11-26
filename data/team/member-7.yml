@@ -1,9 +1,10 @@
-name: '[Name]'
+name: 'Fabian Fedoseev'
 slug: member-7
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- outreach
+- design
+- modeling
 photo: null
-consent: false
+consent: true
 order: 9

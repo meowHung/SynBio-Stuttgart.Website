@@ -1,9 +1,9 @@
-name: '[Name]'
+name: 'Valentina Di Fresco'
 slug: member-17
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- drylab
+- outreach
 photo: null
-consent: false
+consent: true
 order: 19

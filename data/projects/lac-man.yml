@@ -18,6 +18,6 @@ game:                            # minigame (DESIGN.md §14); text is content, t
   how: "Drops fall into the treatment plant. Catch the pharmaceutical molecules, marked D for diclofenac and C for carbamazepine, with the silica-foam bar and let clean water pass. A molecule that gets through, or water held back, costs a life."
   controls: "Left and right arrow keys move the bar; on touch, tap where the bar should go"
 sources:
-  - { label: "iGEM wiki 2020 (home, Description)", url: "https://2020.igem.org/Team:Stuttgart" }
+  - { label: "iGEM wiki 2020", url: "https://2020.igem.org/Team:Stuttgart" }
   - { label: "University of Stuttgart: iGEM 2020", url: "https://www.uni-stuttgart.de/en/university/news/all/igem-2020/" }
 order: 5

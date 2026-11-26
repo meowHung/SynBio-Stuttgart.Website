@@ -12,14 +12,14 @@ text:                                                 # Build A about.html
   - The team first went public in 2017, with the iGEM project Light up the Pipe, and today has around 30 members.   # Hung, 2026-11-26 (questionnaire 1)
 programmes_label: Our study programmes
 programmes: [Technical Biology, Biochemistry, Chemical & Bioengineering]   # "Synthetic Biology" is not a programme (FUSION Q16)
-synbio_line: "Whatever you study, in the team you can engage in synthetic biology. [VERIFY: wording, written from FUSION Q16]"
+synbio_line: "Whatever you study, in the team you can engage in synthetic biology, informatics, modeling and much more."
 gaps: []
 photo:
   file: SynBio2026_group_photo.jpeg
   width: 1600
   height: 1200
   alt: The SynBio Team 2026 in front of a science-themed mural, some seated on a pink sofa
-  caption: "[GAP: occasion and place], 2026"
+  caption: "Group Photo, University of Stuttgart, 2026"
   credit: "Photo: SynBio Team Stuttgart"
 contact_link: { label: Contact, href: contact.html }
 
@@ -42,7 +42,7 @@ what:                                                 # Build A about.html
     text: We reach out to contributors to fund our project, materials and equipment.
   - term: Outreach
     icon: outreach
-    text: "School visits, SRCSB Day, Science Day and exchange with other student teams. [VERIFY: is Science Day the Tag der Wissenschaft?]"
+    text: "School visits, SRCSB Day, Science Day and exchange with other student teams."
   - term: Expert interviews
     icon: interview
     text: We talk to experts in our field and use their insights to improve our project.
@@ -64,14 +64,14 @@ campus_photos:                                        # Build A about.html (alt 
 
 lab_heading: Some insight into our day-to-day life    # Build A about.html, sentence case
 lab_photos:                                           # Build A about.html; the first is framed
-  - { file: photos/pipetting_into_tecan.jpeg, width: 1600, height: 1200, alt: Team member pipetting samples into the Tecan plate reader, caption: "[VERIFY: Pipetting samples into the plate reader]", credit: "Photo: SynBio Team Stuttgart" }
-  - { file: photos/lab_rightside.jpeg, width: 1600, height: 1200, alt: Right side of our student lab, caption: "[VERIFY: which lab and bench]", credit: "Photo: SynBio Team Stuttgart" }
-  - { file: photos/pipetting_in_schottflask.jpeg, width: 1600, height: 1200, alt: Team member pipetting into a Schott flask, caption: "[VERIFY: Preparing a medium in a glass bottle]", credit: "Photo: SynBio Team Stuttgart" }
-  - { file: photos/lab_leftside.jpeg, width: 1600, height: 1200, alt: Left side of our student lab, caption: "[VERIFY: caption]", credit: "Photo: SynBio Team Stuttgart" }
-  - { file: photos/students_pointing_at_monitor.jpeg, width: 1200, height: 1600, alt: Students pointing at results on a monitor, caption: "[VERIFY: In the lab, year]", credit: "Photo: SynBio Team Stuttgart" }
+  - { file: photos/pipetting_into_tecan.jpeg, width: 1600, height: 1200, alt: Team member pipetting samples into the Tecan plate reader, caption: "Pipetting samples into the plate reader", credit: "Photo: SynBio Team Stuttgart" }
+  - { file: photos/lab_rightside.jpeg, width: 1600, height: 1200, alt: Right side of our student lab, caption: "SynBio lab partly left side", credit: "Photo: SynBio Team Stuttgart" }
+  - { file: photos/pipetting_in_schottflask.jpeg, width: 1600, height: 1200, alt: Team member pipetting into a Schott flask, caption: "Preparing a medium in a glass bottle", credit: "Photo: SynBio Team Stuttgart" }
+  - { file: photos/lab_leftside.jpeg, width: 1600, height: 1200, alt: Left side of our student lab, caption: "SynBio lab right side", credit: "Photo: SynBio Team Stuttgart" }
+  - { file: photos/students_pointing_at_monitor.jpeg, width: 1200, height: 1600, alt: Students pointing at results on a monitor, caption: "Students in the lab, 2026", credit: "Photo: SynBio Team Stuttgart" }
 
 people_heading: Who is in the team
-people_text: "The current team, the areas each person works in, and the advisors. [VERIFY: Build B wording]"
+people_text: "The current team, the areas each person works in, and the advisors."
 people_preview: 4                                       # portraits shown here; all of them on the team page
 people_link: { label: Meet the team, href: team.html }
 ---
