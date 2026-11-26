@@ -32,6 +32,7 @@ footer_line: ["© 2026 SynBioTeam, University of Stuttgart"]   # Build B (V2 dec
 current_project: brobiotics                          # drives the torn strip on the homepage
 copyright_year: 2026
 
+zoom: { open: Enlarge photo, close: Close the photo }   # the button on a photo and the X of the large view
 forms:                                               # texts around every form (Build A join/contact/sponsor.html)
   optional: optional
   choose: Choose one                                  # the first entry of a dropdown

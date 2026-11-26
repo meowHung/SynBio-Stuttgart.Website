@@ -1,9 +1,16 @@
 project: brobiotics
 type: science-day
 title: Tag der Wissenschaft
-title_en: Science Day              # [VERIFY: official English name]
-date: "[GAP: date]"
-place: "[GAP: place]"
-text: "[GAP: one or two sentences: what the team showed, for whom]"
-photo: null
+title_en: Science Day
+date: "27 June 2026"
+place: "University of Stuttgart, Campus Vaihingen, Pfaffenwaldring 57, Room 9.120"
+text: "At Science Day, our team brought biology to life for visitors of all ages. We offered hands-on pipetting experiments to give guests a real taste of everyday lab work—and even sold our own homemade fermented lemonade."
+photos:                      # the people in the photos agreed to be shown online (Hung, 2026-11-26)
+  - file: /media/outreach/tag-der-wissenschaft-2026_01.jpeg
+    alt: Two team members holding a bottle of lemonade
+    caption: Our homemade fermented lemonade
+  - file: /media/outreach/tag-der-wissenschaft-2026_02.jpeg
+    alt: A view of the team's Science Day room
+    caption: The Science Day room
+
 order: 3
