@@ -47,3 +47,4 @@ Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.htm
 | FIX-git-exposure.md | the live server's readable `.git`, fixed on 2026-11-25 |
 | TEST-htaccess.md, SETUP-deploy-key.md, TEST-forms.md, PREVIEW-first-upload.md | Hung's step guides for the server, each done and its result noted (2026-11-25) |
 | GAPS-team.md | the questionnaire sent to the team, what each answer fills, what is answered |
+| PAGES-CMS.md | Pages CMS: Hung's setup after the push, and the guide for the authors |
