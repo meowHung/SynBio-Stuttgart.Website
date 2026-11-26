@@ -1,10 +1,11 @@
 ---
-# Copied unchanged from impressum.html (2026-11-17).
+# From impressum.html of the old site (2026-11-17); image credits and design brought in line
+# with the credits page on 2026-11-26.
 title: Legal notice – SynBioTeam Stuttgart
 description: Legal notice of the SynBio Team of the University of Stuttgart.
 statement: Legal notice
 after_link: { label: All credits, href: credits.html }     # FUSION Q15
-note: "[VERIFY: text unchanged from the current site. Review before going live: the image credits name the About Us page and the iGEM logo (the logo is no longer used); the design credit should point to the credits page; it still says \"Sponsor logos\", and the team cannot accept sponsoring.]"
+note: "[VERIFY: legal review before going live: 'Represented by' names no person; with the News pages, a person responsible for the content (§ 18 (2) MStV) may be needed.]"
 ---
 
 ## Information according to § 5 DDG {Provider}
@@ -25,14 +26,16 @@ Email: synbioteam@ibmg.uni-stuttgart.de
 
 ## Image credits {Images}
 
-Campus photos on the About Us page: © University of Stuttgart / Uli Regenscheit (computer science building: © University of Stuttgart). Source: University of Stuttgart press office.
+Campus photos on the About us page: © University of Stuttgart / Uli Regenscheit (computer science building: © University of Stuttgart). Source: University of Stuttgart press office.
 
-iGEM logo and iGEM Village icons: © iGEM Foundation. Used to refer to the iGEM competition and its Villages.
+iGEM Village icons: © iGEM Foundation. Used to refer to the iGEM competition and its Villages.
 
-Sponsor logos: © the respective companies and organisations.
+Contributor logos: © the respective companies and organisations.
 
-All other images, illustrations and project logos: © SynBio Team Stuttgart.
+All other photos, illustrations and project logos: © SynBio Team Stuttgart.
 
 ## Design {Design}
 
-Wireframe & Visual Design by Hang Minh Hoang (@lu_lounaa on Instagram).
+Wireframe and first visual design: Hang Minh Hoang (lu_lounaa on Instagram).
+
+Current design: Julius Stark, Hung Vu. Fonts, software and every other credit are on the credits page.

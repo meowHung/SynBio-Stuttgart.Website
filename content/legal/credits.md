@@ -16,11 +16,13 @@ Current design: [Name], [Name]
 
 Campus photos: © University of Stuttgart / Uli Regenscheit; computer science building: © University of Stuttgart. Source: University of Stuttgart press office.
 
-Team and lab photos: SynBio Team Stuttgart.
+Group, lab and outreach photos: SynBio Team Stuttgart.
 
 ## Illustrations and logos {Illustrations}
 
 The brobiotics mechanism drawing and all project logos: © SynBio Team Stuttgart.
+
+Pixel pictures, icons and the minigames on the project pages: made for this website.
 
 ## Marks of others {Marks}
 
@@ -39,3 +41,5 @@ Project names in the projects list, set in the lettering of their logos, use cut
 ## Software {Software}
 
 The forms are sent with PHPMailer (GNU LGPL 2.1).
+
+The pages are built with Python, PyYAML, markdown-it-py and Pillow; the lettering fonts are cut down with fontTools. The team edits the pages with Pages CMS.
