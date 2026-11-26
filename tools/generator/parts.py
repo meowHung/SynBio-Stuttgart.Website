@@ -144,7 +144,12 @@ def member_cards(members, team, base="", indent="        "):
     areas, roles = team["areas"], team.get("roles", {})
     cards = []
     for i, m in enumerate(members):
-        tags = [roles[k] for k in m.get("roles", [])] + [areas[k] for k in m["areas"]]
+        for key, known, what in [(k, roles, "role") for k in m.get("roles") or []] + \
+                                [(k, areas, "area") for k in m.get("areas") or []]:
+            if key not in known:                 # the files are edited by hand: say what is wrong, and where
+                raise SystemExit(f'data/team/{m.get("slug", "?")}.yml: unknown {what} "{key}"; '
+                                 f'use one of: {", ".join(known)} (data/team.yml)')
+        tags = [roles[k] for k in m.get("roles") or []] + [areas[k] for k in m.get("areas") or []]
         items = "".join(f'<li>{icon(x["icon"])}<span>{esc(x["name"])}</span></li>' for x in tags)
         label = "Role and areas" if m.get("roles") else "Areas"
         cards.append(f'{indent}<li class="member">{r.member_figure(m, i)}<h3>{t(m["name"])}</h3>'

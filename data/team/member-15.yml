@@ -4,7 +4,6 @@ programme: '[Study programme]'
 areas:
 - funding
 - outreach
-- interviews
 photo: null
 consent: false
 order: 17
