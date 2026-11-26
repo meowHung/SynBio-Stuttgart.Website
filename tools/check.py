@@ -69,7 +69,8 @@ def check_pages(contract):
         rel = str(page.relative_to(SITE))
         doc = page.read_text(encoding="utf-8")
         text = visible_text(doc)
-        gaps[rel] = len(re.findall(r"\[(?:GAP|VERIFY)\b", text))
+        # gap markers and the placeholders of the mockup ([Name], [Study programme], …): the live build stops on any
+        gaps[rel] = len(re.findall(r"\[(?:GAP|VERIFY|Name|Study programme|Advisor|Role|Placeholder|Mockup)\b", text))
         for m in BANNED.finditer(text):
             ctx = text[max(0, m.start() - 40): m.end() + 40]
             if not any(ok in ctx for ok in BANNED_OK):

@@ -130,6 +130,14 @@ def contributor_items(contributors, cta=None):
     return "\n".join(items)
 
 
+def shown(members):
+    """The members whose card may appear (Q25, decided A, 2026-11-26): a real person only
+    with consent (name and photo); without it they are left off every page, but still
+    counted. A placeholder ("[Name]") is no real person: it shows in the preview, and
+    the live check stops it (tools/check.py)."""
+    return [m for m in members if m.get("consent") or str(m.get("name", "")).startswith("[")]
+
+
 def member_cards(members, team, base="", indent="        "):
     """Portraits in B's five frames (DESIGN.md §13, Team member), placeholders without photo or consent.
     The list under the name: the person's role first (project lead), then the areas."""

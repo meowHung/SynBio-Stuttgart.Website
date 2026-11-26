@@ -5,7 +5,8 @@
 # areas: what a person works on. Many members work in several areas, so the
 # areas belong to the person, not the other way round. Keys: see `areas` below.
 # consent: names and photos of real people only go online with their consent.
-#   false = the page shows the pixel placeholder instead of a photo.
+#   false = the person is left off every page (still counted in the number of members);
+#   true  = name, programme, areas and, if there is one, the photo (Q25, 2026-11-26).
 
 areas:                       # from "What we do" (about.html); the team's real subgroups: [GAP]
   lab:        { name: Lab work,          icon: flask }
