@@ -35,4 +35,4 @@ advisors:                    # name and institute (Hung, 2026-11-26)
 professors:                  # the three professors: name and institute (Hung, 2026-11-26)
   - { name: "Prof. Dr. Martin Siemann-Herzberg", institute: "Institute of Biochemical Engineering" }
   - { name: "Prof. Dr. Björn Voß", institute: "Institute of Biomedical Genetics" }
-  - { name: "Prof. Dr. Michael Heymann", institute: "Institute of Microbiology" }
+  - { name: "Prof. Dr. Michael Heymann", institute: "Institute of Biomaterials and Biomolecular Systems" }
