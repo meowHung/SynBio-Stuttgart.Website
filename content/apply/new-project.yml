@@ -1,0 +1,23 @@
+# Section 02 "Apply" on join.html when a new team forms for a new project (Hung, 2026-11-26):
+# degree, primary and secondary team, motivation, project idea, anything else.
+# Chosen in content/join.md → apply: new-project. Fields as in send-mail.php → join_new_project; the dropdown choices as in its $CHOICES (tools/check.py compares).
+heading: Your application
+intro: "To apply for the research group, fill out this form or contact us by e-mail: {email}"
+privacy_label: Your data
+privacy: We only use your details to answer you. See our privacy policy.
+notice: Your entries are filled in again. Please correct your e-mail address and send the form once more (attach your file again if you added one).
+button: Send application
+upload: true
+form: join_new_project
+fields:
+  - { name: first_name,     label: First name, type: text, max: 60, autocomplete: given-name, required: true }
+  - { name: last_name,      label: Last name,  type: text, max: 60, autocomplete: family-name, required: true }
+  - { name: email,          label: E-mail, type: email, max: 254, autocomplete: email, required: true }
+  - { name: degree,         label: Degree, type: select, options: ["Bachelor's", "Master's"], required: true }
+  - { name: major_term,     label: Study programme and semester, type: text, max: 100, required: true, wide: true, hint: "For example: Technical Biology, 3rd semester" }
+  - { name: team_primary,   label: Primary team, type: select, options: [Lab, Dry lab, Human Practices, Funding], required: true, hint: "Where you would like to work most" }
+  - { name: team_secondary, label: Secondary team, type: select, options: [Lab, Dry lab, Human Practices, Wiki and website, Design, Funding, "Social media (videography, editing)"] }
+  - { name: message,        label: "What motivates you to join the team?", type: textarea, max: 5000, required: true }
+  - { name: project_idea,   label: Your project idea, type: textarea, max: 3000, required: true, hint: "In a few sentences: an idea for a project of the SynBio Team or for the next iGEM competition." }
+  - { name: additional,     label: "Anything else you want to tell us?", type: textarea, max: 3000 }
+  - { name: attachment,     label: Additional file, type: file, hint: "PDF, Word, OpenDocument, text, JPG or PNG, up to 10 MB." }

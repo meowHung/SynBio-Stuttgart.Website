@@ -306,10 +306,11 @@ def intro_values(meta):
 
 def render_join(site):
     meta, _ = front_matter((r.CONTENT / "join.md").read_text(encoding="utf-8"))
-    # section 02 in one of three versions (content/apply/original|extended|closed.yml), chosen in join.md
+    # section 02 in one of three versions (content/apply/ongoing-project|new-project|closed.yml), chosen in join.md
     version = r.CONTENT / "apply" / f'{meta["apply"]}.yml'
     if not version.exists():
-        raise SystemExit(f'content/join.md: apply: "{meta["apply"]}"; use original, extended or closed (content/apply/)')
+        raise SystemExit(f'content/join.md: apply: "{meta["apply"]}"; use one of: '
+                         f'{", ".join(sorted(p.stem for p in (r.CONTENT / "apply").glob("*.yml")))} (content/apply/)')
     ap = read_yaml(version)
     privacy = (f'<div class="aside-block">\n          <p class="label">{esc(ap["privacy_label"])}</p>\n'
                f'          <p>{t(ap["privacy"])}</p>\n        </div>') if ap.get("fields") else ""

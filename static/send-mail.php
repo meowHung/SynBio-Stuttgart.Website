@@ -1,7 +1,7 @@
 <?php
 /*
  * Form handler for all mail forms on the site:
- *   contact.html (form=contact), join.html (form=join, or form=join_extended: the version
+ *   contact.html (form=contact), join.html (form=join, or form=join_new_project: the version
  *   chosen in content/join.md),
  *   contributors.html (form=sponsor: the old name of the form, kept, nobody sees it)
  *
@@ -57,7 +57,7 @@ $FORMS = [
             'message' => ['Message', 5000, true, 'text'],
         ],
     ],
-    'join' => [                     // content/apply/original.yml
+    'join' => [                     // content/apply/ongoing-project.yml: joining the running project
         'page'    => 'join.html',
         'kind'    => 'application',
         'subject' => function ($v) { return '[Application] ' . $v['first_name'] . ' ' . $v['last_name'] . ' (' . $v['major_term'] . ')'; },
@@ -71,7 +71,7 @@ $FORMS = [
             'message'    => ['Why do you want to join?', 5000, true, 'text'],
         ],
     ],
-    'join_extended' => [            // content/apply/extended.yml
+    'join_new_project' => [         // content/apply/new-project.yml: a new team for a new project
         'page'    => 'join.html',
         'kind'    => 'application',
         'subject' => function ($v) { return '[Application] ' . $v['first_name'] . ' ' . $v['last_name'] . ', ' . $v['team_primary'] . ' (' . $v['major_term'] . ')'; },

@@ -14,7 +14,7 @@
   "use strict";
   var KEY = "synbioLastForm";
   /* hidden field "form" → its page; the same pages as in send-mail.php */
-  var PAGES = { contact: "contact.html", join: "join.html", join_extended: "join.html", sponsor: "contributors.html" };
+  var PAGES = { contact: "contact.html", join: "join.html", join_new_project: "join.html", sponsor: "contributors.html" };
 
   function param(name) {
     try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; }
