@@ -29,6 +29,7 @@ Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.htm
 | `static/` | copied to `dist/` unchanged: `send-mail.php`, `lib/PHPMailer/`, `.htaccess`, `robots.txt`, the archived iGEM wikis in `projects/` |
 | `tools/` | `build.py` and its modules in `generator/` (with Build B's `render.py`), `check.py`, `archives.sha256`, `subset_lettering.py`, `mark_grids.py`, `checkfig.py`; `dev/` review helpers (see its README) |
 | `docs/` | the design system and decisions (below), `comparison/` (Build A vs fused, the team vote), `screenshots/` |
+| `.github/workflows/` | `deploy.yml`: build, checks and upload to Strato on every push to `main` (TECH §5) |
 
 ## Documents (`docs/`)
 | File | What |
@@ -39,7 +40,9 @@ Open `dist/index.html` in a browser; no server needed. `dist/` and `overview.htm
 | CONTENT.md | the merged content with sources, gaps G1–G20 and the conflict register |
 | TECH.md | generator, repository layout, forms, clean URLs, deploy to Strato, archives, Pages CMS, the order of the switch |
 | PROPOSALS.md | the prioritised list from the old site to this one, with the decisions |
-| FUSION.md | how the design was decided: ledgers and every round of decisions (1–17) |
+| FUSION.md | how the design was decided: ledgers and every round of decisions (1–17, then session 3) |
 | INVENTORY.md | the starting point: both builds checked, conflicts C1–C39 |
 | REVIEW-mockup.md | review runs of the mockup |
 | FIX-git-exposure.md | the live server's readable `.git`, fixed on 2026-11-25 |
+| TEST-htaccess.md, SETUP-deploy-key.md, TEST-forms.md, PREVIEW-first-upload.md | Hung's step guides for the server, each done and its result noted (2026-11-25) |
+| GAPS-team.md | the questionnaire sent to the team, what each answer fills, what is answered |
