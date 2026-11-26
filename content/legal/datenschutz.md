@@ -2,12 +2,12 @@
 # Privacy policy, rewritten 2026-11-26 after the German standard (GDPR Art. 13, TDDDG), in German
 # and English, the German version binding (Q28). File name kept (FUSION Q24): 29 archived wiki
 # pages link to it. The form fields in section 7 change together with static/send-mail.php
-# (docs/JOIN-FORM.md). Section 9 depends on Q29 (archived wikis).
+# (docs/JOIN-FORM.md). Section 9: the archived wikis stay unchanged and are disclosed (Q29: A).
 title: Privacy policy – SynBioTeam Stuttgart
 description: Privacy policy of the SynBio Team website, in German and English.
 statement: Privacy policy
 updated: "Stand / Last updated: November 2026"
-note: "[VERIFY: rewritten 2026-11-26 in German and English, the German version binding. Before going live: who the controller is and the data protection officer (sections 1 and 2), the contract with STRATO and how long it keeps log files (section 4); section 9 depends on Q29. A check by the University's data protection office is advised.]"
+note: "[VERIFY: rewritten 2026-11-26 in German and English, the German version binding. Before going live: who the controller is and the data protection officer (sections 1 and 2), the contract with STRATO and how long it keeps log files (section 4); in section 9, that iGEM and Cloudflare may process data in the USA. A check by the University's data protection office is advised.]"
 ---
 
 ## Sprache / Language {Sprache}
@@ -79,7 +79,7 @@ Auf den Seiten des Teams, „Über uns“ und den Projektseiten zeigen wir Namen
 
 ## 9. Archivierte Projekt-Wikis {Archiv}
 
-Die Seiten unter /projects/aralex/ und /projects/dentozym/ sind unveränderte Kopien unserer iGEM-Wikis von 2025 und 2023. Einige dieser Seiten laden beim Aufruf Inhalte von fremden Servern: Bilder von der iGEM Foundation (static.igem.wiki), auf der Startseite von ARALEX ein Video von der Videoplattform der iGEM Foundation (video.igem.org) und auf zwei Seiten von ARALEX ein Skript von Cloudflare (cdnjs.cloudflare.com). Ihr Browser verbindet sich dann mit diesen Servern und übermittelt dabei Ihre IP-Adresse und die in Abschnitt 4 genannten Angaben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist es, die Wikis so zu zeigen, wie sie für den Wettbewerb entstanden sind. [VERIFY: Die Anbieter können Daten außerhalb der EU verarbeiten (USA). Dieser Abschnitt hängt von Q29 ab.]
+Die Seiten unter /projects/aralex/ und /projects/dentozym/ sind unveränderte Kopien unserer iGEM-Wikis von 2025 und 2023. Einige dieser Seiten laden beim Aufruf Inhalte von fremden Servern: Bilder von der iGEM Foundation (static.igem.wiki), auf der Startseite von ARALEX ein Video von der Videoplattform der iGEM Foundation (video.igem.org) und auf zwei Seiten von ARALEX ein Skript von Cloudflare (cdnjs.cloudflare.com). Ihr Browser verbindet sich dann mit diesen Servern und übermittelt dabei Ihre IP-Adresse und die in Abschnitt 4 genannten Angaben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist es, die Wikis so zu zeigen, wie sie für den Wettbewerb entstanden sind. [VERIFY: Die Anbieter können Daten außerhalb der EU verarbeiten (USA); bei der rechtlichen Prüfung klären, ob dafür ein Hinweis nötig ist.]
 
 ## 10. Links zu anderen Websites {Links}
 
