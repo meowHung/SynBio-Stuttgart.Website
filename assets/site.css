@@ -954,13 +954,17 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
 .log__body h3 { margin-bottom: var(--s-1); }
 .log__place, .log__text { display: block; }
 .log__place { font-family: var(--f-mono); font-size: var(--t-label); color: var(--ink-muted); margin-bottom: var(--s-2); }
+/* one or two photos of an outreach event: under the text on phones, beside it on wide screens (2026-11-26) */
+.log__photos { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+.log__photos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.log__photos .pic { margin: 0; }
 
 @media (min-width: 1024px) {
   .log__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
   .log__date { grid-column: 1 / span 2; }
   .log__row .pixel-art { grid-column: 3 / span 1; }
   .log__body { grid-column: 4 / span 5; }
-  
+  .log__photos { grid-column: 9 / span 4; }
 }
 
 /* ==========================================================================

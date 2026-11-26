@@ -174,7 +174,7 @@ def render_project(site, project, previous, following, partials):
               if e["project"] == project["slug"] and not str(e.get("date", "")).startswith("[")]
     if events:
         at = next((i for i, s in enumerate(sections) if s["label"] == "Next"), len(entries))
-        entries.insert(at, lambda n: r.outreach_section(events, n, project.get("flyer")))
+        entries.insert(at, lambda n: outreach_section(events, n, project.get("flyer")))
     if project.get("game"):
         entries.append(lambda n: r.game_section(project["game"], n))
     blocks += [build(n) for n, build in enumerate(entries, start=1)]
@@ -218,6 +218,54 @@ def render_project(site, project, previous, following, partials):
             "description": f'{project["name"]}, iGEM {project["year"]}: {project["summary"]}'}
     write(site, f'projects/{project["slug"]}', meta, content, base="../",
           nav_current="Projects", body_class=f'theme-{project["slug"]}')
+
+
+def event_photos(e):
+    """An event's photos: `photos:` (a list, as Pages CMS writes it) and an older single
+    `photo:`, at most two; an empty entry (a CMS field left blank) is no photo."""
+    photos = list(e.get("photos") or []) + ([e["photo"]] if e.get("photo") else [])
+    photos = [p for p in photos if (p.get("file") if isinstance(p, dict) else p)]
+    if len(photos) > 2:
+        raise SystemExit(f'data/outreach: "{e.get("title")}" has {len(photos)} photos; an event shows one or two')
+    return photos
+
+
+def outreach_section(events, number, flyer=None):
+    """B's render.outreach_section (DESIGN.md §12c), with one or two photos per event
+    (Hung, 2026-11-26): beside the text on wide screens, under it on phones."""
+    rows = []
+    for e in events:
+        def val(key, cls):
+            v = str(e.get(key) or "")
+            return f'<span class="{cls}{" gap" if v.startswith("[") else ""}">{esc(v)}</span>' if v else ""
+        photos = event_photos(e)
+        figures = "\n".join(r.figure(p, cls="pic--framed pic--quiet log__photo", base="../", indent="            ") for p in photos)
+        block = (f'          <div class="log__photos log__photos--{len(photos)}">\n{figures}\n          </div>\n') if photos else ""
+        rows.append(
+            f'        <li class="log__row">\n'
+            f'          {val("date", "log__date")}\n'
+            f'          {r.pixel_art(r.OUTREACH_PIXELS.get(e["type"], "school"))}\n'
+            f'          <div class="log__body"><h3>{esc(e["title"])}</h3>{val("place", "log__place")}'
+            f'{val("text", "log__text")}</div>\n'
+            + block
+            + '        </li>'
+        )
+    flyer_html = ""
+    if flyer:
+        flyer_html = (
+            f'      <p class="more"><a class="go" href="../assets/{esc(flyer["file"])}">{esc(flyer["label"])} '
+            f'<svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a> '
+            f'<span class="label">{esc(flyer["note"])}</span></p>\n'
+        )
+    count = len(events)
+    return (
+        f'  <section class="section" id="outreach" aria-labelledby="outreach-title">\n'
+        + r.register_tab(number, "Outreach", f'{count} event{"s" if count != 1 else ""}') + "\n"
+        f'    <div class="wrap">\n'
+        f'      <h2 id="outreach-title">Out and about</h2>\n'
+        f'      <ol class="log">\n' + "\n".join(rows) + '\n      </ol>\n'
+        + flyer_html +
+        f'    </div>\n  </section>')
 
 
 def igem_years(projects, meta):

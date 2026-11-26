@@ -135,9 +135,10 @@ content:
         options: { format: "d MMMM yyyy" }
       - { name: place, label: Place, type: string }
       - { name: text, label: "What we showed, for whom (one or two sentences)", type: text }
-      - name: photo
-        label: Photo (optional)
+      - name: photos
+        label: Photos (optional, one or two)
         type: object
+        list: { max: 2 }
         fields:
           - { name: file, label: Image, type: image, options: { path: media/outreach } }
           - name: alt
