@@ -1,7 +1,8 @@
 ---
 # News from the lab: a small newsletter. One Markdown file per issue in
 # content/news/, numbered in order (01, 02, …); the newest is shown first.
-# type: technique (a method explained) | breakthrough (a result) | team (anything else)
+# type: technique (a method explained) | breakthrough (a result) | human-practices (the project and the
+# world outside the lab; Hung, 2026-11-26) | team (anything else)
 # Front matter: title, type, audience, date, project, summary, in_short (three points),
 # figure (optional, a line graphic from templates/figures/), photo (optional).
 title: News from the lab – SynBioTeam Stuttgart
@@ -17,5 +18,6 @@ audiences: [For everyone, For students in the lab]
 types:
   technique: Technique
   breakthrough: Breakthrough
+  human-practices: Human Practices
   team: From the team
 ---

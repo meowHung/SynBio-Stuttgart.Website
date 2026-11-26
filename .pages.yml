@@ -41,6 +41,7 @@ content:
           values:
             - { name: technique, label: Technique }
             - { name: breakthrough, label: Breakthrough }
+            - { name: human-practices, label: Human Practices }
             - { name: team, label: From the team }
       - name: audience
         label: Written for

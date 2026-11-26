@@ -1137,7 +1137,8 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
 /* ==========================================================================
    News from the lab (DESIGN.md §12d): a small newsletter
    ========================================================================== */
-/* type marker: technique = ink cell, breakthrough = accent cell, team = outline */
+/* type marker: technique = ink cell, breakthrough = accent cell, team = outline,
+   human-practices = accent outline (2026-11-26) */
 .news-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); margin-bottom: var(--s-2); }
 /* audience: who the issue is written for */
 .news-kicker__for { color: var(--ink-muted); }
@@ -1147,6 +1148,7 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
 .news-kicker__type::before { content: ""; width: var(--step); height: var(--step); background: var(--ink); }
 .news-row--breakthrough .news-kicker__type::before, .news-item--breakthrough .news-kicker__type::before { background: var(--accent); }
 .news-row--team .news-kicker__type::before, .news-item--team .news-kicker__type::before { background: none; outline: var(--hair) solid var(--ink); outline-offset: -1px; }
+.news-row--human-practices .news-kicker__type::before, .news-item--human-practices .news-kicker__type::before { background: none; outline: var(--hair) solid var(--accent); outline-offset: -1px; }
 .news .log__row { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1024px) {
   .news .log__row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
