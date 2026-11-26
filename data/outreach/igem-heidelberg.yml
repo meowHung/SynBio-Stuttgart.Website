@@ -1,0 +1,8 @@
+project: brobiotics              # [VERIFY: which project year the exchange belonged to]
+type: exchange
+title: Exchange with iGEM Heidelberg
+date: "[GAP: date]"
+place: "[GAP: place: Heidelberg, Stuttgart or online]"
+text: "[GAP: one or two sentences: what the two teams did together]"
+photo: null
+order: 5

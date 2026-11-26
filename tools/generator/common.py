@@ -52,3 +52,6 @@ read_yaml = read_data
 # ---------------------------------------------------------------------------
 r.gloss_start = lambda base="": r.GLOSS.update(active=False)    # F28: no glossary links in the text
 r.line_figure = lambda slug, caption="": ""                     # F20: line figures after team review
+
+# outreach event types beyond B's four: an exchange with another iGEM team (2026-11-26)
+r.OUTREACH_PIXELS["exchange"] = "exchange"

@@ -147,7 +147,8 @@ def member_cards(members, team, base="", indent="        "):
         for key, known, what in [(k, roles, "role") for k in m.get("roles") or []] + \
                                 [(k, areas, "area") for k in m.get("areas") or []]:
             if key not in known:                 # the files are edited by hand: say what is wrong, and where
-                raise SystemExit(f'data/team/{m.get("slug", "?")}.yml: unknown {what} "{key}"; '
+                wrong = f'an empty "- " line under {what}s' if key is None else f'unknown {what} "{key}"'
+                raise SystemExit(f'data/team/{m.get("slug", "?")}.yml: {wrong}; '
                                  f'use one of: {", ".join(known)} (data/team.yml)')
         tags = [roles[k] for k in m.get("roles") or []] + [areas[k] for k in m.get("areas") or []]
         items = "".join(f'<li>{icon(x["icon"])}<span>{esc(x["name"])}</span></li>' for x in tags)
