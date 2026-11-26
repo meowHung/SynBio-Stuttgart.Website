@@ -223,7 +223,8 @@ def render_project(site, project, previous, following, partials):
 def event_photos(e):
     """An event's photos: `photos:` (a list, as Pages CMS writes it) and an older single
     `photo:`, at most two; an empty entry (a CMS field left blank) is no photo."""
-    photos = list(e.get("photos") or []) + ([e["photo"]] if e.get("photo") else [])
+    single = e.get("photo")                                   # the older key; also forgiven as a list
+    photos = list(e.get("photos") or []) + (list(single) if isinstance(single, list) else [single] if single else [])
     photos = [p for p in photos if (p.get("file") if isinstance(p, dict) else p)]
     if len(photos) > 2:
         raise SystemExit(f'data/outreach: "{e.get("title")}" has {len(photos)} photos; an event shows one or two')
