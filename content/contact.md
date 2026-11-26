@@ -4,7 +4,7 @@
 title: Contact – SynBioTeam Stuttgart
 description: Contact the SynBio Team of the University of Stuttgart.
 statement: Contact us
-lede: "[GAP: one line under the title. Build B's \"Questions about the team, a project or a collaboration go to one address.\" was written by B]"
+lede: "Write to us about the team, our projects, a collaboration or joining."   # Hung, 2026-11-26 (questionnaire 21)
 jump: { label: To the form, href: "#message" }
 tabs:
   routes:  { name: Who you are, meta: "" }
