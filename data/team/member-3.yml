@@ -1,6 +1,7 @@
 name: '[Name]'
 slug: member-3
 programme: '[Study programme]'
+semester: null
 areas:
 - funding
 - design

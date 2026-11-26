@@ -1,6 +1,7 @@
 name: '[Name]'
 slug: member-19
 programme: '[Study programme]'
+semester: null
 areas:
 - lab
 - outreach

@@ -53,4 +53,4 @@ The build puts a folder back together in that order (`read_data` in `tools/gener
 
 ## team/
 
-One file per member: name, slug, programme, roles, areas, photo, consent, order (project leads first). The notes on areas, roles and consent are at the top of `team.yml`.
+One file per member: name, slug, programme, semester, roles, areas, photo, consent, order (project leads first). `semester` is the semester of study as a number (`5` shows as "…, 5th semester" after the programme) or `null` (not shown); the wording is `programme_line` in `team.yml`. The notes on areas, roles and consent are at the top of `team.yml`.

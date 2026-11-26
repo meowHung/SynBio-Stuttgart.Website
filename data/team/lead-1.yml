@@ -1,6 +1,7 @@
 name: '[Name]'
 slug: lead-1
 programme: '[Study programme]'
+semester: null
 roles:
 - lead
 areas: []
