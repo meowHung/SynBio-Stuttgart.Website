@@ -35,7 +35,7 @@ def render_home(site, projects, contributors):
     who = meta["who"]
     numbers = {**r.project_numbers(projects), "contributor_count": len(contributors), "issue_count": len(news)}
     content = fill((r.TEMPLATES / "home.html").read_text(encoding="utf-8"), {
-        **r.tabs_for(meta, ["who", "projects", "igem", "news", "contributors"], numbers),
+        **r.tabs_for(meta, ["news", "who", "projects", "igem", "contributors"], numbers),   # News first (Hung, 2026-11-26)
         "statement": esc(meta["statement"]),
         "current_slug": esc(current["slug"]), "current_href": f'projects/{esc(current["slug"])}.html',
         "current_year": esc(current["year"]), "current_name": esc(current["name"]),

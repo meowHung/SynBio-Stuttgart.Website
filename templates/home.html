@@ -21,6 +21,19 @@
     </span>
   </a>
 
+  <section class="section" id="news" aria-labelledby="news-title">
+{{tab_news}}
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="news-title">{{news_heading}}</h2>
+        <p class="sec-head__aside"><a class="go" href="news.html">All issues <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+      </div>
+      <ol class="log news">
+{{news}}
+      </ol>
+    </div>
+  </section>
+
   <section class="section" id="who" aria-labelledby="who-title">
 {{tab_who}}
     <div class="wrap who">
@@ -60,19 +73,6 @@
           <p class="more"><a class="go" href="igem.html">How iGEM works <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a> <a class="go" href="{{igem_link_href}}">{{igem_link_label}} <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="news" aria-labelledby="news-title">
-{{tab_news}}
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="news-title">{{news_heading}}</h2>
-        <p class="sec-head__aside"><a class="go" href="news.html">All issues <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
-      </div>
-      <ol class="log news">
-{{news}}
-      </ol>
     </div>
   </section>
 
