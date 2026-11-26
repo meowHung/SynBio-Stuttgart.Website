@@ -6,7 +6,7 @@ import re
 
 from .common import SITE, esc, fill, r
 from .design import page_watermark
-from .images import from_root, svg_size
+from .images import from_root, image_file, image_size, svg_size
 
 
 # ---------------------------------------------------------------------------
@@ -119,8 +119,15 @@ def contributor_items(contributors, cta=None):
             body = f'<div><h3>{esc(s["name"])}</h3></div>'
             link = ""
         else:
-            w, h = logo_size(SITE / "assets" / "contributors" / s["logo"])
-            plate = (f'<div class="contributor-logo"><img src="assets/contributors/{esc(s["logo"])}" '
+            # a bare file name is in images/contributors/; a CMS upload is /media/contributors/<file>
+            logo = str(s["logo"])
+            src, address = image_file(logo if "/" in logo else f"contributors/{logo}")
+            if src.suffix.lower() == ".svg":
+                w, h = logo_size(src)
+            else:                                                    # a PNG or JPG from the CMS
+                vw, vh = image_size(src) if src.exists() else (44, 44)
+                w, h = round(44 * vw / vh), 44
+            plate = (f'<div class="contributor-logo"><img src="/{esc(address)}" '       # made relative per page (from_root)
                      f'alt="{esc(s["name"])} logo" width="{w}" height="{h}" loading="lazy"></div>')
             body = f'<div><h3>{esc(s["name"])}</h3><p class="label">{esc(s["category"])}</p></div>'
             link = "\n            " + go(f'Visit {s.get("short") or s["name"]}', s["url"], "arrow-up-right")

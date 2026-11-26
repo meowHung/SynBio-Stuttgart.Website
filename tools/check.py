@@ -251,6 +251,45 @@ def check_news_sources():
                 f"start the issue with a heading (\"{before[0][:50]}\")")
 
 
+def check_cms():
+    """.pages.yml (Pages CMS) repeats some lists of the data: the team's areas and roles, the
+    outreach kinds, the projects, the news types. They must agree, or the CMS offers a value
+    the build stops on (or leaves one out). Needs PyYAML; skipped without it."""
+    try:
+        import yaml
+    except ImportError:
+        return
+    path = ROOT / ".pages.yml"
+    if not path.exists():
+        return
+    cms = {c["name"]: c for c in yaml.safe_load(path.read_text(encoding="utf-8"))["content"]}
+
+    def values(collection, field):
+        for f in cms[collection]["fields"]:
+            if f["name"] == field:
+                return {v["name"] if isinstance(v, dict) else v for v in f["options"]["values"]}
+        return set()
+
+    def compare(what, have, want):
+        if have != want:
+            add(".pages.yml", f"{what}: CMS offers {sorted(have)}, the data has {sorted(want)}")
+
+    team = yaml.safe_load((ROOT / "data" / "team.yml").read_text(encoding="utf-8"))
+    compare("team areas", values("team", "areas"), set(team["areas"]))
+    compare("team roles", values("team", "roles"), set(team.get("roles", {})))
+    slugs = {yaml.safe_load(p.read_text(encoding="utf-8"))["slug"] for p in (ROOT / "data" / "projects").glob("*.yml")}
+    compare("news projects", values("news", "project"), slugs)
+    compare("outreach projects", values("outreach", "project"), slugs)
+    news_md = (ROOT / "content" / "news.md").read_text(encoding="utf-8").split("\n---", 1)[0].lstrip("-\n")
+    compare("news types", values("news", "type"), set(yaml.safe_load(news_md)["types"]))
+    pictures = set(re.findall(r"^\[([a-z-]+)\]$", (ROOT / "templates" / "pixel-art.txt").read_text(encoding="utf-8"), re.M))
+    for kind in sorted(values("outreach", "type") - pictures):
+        add(".pages.yml", f'outreach kind "{kind}" has no pixel picture in templates/pixel-art.txt')
+    for c in cms.values():
+        if not (ROOT / c["path"]).is_dir():
+            add(".pages.yml", f'{c["name"]}: folder {c["path"]} does not exist')
+
+
 def check_permissions():
     """The web server runs as another user: every file in dist/ must be readable for
     everyone, every folder enterable (a private file came back as 403 on Strato)."""
@@ -273,6 +312,7 @@ def main():
     check_lettering()
     check_archives()
     check_news_sources()
+    check_cms()
     check_permissions()
     if live:
         for page, n in sorted(gaps.items()):

@@ -105,6 +105,8 @@ def figure(photo, **kwargs):
     """render.figure, also for a photo given as just a file name (a CMS image field) or
     without width and height (a CMS upload): those come from the file."""
     photo = {"file": photo} if isinstance(photo, str) else dict(photo)
+    if not str(photo.get("file") or "").strip():                 # a CMS photo field left empty: no photo
+        return ""
     photo.setdefault("alt", "")                                  # check.py reports a photo without a description
     if not (photo.get("width") and photo.get("height")):
         src, _ = image_file(photo["file"])
