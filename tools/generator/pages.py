@@ -174,7 +174,7 @@ def render_project(site, project, previous, following, partials):
               if e["project"] == project["slug"] and not str(e.get("date", "")).startswith("[")]
     if events:
         at = next((i for i, s in enumerate(sections) if s["label"] == "Next"), len(entries))
-        entries.insert(at, lambda n: outreach_section(events, n, project.get("flyer")))
+        entries.insert(at, lambda n: outreach_section(events, n, project.get("flyer"), site["zoom"]))
     if project.get("game"):
         entries.append(lambda n: r.game_section(project["game"], n))
     blocks += [build(n) for n, build in enumerate(entries, start=1)]
@@ -231,7 +231,16 @@ def event_photos(e):
     return photos
 
 
-def outreach_section(events, number, flyer=None):
+def zoomable(figure_html, photo, zoom):
+    """A photo with the button that shows it large (assets/zoom.js; Hung, 2026-11-26)."""
+    alt = photo.get("alt", "") if isinstance(photo, dict) else ""
+    label = f'{zoom["open"]}: {alt}' if alt else zoom["open"]
+    button = (f'<button class="pic__zoom" type="button" aria-label="{esc(label)}" '
+              f'data-close="{esc(zoom["close"])}">{icon("expand")}</button>')
+    return figure_html.replace('<div class="pic__frame">', '<div class="pic__frame">' + button, 1)
+
+
+def outreach_section(events, number, flyer=None, zoom=None):
     """B's render.outreach_section (DESIGN.md §12c), with one or two photos per event
     (Hung, 2026-11-26): beside the text on wide screens, under it on phones."""
     rows = []
@@ -240,7 +249,9 @@ def outreach_section(events, number, flyer=None):
             v = str(e.get(key) or "")
             return f'<span class="{cls}{" gap" if v.startswith("[") else ""}">{esc(v)}</span>' if v else ""
         photos = event_photos(e)
-        figures = "\n".join(r.figure(p, cls="pic--framed pic--quiet log__photo", base="../", indent="            ") for p in photos)
+        figures = "\n".join(zoomable(r.figure(p, cls="pic--framed pic--quiet log__photo", base="../", indent="            "), p, zoom)
+                            if zoom else r.figure(p, cls="pic--framed pic--quiet log__photo", base="../", indent="            ")
+                            for p in photos)
         block = (f'          <div class="log__photos log__photos--{len(photos)}">\n{figures}\n          </div>\n') if photos else ""
         rows.append(
             f'        <li class="log__row">\n'
