@@ -306,14 +306,20 @@ def intro_values(meta):
 
 def render_join(site):
     meta, _ = front_matter((r.CONTENT / "join.md").read_text(encoding="utf-8"))
-    ap = meta["apply"]
+    # section 02 in one of three versions (content/apply/original|extended|closed.yml), chosen in join.md
+    version = r.CONTENT / "apply" / f'{meta["apply"]}.yml'
+    if not version.exists():
+        raise SystemExit(f'content/join.md: apply: "{meta["apply"]}"; use original, extended or closed (content/apply/)')
+    ap = read_yaml(version)
+    privacy = (f'<div class="aside-block">\n          <p class="label">{esc(ap["privacy_label"])}</p>\n'
+               f'          <p>{t(ap["privacy"])}</p>\n        </div>') if ap.get("fields") else ""
     faq = "\n".join(f'        <details class="faq__item"><summary>{esc(i["q"])}</summary>'
                     f'<div class="faq__answer">{para(i["a"], indent="")}</div></details>' for i in meta["faq"]["items"])
     content = fill((r.TEMPLATES / "join.html").read_text(encoding="utf-8"), {
         **intro_values(meta), **r.tabs_for(meta, ["faq", "apply"], {"faq_count": len(meta["faq"]["items"])}),
         "faq_heading": esc(meta["faq"]["heading"]), "faq": faq,
         "apply_heading": esc(ap["heading"]), "apply_intro": esc(ap["intro"]).replace("{email}", f'<a href="mailto:{esc(site["email"])}">{esc(site["email"])}</a>'),
-        "form": form_html(ap, site), "email": esc(site["email"]), "privacy": t(ap["privacy"]),
+        "form": form_html(ap, site) if ap.get("fields") else "", "email": esc(site["email"]), "privacy_block": privacy,
     })
     write(site, "join", meta, content, nav_current="Join")
 

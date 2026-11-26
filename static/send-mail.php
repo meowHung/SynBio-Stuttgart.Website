@@ -1,7 +1,8 @@
 <?php
 /*
  * Form handler for all mail forms on the site:
- *   contact.html (form=contact), join.html (form=join),
+ *   contact.html (form=contact), join.html (form=join, or form=join_extended: the version
+ *   chosen in content/join.md),
  *   contributors.html (form=sponsor: the old name of the form, kept, nobody sees it)
  *
  * 1. Sends the entries to the team mailbox (Reply-To = the visitor).
@@ -33,8 +34,15 @@ const SENT_PAGE    = 'email-sent.html';
 
 /*
  * Fields per form: name => [label, max length, required, type]
- * type: line (single line), text (multi-line), email, url
+ * type: line (single line), text (multi-line), email, url, choice (one of $CHOICES)
  */
+/* The choices of the dropdowns. content/join.md lists the same (tools/check.py compares them). */
+$CHOICES = [
+    'degree'         => ["Bachelor's", "Master's"],
+    'team_primary'   => ['Lab', 'Dry lab', 'Human Practices', 'Funding'],
+    'team_secondary' => ['Lab', 'Dry lab', 'Human Practices', 'Wiki and website', 'Design', 'Funding', 'Social media (videography, editing)'],
+];
+
 $FORMS = [
     'contact' => [
         'page'    => 'contact.html',
@@ -49,7 +57,7 @@ $FORMS = [
             'message' => ['Message', 5000, true, 'text'],
         ],
     ],
-    'join' => [
+    'join' => [                     // content/apply/original.yml
         'page'    => 'join.html',
         'kind'    => 'application',
         'subject' => function ($v) { return '[Application] ' . $v['first_name'] . ' ' . $v['last_name'] . ' (' . $v['major_term'] . ')'; },
@@ -61,6 +69,25 @@ $FORMS = [
             'major_term' => ['Study programme and semester', 100, true, 'line'],
             'email'      => ['E-mail', 254, true, 'email'],
             'message'    => ['Why do you want to join?', 5000, true, 'text'],
+        ],
+    ],
+    'join_extended' => [            // content/apply/extended.yml
+        'page'    => 'join.html',
+        'kind'    => 'application',
+        'subject' => function ($v) { return '[Application] ' . $v['first_name'] . ' ' . $v['last_name'] . ', ' . $v['team_primary'] . ' (' . $v['major_term'] . ')'; },
+        'name'    => function ($v) { return $v['first_name'] . ' ' . $v['last_name']; },
+        'upload'  => true,
+        'fields'  => [
+            'first_name'     => ['First name', 60, true, 'line'],
+            'last_name'      => ['Last name', 60, true, 'line'],
+            'email'          => ['E-mail', 254, true, 'email'],
+            'degree'         => ['Degree', 40, true, 'choice'],
+            'major_term'     => ['Study programme and semester', 100, true, 'line'],
+            'team_primary'   => ['Primary team', 60, true, 'choice'],
+            'team_secondary' => ['Secondary team', 60, false, 'choice'],
+            'message'        => ['What motivates you to join the team?', 5000, true, 'text'],
+            'project_idea'   => ['Your project idea', 3000, true, 'text'],
+            'additional'     => ['Anything else you want to tell us?', 3000, false, 'text'],
         ],
     ],
     'sponsor' => [
@@ -216,6 +243,11 @@ foreach ($form['fields'] as $key => $field) {
         respond(false, $label . ' is too long. Please shorten it and try again.', 422);
     }
     switch ($type) {
+        case 'choice':
+            if (!in_array($value, $CHOICES[$key], true)) {
+                respond(false, 'Please choose one of the options for ' . $label . '.', 422);
+            }
+            break;
         case 'email':
             if (!PHPMailer::validateAddress($value)) {
                 respond(false, 'Please enter a valid e-mail address.', 422);

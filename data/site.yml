@@ -34,6 +34,7 @@ copyright_year: 2026
 
 forms:                                               # texts around every form (Build A join/contact/sponsor.html)
   optional: optional
+  choose: Choose one                                  # the first entry of a dropdown
   accept: ".pdf,.doc,.docx,.odt,.txt,.jpg,.jpeg,.png"   # = send-mail.php UPLOAD_TYPES
   remove_file: Remove the selected file
   trap: Leave this field empty

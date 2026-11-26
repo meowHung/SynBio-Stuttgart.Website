@@ -198,12 +198,16 @@ def form_html(spec, site, indent="        "):
         mode = f' inputmode="{esc(fld["inputmode"])}"' if fld.get("inputmode") else ""
         if fld["type"] == "textarea":
             control = f'<textarea id="{iid}" name="{name}" rows="6"{mx}{req}{desc}></textarea>'
+        elif fld["type"] == "select":                                  # a dropdown: the first entry asks to choose
+            choices = "".join(f'<option value="{esc(o)}">{esc(o)}</option>' for o in fld["options"])
+            control = (f'<select id="{iid}" name="{name}"{req}{desc}>'
+                       f'<option value="">{esc(f["choose"])}</option>{choices}</select>')
         elif fld["type"] == "file":
             control = (f'<span class="file-box"><input id="{iid}" name="{name}" type="file" accept="{esc(f["accept"])}"{desc}>'
                        f'<button class="file-box__clear" type="button" hidden>{esc(f["remove_file"])}</button></span>')
         else:
             control = f'<input id="{iid}" name="{name}" type="{esc(fld["type"])}"{mx}{auto}{mode}{req}{desc}>'
-        wide = " field--wide" if fld["type"] in ("textarea", "file") else ""
+        wide = " field--wide" if fld["type"] in ("textarea", "file") or fld.get("wide") else ""
         rows.append(f'{indent}  <div class="field{wide}"><label for="{iid}">{esc(fld["label"])}{opt}</label>{control}{hint}</div>')
     enctype = (f' enctype="multipart/form-data" data-max-upload="10485760" data-too-big="{esc(f["too_big"])}"'
                if spec.get("upload") else "")

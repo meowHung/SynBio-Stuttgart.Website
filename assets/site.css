@@ -900,17 +900,17 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
   .field--wide, .form__actions { grid-column: 1 / -1; }
 }
 .field { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
-.field input, .field textarea { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.field input, .field textarea, .field select { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .field label { font-weight: 600; font-size: var(--t-small); }
 .field__opt, .field__hint { font-family: var(--f-mono); font-size: var(--t-label); color: var(--ink-muted); font-weight: 400; }
-.field input, .field textarea {
+.field input, .field textarea, .field select {
   font: inherit; color: var(--ink);
   background: var(--paper-sunk);
   border: 0; border-bottom: var(--hair) solid var(--line-strong); border-radius: var(--radius);
   padding: var(--s-3);
 }
 .field textarea { resize: vertical; min-height: 160px; }
-.field input:focus, .field textarea:focus { outline: none; border-bottom: var(--bold) solid var(--ink); padding-bottom: calc(var(--s-3) - 1px); }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-bottom: var(--bold) solid var(--ink); padding-bottom: calc(var(--s-3) - 1px); }
 .field input[type="file"] { padding: var(--s-3); }
 .field input[type="file"]::file-selector-button {
   font: inherit; font-weight: 600; cursor: pointer; margin-right: var(--s-4);
