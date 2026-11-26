@@ -16,17 +16,17 @@ faq:
     - q: Who can join?
       a: Students of the University of Stuttgart from all STEM fields. We are Bachelor's and Master's students, and the team works in several areas at once, so you do not have to be a lab person to take part.
     - q: Do I need lab experience?
-      a: "[GAP: what the team expects of beginners]"
+      a: Not to join the team. To work in the lab, you need to study a biology-related subject and be at least in the third semester of your Bachelor's.   # Hung, 2026-11-26
     - q: Do I have to work in the lab?
-      a: No. Besides lab work there is modeling, funding, outreach, expert interviews and design, and many members work in more than one area.
+      a: No. Besides lab work there is modeling, IT, funding, outreach, organisation and design, and many members work in more than one area.   # areas as in data/team.yml (2026-11-26)
     - q: When does the next cycle start?
-      a: "[GAP: when recruiting happens and when a project cycle starts]"
+      a: Around November 2027. That is when we start a new project and put the new team together.   # Hung, 2026-11-26
     - q: How much time does it take?
-      a: "[GAP: hours per week, and how that changes over the season]"
+      a: "A lot: expect about 10 hours a week, sometimes more, depending on where the project stands."   # Hung, 2026-11-26
     - q: What happens after I apply?
-      a: "[GAP: for example a reply within X days, then a meeting with the team]"
+      a: We read your message and your CV, if you attached one. Then we invite you to an interview, and afterwards we take some time to decide whether you fit into the team.   # Hung, 2026-11-26
     - q: Do I get credits for it?
-      a: "[GAP: whether the work can count towards a study programme]"
+      a: You can earn 6 ECTS credits, but they are optional and have to be earned through real work. Ask the manager of your study programme whether the credits count for you. We are looking for people who join for the project, not for the credits, and who stay involved after they have earned them.   # Hung, 2026-11-26
 apply:
   heading: Your application
   intro: "To apply for the research group, fill out this form or contact us by e-mail: {email}"
