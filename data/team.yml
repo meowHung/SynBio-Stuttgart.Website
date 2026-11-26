@@ -16,6 +16,7 @@ areas:                       # from "What we do" (about.html); the team's real s
   design:     { name: Design,            icon: design }
   drylab:     { name: Dry lab,           icon: model }
   it:         { name: IT,                icon: it }
+  organisation: { name: Organisation,  icon: calendar }
 
 roles:                       # [GAP: confirm the two project leads and their names]
   lead:       { name: Project lead,      icon: lead }
