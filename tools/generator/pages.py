@@ -276,7 +276,9 @@ def render_team(site, out="team", body_class=""):
     meta, _ = front_matter((r.CONTENT / "team.md").read_text(encoding="utf-8"))
     data = read_yaml(r.DATA / "team.yml")
     areas, members = data["areas"], data["members"]
-    tabs = r.tabs_for(meta, ["members", "advisors"], {"member_count": len(members), "area_count": len(areas)})
+    professors = data.get("professors") or []
+    tabs = r.tabs_for(meta, ["members", "professors", "advisors"],
+                      {"member_count": len(members), "area_count": len(areas), "professor_count": len(professors)})
     content = fill((r.TEMPLATES / "team.html").read_text(encoding="utf-8"), {
         **tabs,
         "eyebrow": "".join(f"<li>{esc(e)}</li>" for e in meta["eyebrow"]),
@@ -284,14 +286,17 @@ def render_team(site, out="team", body_class=""):
         "members_heading": esc(meta["members"]["heading"]), "members_text": t(meta["members"]["text"]),
         "members": member_cards(shown(members), data),
         "advisors_heading": esc(meta["advisors"]["heading"]), "advisors_text": esc(meta["advisors"]["text"]),
-        "advisors": advisor_items(data),
+        "professors_heading": esc(meta["professors"]["heading"]), "professors_text": t(meta["professors"]["text"]),
+        "professors": people_items(professors),
+        "advisors": people_items(data.get("advisors", [])),
     })
     write(site, out, meta, content, nav_current="About", body_class=body_class)
 
 
-def advisor_items(data):
+def people_items(people):
+    """Professors and advisors: a pixel figure, the name, the role (data/team.yml)."""
     return "\n".join(f'        <li class="advisor">{r.pixel_art("person", cell=4)}<span><strong>{t(a["name"])}</strong>'
-                     f'<span>{t(a["role"])}</span></span></li>' for a in data.get("advisors", []))
+                     f'<span>{t(a["role"])}</span></span></li>' for a in people)
 
 
 def intro_values(meta):
