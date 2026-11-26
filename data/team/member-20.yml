@@ -1,0 +1,9 @@
+name: '[Name]'
+slug: member-20
+programme: '[Study programme]'
+areas:
+- drylab
+- it
+photo: null
+consent: false
+order: 22

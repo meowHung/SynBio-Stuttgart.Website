@@ -14,7 +14,6 @@ areas:                       # from "What we do" (about.html); the team's real s
   funding:    { name: Funding,           icon: funding }
   outreach:   { name: Outreach,          icon: outreach }
   design:     { name: Design,            icon: design }
-  wetlab:     { name: Wet lab,           icon: flask }
   drylab:     { name: Dry lab,           icon: model }
   it:         { name: IT,                icon: it }
 
