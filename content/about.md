@@ -9,10 +9,11 @@ heading: Who are we? What are we striving for?        # Build A about.html, sent
 text:                                                 # Build A about.html
   - The SynBio Team gives students the opportunity to carry out their own research project.
   - We are Bachelor's and Master's students who organized ourselves into a team, advised by professors, PhD students and former team members in our weekly meetings.
+  - The team first went public in 2017, with the iGEM project Light up the Pipe, and today has around 30 members.   # Hung, 2026-11-26 (questionnaire 1)
 programmes_label: Our study programmes
 programmes: [Technical Biology, Biochemistry, Chemical & Bioengineering]   # "Synthetic Biology" is not a programme (FUSION Q16)
 synbio_line: "Whatever you study, in the team you can engage in synthetic biology. [VERIFY: wording, written from FUSION Q16]"
-gaps: ["[GAP: since when the team exists (first year 2017?) and how many members it has]"]
+gaps: []
 photo:
   file: SynBio2026_group_photo.jpeg
   width: 1600

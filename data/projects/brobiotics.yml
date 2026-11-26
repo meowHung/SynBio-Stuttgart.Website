@@ -9,7 +9,7 @@ field: Health
 organism: E. coli Nissle 1917
 medal: null
 awards: []
-members: "[GAP: number of members]"
+members: "around 30 members"          # Hung, 2026-11-26
 wiki: null                       # follows when the iGEM 2027 season starts
 archive: null
 logo: { file: brobiotics.png, width: 900, height: 261, alt: "brobiotics – they’ve gut your back" }
