@@ -22,13 +22,13 @@ roles:                       # [GAP: confirm the two project leads and their nam
 
 # members: one file per person in data/team/<slug>.yml, sorted by `order` (project leads first: they also open the About preview and the brobiotics* team)
 
-advisors:                    # [GAP: names and roles of the current advisors]
-  - { name: "[Advisor]", role: "[Role]" }
-  - { name: "[Advisor]", role: "[Role]" }
-  - { name: "[Advisor]", role: "[Role]" }
-  - { name: "[Advisor]", role: "[Role]" }
+advisors:                    # name and institute. [GAP: the current advisors]
+  - { name: "[Advisor]", institute: "[Institute]" }
+  - { name: "[Advisor]", institute: "[Institute]" }
+  - { name: "[Advisor]", institute: "[Institute]" }
+  - { name: "[Advisor]", institute: "[Institute]" }
 
-professors:                  # the three professors; role = chair or institute. [GAP: names and chairs]
-  - { name: "[Name]", role: "[Role]" }
-  - { name: "[Name]", role: "[Role]" }
-  - { name: "[Name]", role: "[Role]" }
+professors:                  # the three professors: name and institute. [GAP: names and institutes]
+  - { name: "[Name]", institute: "[Institute]" }
+  - { name: "[Name]", institute: "[Institute]" }
+  - { name: "[Name]", institute: "[Institute]" }
