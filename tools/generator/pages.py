@@ -282,7 +282,7 @@ def render_team(site, out="team", body_class=""):
     content = fill((r.TEMPLATES / "team.html").read_text(encoding="utf-8"), {
         **tabs,
         "eyebrow": "".join(f"<li>{esc(e)}</li>" for e in meta["eyebrow"]),
-        "statement": esc(meta["statement"]), "lede": esc(meta["lede"]), "note": esc(meta["note"]),
+        "statement": esc(meta["statement"]), "lede": esc(meta["lede"]), "note": f'      <p class="gap">{esc(meta["note"])}</p>' if meta.get("note") else "",
         "members_heading": esc(meta["members"]["heading"]), "members_text": t(meta["members"]["text"]),
         "members": member_cards(shown(members), data),
         "advisors_heading": esc(meta["advisors"]["heading"]), "advisors_text": esc(meta["advisors"]["text"]),

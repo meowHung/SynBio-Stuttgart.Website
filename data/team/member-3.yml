@@ -1,10 +1,10 @@
-name: '[Name]'
+name: 'Charlotte Ruckstuhl'
 slug: member-3
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '3'
 areas:
+- outreach
 - funding
-- design
 photo: null
-consent: false
+consent: true
 order: 5

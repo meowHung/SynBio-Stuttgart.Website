@@ -1,9 +1,10 @@
-name: '[Name]'
+name: 'Inga Lu Urban'
 slug: member-9
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- modeling
+- outreach
+- drylab
 photo: null
-consent: false
+consent: true
 order: 11

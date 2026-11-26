@@ -1,10 +1,10 @@
-name: '[Name]'
+name: 'Markus Riegler'
 slug: member-12
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, M.Sc.'
+semester: "4"
 areas:
 - lab
-- outreach
+- drylab
 photo: null
-consent: false
+consent: true
 order: 14

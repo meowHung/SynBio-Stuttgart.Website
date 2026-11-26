@@ -1,10 +1,12 @@
-name: '[Name]'
+name: 'Eva Conzelmann'
 slug: lead-2
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 roles:
 - lead
-areas: []
+areas:
+- organisation
+- it
 photo: null
-consent: false
+consent: true
 order: 2

@@ -1,11 +1,10 @@
-name: '[Name]'
+name: 'Enya Nau'
 slug: member-6
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- modeling
-- outreach
 - design
+- it
 photo: null
-consent: false
+consent: true
 order: 8

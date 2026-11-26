@@ -1,10 +1,10 @@
-name: '[Name]'
+name: 'Lynn Scherka'
 slug: member-11
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- outreach
-- design
+- lab
+- funding
 photo: null
-consent: false
+consent: true
 order: 13

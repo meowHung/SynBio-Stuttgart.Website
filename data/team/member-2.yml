@@ -1,10 +1,11 @@
-name: '[Name]'
+name: 'Hung Vu'
 slug: member-2
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '3'
 areas:
 - lab
-- funding
+- it
+- outreach
 photo: null
-consent: false
+consent: true
 order: 4

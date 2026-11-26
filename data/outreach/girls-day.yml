@@ -1,8 +1,8 @@
 project: brobiotics
 type: girls-day
 title: Girls' Day
-date: "[GAP: date]"
-place: "[GAP: place]"
+date: "23 April 2026"
+place: "University of Stuttgart"
 text: "[GAP: one or two sentences: what the team showed, for whom]"
 photo: null
 order: 2

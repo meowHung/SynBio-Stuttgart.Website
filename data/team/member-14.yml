@@ -1,9 +1,11 @@
-name: '[Name]'
+name: 'Simon Fischer'
 slug: member-14
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- funding
+- lab
+- drylab
+- modeling
 photo: null
-consent: false
+consent: true
 order: 16

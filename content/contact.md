@@ -14,7 +14,7 @@ routes:
   items:
     - kicker: For contributors
       term: Support our research
-      text: "As a student team, every iGEM project depends on partners from industry and research. If you would like to support our work, fill out our contributor form and we will get back to you with more information. [VERIFY: wording, \"sponsoring\" replaced]"
+      text: "As a student team, every iGEM project depends on partners from industry and research. If you would like to support our work, fill out our contributor form and we will get back to you with more information."
       link: { label: Become a contributor, href: contributors.html }  # FUSION FQ7; page renamed in round 5
     - kicker: For students
       term: Join the team

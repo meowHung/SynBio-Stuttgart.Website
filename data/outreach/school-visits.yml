@@ -1,8 +1,8 @@
 project: brobiotics
 type: school
 title: School visits
-date: "[GAP: dates]"
-place: "[GAP: which schools, if they may be named]"
+date: "11 June 2026"
+place: "Helene-Lange-Schule Mannheim"
 text: "[GAP: what the team showed the pupils]"
 photo: null
 order: 1

@@ -1,9 +1,10 @@
-name: '[Name]'
+name: 'Laura Gruber'
 slug: member-10
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- modeling
+- design
+- lab
 photo: null
-consent: false
+consent: true
 order: 12

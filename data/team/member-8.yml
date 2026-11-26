@@ -1,10 +1,10 @@
-name: '[Name]'
+name: 'Felix Tondera'
 slug: member-8
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- modeling
-- funding
+- lab
+- drylab
 photo: null
-consent: false
+consent: true
 order: 10

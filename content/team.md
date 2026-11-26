@@ -1,12 +1,12 @@
 ---
-# Team page (subpage of About). Members, professors and advisors: data/team.yml (placeholders).
+# Team page (subpage of About). Members, professors and advisors: data/team.yml and data/team/.
 # V6 compares B's full grid (five frames and the table) with one frame and no table.
 title: Team – SynBioTeam Stuttgart
 description: The current SynBio Team of the University of Stuttgart.
 eyebrow: [brobiotics, iGEM 2027]
 statement: The team behind brobiotics.      # Build B [VERIFY]
 lede: We are Bachelor's and Master's students who organized ourselves into a team, advised by professors, PhD students and former team members in our weekly meetings.
-note: "[Placeholder: names, study programmes and areas are not real yet. Names and photos go online only with consent.]"
+note: ""          # a [GAP]/[Placeholder] line under the lede; empty = no line (the members are real since 2026-11-26)
 tabs:
   members:  { name: Members,  meta: "{member_count} people" }
   areas:    { name: Areas,    meta: "{area_count} areas" }

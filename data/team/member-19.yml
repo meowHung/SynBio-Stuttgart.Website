@@ -1,10 +1,9 @@
-name: '[Name]'
+name: 'Clara Daumberger'
 slug: member-19
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- lab
-- outreach
+- modeling
 photo: null
-consent: false
+consent: true
 order: 21

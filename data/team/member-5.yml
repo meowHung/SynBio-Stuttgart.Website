@@ -1,10 +1,10 @@
-name: '[Name]'
+name: 'Elena Dropulja'
 slug: member-5
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '3'
 areas:
-- lab
-- modeling
+- outreach
+- drylab
 photo: null
-consent: false
+consent: true
 order: 7

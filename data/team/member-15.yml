@@ -1,10 +1,11 @@
-name: '[Name]'
+name: 'Savvas Xanthopoulos'
 slug: member-15
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
+- modeling
+- it
 - funding
-- outreach
 photo: null
-consent: false
+consent: true
 order: 17

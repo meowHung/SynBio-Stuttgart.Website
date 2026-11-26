@@ -19,6 +19,6 @@ game:                            # minigame (DESIGN.md §14); text is content, t
   controls: "Arrow keys steer; on touch, swipe, or tap beside the head to turn that way"
 sources:
   - { label: "Medal confirmed by the team (2026-11-17)", url: null }
-  - { label: "iGEM wiki 2019 (Description)", url: "https://2019.igem.org/Team:Stuttgart/Description" }
+  - { label: "iGEM wiki 2019", url: "https://2019.igem.org/Team:Stuttgart/Description" }
   - { label: "University of Stuttgart: prize for the most innovative reactor", url: "https://www.uni-stuttgart.de/en/university/news/all/Students-of-the-iGEM-Team-win-the-prize-for-the-most-innovative-reactor/" }
 order: 6

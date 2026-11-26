@@ -21,6 +21,5 @@ game:                            # minigame (DESIGN.md §14); text is content, t
   controls: "Arrow keys move, Space dissolves; on touch, tap a cluster"
 sources:
   - { label: "iGEM wiki 2025", url: "https://2025.igem.wiki/stuttgart/" }
-  - { label: "Local wiki archive, index_aralex.html:424-494", url: null }
   - { label: "IBVT news: Gold Medal at iGEM 2025", url: "https://www.ibvt.uni-stuttgart.de/institute/news/news/Gold-Medal-for-the-University-of-Stuttgart-Team-at-iGEM-2025/" }
 order: 2

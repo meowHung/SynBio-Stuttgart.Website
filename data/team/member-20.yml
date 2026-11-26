@@ -1,10 +1,9 @@
-name: '[Name]'
+name: 'Elena Gaab'
 slug: member-20
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, M.Sc.'
+semester: '2'
 areas:
-- drylab
-- it
+- lab
 photo: null
-consent: false
+consent: true
 order: 22

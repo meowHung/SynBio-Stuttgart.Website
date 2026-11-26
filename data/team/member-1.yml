@@ -1,9 +1,10 @@
-name: '[Name]'
+name: 'Marc Rehbein'
 slug: member-1
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 areas:
-- outreach
+- lab
+- it
 photo: null
-consent: false
+consent: true
 order: 3

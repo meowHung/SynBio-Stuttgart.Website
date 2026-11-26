@@ -1,10 +1,13 @@
-name: '[Name]'
+name: 'Torsten Riegler'
 slug: lead-1
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, B.Sc.'
+semester: '5'
 roles:
 - lead
-areas: []
+areas: 
+- organisation
+- drylab
+- modeling
 photo: null
-consent: false
+consent: true
 order: 1

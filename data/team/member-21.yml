@@ -1,9 +1,9 @@
-name: '[Name]'
+name: 'Irene Friesen'
 slug: member-21
-programme: '[Study programme]'
-semester: null
+programme: 'Technical Biology, M.Sc.'
+semester: '2'
 areas:
-- design
+- lab
 photo: null
-consent: false
+consent: true
 order: 23

@@ -19,6 +19,5 @@ game:                            # minigame (DESIGN.md §14); text is content, t
   how: Turn the pipe pieces so the enzymes can flow from the inlet on the left to the outlet on the right before the fat plug closes the drain. Every cleared drain brings the next one, with less time.
   controls: Arrow keys move, Space turns the piece; on touch, tap a piece to turn it
 sources:
-  - { label: "iGEM wiki 2017 (home, Description)", url: "https://2017.igem.org/Team:Stuttgart/Description" }
-  - { label: "iGEM wiki 2017 (Demonstrate: bronze requirements)", url: "https://2017.igem.org/Team:Stuttgart/Demonstrate" }
+  - { label: "iGEM wiki 2017", url: "https://2017.igem.org/Team:Stuttgart/" }
 order: 8
