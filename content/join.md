@@ -27,6 +27,7 @@ faq:
       a: We read your message and your CV, if you attached one. Then we invite you to an interview, and afterwards we take some time to decide whether you fit into the team.   # Hung, 2026-11-26
     - q: Do I get credits for it?
       a: You can earn 6 ECTS credits, but they are optional and have to be earned through real work. Ask the manager of your study programme whether the credits count for you. We are looking for people who join for the project, not for the credits, and who stay involved after they have earned them.   # Hung, 2026-11-26
-apply: extended      # which version of section 02 is shown: original, extended or closed
-                     # (content/apply/<name>.yml); change it and rebuild
+apply: closed       # section 02 "Apply": ongoing-project (join the running project, short form),
+                    # new-project (a new team for a new project) or closed (no form);
+                    # the texts are in content/apply/<name>.yml. Change it and rebuild
 ---
