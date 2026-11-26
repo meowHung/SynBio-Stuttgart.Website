@@ -8,7 +8,7 @@ title: News from the lab – SynBioTeam Stuttgart
 description: A small newsletter from the SynBio Team's lab, with techniques explained and results as they come in.
 eyebrow: [Newsletter, brobiotics, iGEM 2027]
 statement: News from the lab.
-lede: Techniques we use, explained for everyone, and results as they come in. Newest issue first.
+lede: Techniques we use, explained for everyone, results as they come in, and our Human Practices work. Newest issue first.   # Hung, 2026-11-26
 home_heading: News from the lab
 list_heading: All issues
 home_count: 1        # the homepage shows the newest issue only (2026-11-18)
