@@ -144,7 +144,18 @@ def render_project(site, project, previous, following, partials):
     link = f'<p class="more">{go(pmeta["team_link"]["label"], pmeta["team_link"]["href"])}</p>'
     for sec in sections:      # the current team on the current project's page (About 04 People, 2026-11-18)
         if sec["label"] == "Team" and project.get("current"):
-            sec["html"] += [f'<ul class="members members--section">\n{member_cards(shown(team["members"])[: pmeta["team_preview"]], team)}\n        </ul>', link]
+            # the count, the first portraits, then the supervisors (the professors) and advisors from data/team.yml (Hung, 2026-11-27)
+            profs, advisors = team.get("professors") or [], team.get("advisors") or []
+            count = pmeta["current_count"].format(members=len(team["members"]), supervisors=len(profs), advisors=len(advisors))
+            def names(people):
+                return '<ul class="names">' + "".join(f'<li>{esc(p["name"])}</li>' for p in people) + "</ul>"
+            people = []
+            for label, group in ((pmeta["supervisors_label"], profs), (pmeta["advisors_label"], advisors)):
+                if group:
+                    people += [f'<p class="label">{esc(label)}</p>', names(group)]
+            sec["html"] += [f'<p class="label">{esc(count)}</p>',
+                            f'<ul class="members members--section">\n{member_cards(shown(team["members"])[: pmeta["team_preview"]], team)}\n        </ul>',
+                            *people, link]
     # past teams: one or two group photos, the count, the names (if given, with consent) and the supervisors
     if (project.get("team_names") or project.get("supervisors")) and not any(s["label"] == "Team" for s in sections):
         html = []

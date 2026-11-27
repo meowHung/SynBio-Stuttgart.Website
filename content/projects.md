@@ -10,6 +10,8 @@ heading: Every year
 page_link: Project page          # under the wiki link of each row; screen readers hear the project's name after it
 team_heading: The team
 supervisors_label: Supervisors
+advisors_label: Advisors
+current_count: "{members} members, {supervisors} supervisors, {advisors} advisors"   # the current project's Team section; counted from data/team (Hung, 2026-11-27)
 team_link: { label: Meet the whole team, href: ../team.html }
 team_preview: 6                 # portraits in the current project's Team section (project leads first); all on the team page
 ---
