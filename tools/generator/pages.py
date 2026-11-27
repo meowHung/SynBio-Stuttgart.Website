@@ -145,9 +145,15 @@ def render_project(site, project, previous, following, partials):
     for sec in sections:      # the current team on the current project's page (About 04 People, 2026-11-18)
         if sec["label"] == "Team" and project.get("current"):
             sec["html"] += [f'<ul class="members members--section">\n{member_cards(shown(team["members"])[: pmeta["team_preview"]], team)}\n        </ul>', link]
-    # past teams: the count, the names (if given, with consent) and the supervisors
+    # past teams: one or two group photos, the count, the names (if given, with consent) and the supervisors
     if (project.get("team_names") or project.get("supervisors")) and not any(s["label"] == "Team" for s in sections):
-        html = [f'<p class="label">{t(project.get("members") or "")}</p>']
+        html = []
+        photos = [p for p in project.get("team_photos") or [] if p.get("file")]
+        if photos:
+            figs = "\n".join(zoomable(r.figure(p, cls="pic--framed team-photos__item", base="../", indent="          "), p, site["zoom"])
+                             for p in photos[:2])
+            html.append(f'<div class="team-photos team-photos--{len(photos[:2])}">\n{figs}\n        </div>')
+        html.append(f'<p class="label">{t(project.get("members") or "")}</p>')
         if project.get("team_names"):
             html.append('<ul class="names">' + "".join(f"<li>{esc(n)}</li>" for n in project["team_names"]) + "</ul>")
         if project.get("supervisors"):

@@ -7,7 +7,11 @@ field: Foundational research and sustainability
 organism: Vibrio natriegens, phototrophic algae
 medal: Bronze
 awards: ["Prize for the most innovative reactor, bioreactor competition of the Netzwerk Bioverfahrenstechnik (Bioprocess Engineering Network), 2019, not an iGEM award"]
-members: "[GAP: number of members]"
+members: 17 students, 3 supervisors
+team_names: [Jan Notheisen, Jan Müller, Verena Haug, Sabrina Holl, Benedikt Schober, Jannis Stadager, Katharina Hofer, Corinna Kersten, Hannah Berreth, Kai Schülke, Marvin Bubeck, Katharina Kocher, Nadine Kübler, Lars Höing, Dimitri Graf, Sini Müssinger, Philip Horz]   # Hung, 2026-11-27, with consent; Verena Haug was on the list twice
+team_photos:                     # with consent (Hung, 2026-11-27)
+  - { file: photos/phycovi-team-lab.jpg, alt: "The PhyCoVi team in white lab coats in front of a large lab window, holding a sign with the PhyCoVi logo", caption: The team in the lab }
+  - { file: photos/phycovi-team-campus.jpg, alt: "The PhyCoVi team outdoors in front of a large rust-brown steel arch sculpture, holding a sign with the PhyCoVi logo", caption: The team on campus }
 supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the same professors every year (Hung, 2026-11-27)
 wiki: https://2019.igem.org/Team:Stuttgart
 archive: "https://web.archive.org/web/20240217150009/https://2019.igem.org/Team:Stuttgart"
