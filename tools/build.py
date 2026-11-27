@@ -74,6 +74,14 @@ def main():
     site = read_yaml(r.DATA / "site.yml")
     projects = read_yaml(r.DATA / "projects.yml")
     contributors = read_yaml(r.DATA / "contributors.yml")
+    # the current project's team line is counted from data/team, so the projects list, the facts and
+    # the Team section always agree (Hung, 2026-11-27, Q35)
+    team = read_yaml(r.DATA / "team.yml")
+    count = r.front_matter((r.CONTENT / "projects.md").read_text(encoding="utf-8"))[0]["current_count"]
+    for p in projects:
+        if p.get("current"):
+            p["members"] = count.format(members=len(team["members"]), supervisors=len(team.get("professors") or []),
+                                        advisors=len(team.get("advisors") or []))
     partials = {p.stem: p.read_text(encoding="utf-8").rstrip() for p in sorted((r.CONTENT / "partials").glob("*.html"))}
 
     # design machinery from Build B: pattern tiles, theme classes (appended to the one stylesheet), favicon

@@ -146,7 +146,7 @@ def render_project(site, project, previous, following, partials):
         if sec["label"] == "Team" and project.get("current"):
             # the count, the first portraits, then the supervisors (the professors) and advisors from data/team.yml (Hung, 2026-11-27)
             profs, advisors = team.get("professors") or [], team.get("advisors") or []
-            count = pmeta["current_count"].format(members=len(team["members"]), supervisors=len(profs), advisors=len(advisors))
+            count = project["members"]          # counted in build.py from data/team (Q35)
             def names(people):
                 return '<ul class="names">' + "".join(f'<li>{esc(p["name"])}</li>' for p in people) + "</ul>"
             people = []
