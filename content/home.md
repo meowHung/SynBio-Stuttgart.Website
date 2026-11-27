@@ -16,7 +16,7 @@ who:
     width: 1600
     height: 1200
     alt: The SynBio Team 2026 in front of a science-themed mural, some seated on a pink sofa
-    caption: "[GAP: occasion and place], 2026"
+    caption: "Group Photo, University of Stuttgart, 2026"
     credit: "Photo: SynBio Team Stuttgart"
   link: { label: About us, href: about.html }
   team_link: { label: Meet the team, href: team.html }
@@ -29,7 +29,7 @@ tabs:
   contributors: { name: Contributors, meta: "{contributor_count} supporters" }
 
 projects_heading: Our projects
-projects_text: "Every past year with its medal. Summaries, teams and wiki links are on the projects page. [VERIFY: Build B wording]"
+projects_text: "Every past year with its medal. Summaries, teams and wiki links are on the projects page."
 
 igem_heading: What is iGEM?
 igem_link: { label: igem.org, href: "https://igem.org" }

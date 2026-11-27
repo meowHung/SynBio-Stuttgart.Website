@@ -17,7 +17,7 @@ fields:
   - { name: major_term,     label: Study programme and semester, type: text, max: 100, required: true, wide: true, hint: "For example: Technical Biology, 3rd semester" }
   - { name: team_primary,   label: Primary team, type: select, options: [Lab, Dry lab, Human Practices, Funding], required: true, hint: "Where you would like to work most" }
   - { name: team_secondary, label: Secondary team, type: select, options: [Lab, Dry lab, Human Practices, Wiki and website, Design, Funding, "Social media (videography, editing)"] }
-  - { name: message,        label: "What motivates you to join the team?", type: textarea, max: 5000, required: true }
-  - { name: project_idea,   label: Your project idea, type: textarea, max: 3000, required: true, hint: "In a few sentences: an idea for a project of the SynBio Team or for the next iGEM competition." }
-  - { name: additional,     label: "Anything else you want to tell us?", type: textarea, max: 3000 }
+  - { name: message,        label: "What motivates you to join the team?", type: textarea, max: 1000, required: true }
+  - { name: project_idea,   label: Your project idea, type: textarea, max: 400, required: true, hint: "In a few sentences: an idea for a project of the SynBio Team or for the next iGEM competition." }
+  - { name: additional,     label: "Anything else you want to tell us?", type: textarea, max: 4000 }
   - { name: attachment,     label: Additional file, type: file, hint: "PDF, Word, OpenDocument, text, JPG or PNG, up to 10 MB." }

@@ -6,8 +6,6 @@ slug: brobiotics
 
 Chronic inflammatory bowel diseases such as Crohn's disease or ulcerative colitis affect millions of people worldwide. Existing therapies often act systemically, which brings side effects and permanently reduces patients' quality of life. Our approach works where the disease happens: locally, precisely and only when needed.
 
-[VERIFY: "millions of people worldwide" is the flyer's claim. Add a source, for example a review article, on the wiki later]
-
 ## A probiotic that acts on site {Approach}
 
 A harmless gut bacterium, genetically modified so that it detects inflammation in the gut by itself and then produces therapeutic agents right there. Instead of a drug that spreads through the whole body, the agent is released only where it is needed. The bacterium, *E. coli* Nissle 1917, has been used in medicine for over 100 years and is considered safe. We equip it with a genetic circuit that must detect two different inflammation markers at the same time before it becomes active: a two-key mechanism.
