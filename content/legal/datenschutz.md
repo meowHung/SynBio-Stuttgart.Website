@@ -41,7 +41,7 @@ Wir verarbeiten so wenige personenbezogene Daten wie möglich. Diese Website set
 
 ## 4. Hosting und Server-Logdateien {Hosting}
 
-Diese Website liegt bei der STRATO AG, Otto-Ostrowski-Straße 7, 10249 Berlin, die sie in unserem Auftrag betreibt (Auftragsverarbeitung nach Art. 28 DSGVO). [VERIFY: Anschrift prüfen und den Vertrag zur Auftragsverarbeitung im STRATO-Kundenlogin abschließen.]
+Diese Website liegt bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, die sie in unserem Auftrag betreibt (Auftragsverarbeitung nach Art. 28 DSGVO). [VERIFY: den Vertrag zur Auftragsverarbeitung im STRATO-Kundenlogin abschließen.]
 
 Wenn Sie diese Website aufrufen, speichert der Server automatisch Informationen, die Ihr Browser übermittelt:
 
@@ -128,7 +128,7 @@ We keep the processing of personal data to a minimum. This website does not use 
 
 ## 4. Hosting and server log files {Hosting}
 
-This website is hosted by STRATO AG, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany, which runs it on our behalf (processing on behalf of a controller under Art. 28 GDPR).
+This website is hosted by STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany, which runs it on our behalf (processing on behalf of a controller under Art. 28 GDPR).
 
 When you open this website, the server automatically records information that your browser transmits:
 
