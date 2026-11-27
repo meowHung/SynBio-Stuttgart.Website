@@ -1356,6 +1356,10 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
 @media (min-width: 1024px) { .members--section { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* names of a past team, in columns */
+/* A past team's group photos above its names (Hung, 2026-11-27): side by side from tablet width */
+.team-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin: 0 0 var(--s-5); }
+@media (min-width: 640px) { .team-photos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.team-photos .pic { margin: 0; }
 .names { columns: 2; column-gap: var(--gutter); margin: var(--s-2) 0 var(--s-5); }
 @media (min-width: 640px) { .names { columns: 3; } }
 .names li { break-inside: avoid; padding: var(--s-1) 0; }
