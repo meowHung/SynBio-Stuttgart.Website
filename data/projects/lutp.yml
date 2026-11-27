@@ -8,7 +8,8 @@ field: Environment and household
 organism: Escherichia coli
 medal: Bronze
 awards: [First iGEM team of the University of Stuttgart]
-members: 14 members               # Hung, 2026-11-27
+members: 14 members, 3 supervisors   # Hung, 2026-11-27
+supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the same professors every year (Hung, 2026-11-27)
 wiki: https://2017.igem.org/Team:Stuttgart
 archive: "https://web.archive.org/web/20240811111321/https://2017.igem.org/Team:Stuttgart"
 logo: { file: lutp.png, width: 640, height: 640, alt: "Light up the Pipe logo: yellow lettering on dark blue pipes with yellow clamps" }

@@ -7,8 +7,9 @@ field: Health
 organism: "Pichia pastoris (enzymes), E. coli (antimicrobial peptides)"   # wiki archive, description.html and results.html (2026-11-25)
 medal: Silver
 awards: []
-members: 15 students
+members: 15 students, 3 supervisors
 team_names: [Kati Hub, Sumohit Sharma, Sarah Hutzl, Fatma Caliskan, Ronja Schiffler, Sarah Sharkey, Lukas Filipovic, Jana Kehl, Michael Polonski, Magdalena Müller, Anna Minakova, Jessica Wiepcke, Sarah Vettermann, Pamela Tesic, Wintana Ghebrezghi]   # Build A projects.html
+supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the same professors every year (Hung, 2026-11-27)
 wiki: https://2023.igem.wiki/stuttgart/
 archive: projects/dentozym/index_dentozym.html
 logo: { file: dentozym.png, width: 628, height: 640, alt: "DentoZym logo: a smiling tooth wrapped in a DNA helix inside a teal ring" }
