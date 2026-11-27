@@ -68,7 +68,7 @@ def render_about(site):
     content = fill((r.TEMPLATES / "about.html").read_text(encoding="utf-8"), {
         **r.tabs_for(meta, ["what", "campus", "lab", "people"], numbers),
         "heading": esc(meta["heading"]),
-        "text": "\n".join(para(x) for x in meta["text"]),
+        "text": "\n".join(para(x.replace("{member_count}", str(numbers["member_count"]))) for x in meta["text"]),
         "programmes_label": esc(meta["programmes_label"]),
         "programmes": "\n".join(f"          <li>{esc(p)}</li>" for p in meta["programmes"]),
         "synbio_line": t(meta["synbio_line"]),
