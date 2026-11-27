@@ -1353,6 +1353,8 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
 /* team portraits outside the team page: About (preview) and the current project's page */
 .members--preview, .members--section { margin-top: var(--s-6); }
 .prose .members--section { max-width: none; }
+/* the current project's supervisors and advisors under the portraits (Hung, 2026-11-27) */
+.members--section + .label { margin-top: var(--s-7); }
 @media (min-width: 1024px) { .members--section { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* names of a past team, in columns */
