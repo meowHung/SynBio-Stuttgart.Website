@@ -8,7 +8,7 @@ field: Health and materials
 organism: Escherichia coli, Pseudomonas putida
 medal: Gold
 awards: []
-members: "[GAP: number of members]"
+members: 12 members               # Hung, 2026-11-27 (12 names on the 2018 list)
 wiki: https://2018.igem.org/Team:Stuttgart
 archive: "https://web.archive.org/web/20240811020401/https://2018.igem.org/Team:Stuttgart"
 logo: { file: tagc.png, width: 640, height: 132, alt: "TAGC logo: the letters T, A, G, C, with a red octagon on the G" }
