@@ -4,7 +4,7 @@
 title: Become a contributor – SynBioTeam Stuttgart
 description: How companies, institutions and individuals can contribute to the SynBio Team of the University of Stuttgart.
 statement: Support our research.
-lede: "As a student team, every iGEM project depends on partners from industry and research. If you would like to support our work, fill out our contributor form and we will get back to you with more information. [VERIFY: wording, \"sponsoring\" replaced]"
+lede: "As a student team, every iGEM project depends on partners from industry and research. If you would like to support our work, fill out our contributor form and we will get back to you with more information."
 jump: { label: To the form, href: "#form" }
 tabs:
   offer:   { name: Ways to help, meta: "" }

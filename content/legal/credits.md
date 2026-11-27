@@ -3,14 +3,14 @@
 title: Credits – SynBioTeam Stuttgart
 description: Who made what on the website of the SynBio Team of the University of Stuttgart.
 statement: Credits
-note: "[VERIFY: new page; the team checks every line]"
+note:
 ---
 
 ## Design {Design}
 
 Wireframe and first visual design of this website: Hang Minh Hoang (lu_lounaa on Instagram).
 
-Current design: [Name], [Name]
+Current design: Julius Stark, Hung Vu
 
 ## Photos {Photos}
 
