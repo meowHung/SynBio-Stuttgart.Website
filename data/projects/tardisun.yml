@@ -7,7 +7,8 @@ field: Health and materials
 organism: E. coli (expression), HeLa cells (tests)
 medal: Silver
 awards: []
-members: 10 students
+members: 10 students, 3 supervisors
+supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the same professors every year (Hung, 2026-11-27)
 wiki: https://2021.igem.org/Team:Stuttgart
 archive: null
 logo: { file: tardisun.png, width: 354, height: 355, alt: "TardiSun logo: a tardigrade inside a red and blue DNA ring with yellow sun rays" }

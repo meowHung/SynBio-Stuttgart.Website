@@ -8,6 +8,7 @@ organism: Vibrio natriegens, phototrophic algae
 medal: Bronze
 awards: ["Prize for the most innovative reactor, bioreactor competition of the Netzwerk Bioverfahrenstechnik (Bioprocess Engineering Network), 2019, not an iGEM award"]
 members: "[GAP: number of members]"
+supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the same professors every year (Hung, 2026-11-27)
 wiki: https://2019.igem.org/Team:Stuttgart
 archive: "https://web.archive.org/web/20240217150009/https://2019.igem.org/Team:Stuttgart"
 logo: { file: phycovi.png, width: 309, height: 117, alt: "PhyCoVi logo: a network of blue and green nodes next to the word PhyCoVi" }

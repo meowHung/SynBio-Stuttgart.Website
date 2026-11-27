@@ -145,9 +145,11 @@ def render_project(site, project, previous, following, partials):
     for sec in sections:      # the current team on the current project's page (About 04 People, 2026-11-18)
         if sec["label"] == "Team" and project.get("current"):
             sec["html"] += [f'<ul class="members members--section">\n{member_cards(shown(team["members"])[: pmeta["team_preview"]], team)}\n        </ul>', link]
-    if project.get("team_names") and not any(s["label"] == "Team" for s in sections):
-        html = [f'<p class="label">{t(project.get("members") or "")}</p>',
-                '<ul class="names">' + "".join(f"<li>{esc(n)}</li>" for n in project["team_names"]) + "</ul>"]
+    # past teams: the count, the names (if given, with consent) and the supervisors
+    if (project.get("team_names") or project.get("supervisors")) and not any(s["label"] == "Team" for s in sections):
+        html = [f'<p class="label">{t(project.get("members") or "")}</p>']
+        if project.get("team_names"):
+            html.append('<ul class="names">' + "".join(f"<li>{esc(n)}</li>" for n in project["team_names"]) + "</ul>")
         if project.get("supervisors"):
             html += [f'<p class="label">{esc(pmeta["supervisors_label"])}</p>',
                      '<ul class="names">' + "".join(f"<li>{esc(n)}</li>" for n in project["supervisors"]) + "</ul>"]
