@@ -16,7 +16,7 @@ A harmless gut bacterium, genetically modified so that it detects inflammation i
 
 The bacterium carries two biological sensors, each recognising a specific inflammation marker in the gut. Only when both signals are present at the same time is the production of the active agent switched on. This principle, known in engineering as an AND gate, prevents false responses and keeps the system controllable.
 
-[GAP: names of the two inflammation markers and of the therapeutic agent, if they can be published]
+The two markers are nitric oxide and tetrathionate. The active agent is not public yet.
 
 {{ include: and-gate }}
 
