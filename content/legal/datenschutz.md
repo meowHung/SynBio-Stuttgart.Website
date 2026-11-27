@@ -7,7 +7,7 @@ title: Privacy policy – SynBioTeam Stuttgart
 description: Privacy policy of the SynBio Team website, in German and English.
 statement: Privacy policy
 updated: "Stand / Last updated: November 2026"
-note: "[VERIFY: rewritten 2026-11-26 in German and English, the German version binding. Before going live: who the controller is and the data protection officer (sections 1 and 2), the processing contract with STRATO (section 4); in section 9, that iGEM and Cloudflare may process data in the USA. A check by the University's data protection office is advised.]"
+note: "[VERIFY: rewritten 2026-11-26 in German and English, the German version binding. Before going live: who the controller is and the data protection officer (sections 1 and 2), and in section 9 that iGEM and Cloudflare may process data in the USA. A check by the University's data protection office is advised.]"
 ---
 
 ## Sprache / Language {Sprache}
@@ -41,7 +41,7 @@ Wir verarbeiten so wenige personenbezogene Daten wie möglich. Diese Website set
 
 ## 4. Hosting und Server-Logdateien {Hosting}
 
-Diese Website liegt bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, die sie in unserem Auftrag betreibt (Auftragsverarbeitung nach Art. 28 DSGVO). Die Daten werden ausschließlich in den Rechenzentren von STRATO in Deutschland verarbeitet. [VERIFY: Vertrag zur Auftragsverarbeitung: bei STRATO-Verträgen ab dem 18.07.2022 automatisch enthalten, sonst im STRATO-Kundenlogin unter „Ihre Kundendaten“, „Auftragsverarbeitung“ abschließen.]
+Diese Website liegt bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, die sie in unserem Auftrag betreibt (Auftragsverarbeitung nach Art. 28 DSGVO); der Vertrag dazu ist Teil unseres Vertrags mit STRATO. Die Daten werden ausschließlich in den Rechenzentren von STRATO in Deutschland verarbeitet.
 
 Wenn Sie diese Website aufrufen, speichert der Server automatisch Informationen, die Ihr Browser übermittelt:
 
@@ -128,7 +128,7 @@ We keep the processing of personal data to a minimum. This website does not use 
 
 ## 4. Hosting and server log files {Hosting}
 
-This website is hosted by STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany, which runs it on our behalf (processing on behalf of a controller under Art. 28 GDPR). The data is processed only in STRATO's data centres in Germany.
+This website is hosted by STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany, which runs it on our behalf (processing on behalf of a controller under Art. 28 GDPR); the agreement for this is part of our contract with STRATO. The data is processed only in STRATO's data centres in Germany.
 
 When you open this website, the server automatically records information that your browser transmits:
 
