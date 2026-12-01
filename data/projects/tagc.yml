@@ -8,9 +8,10 @@ field: Health and materials
 organism: Escherichia coli, Pseudomonas putida
 medal: Gold
 awards: []
-members: 12 students, 3 supervisors
-team_names: [Teresa Gäbele, Benjamin Schäfer, Marco Zimmer, Daniel Hofacker, Natalie Härterich, Lars Höing, Jan Notheisen, Liv Paul, Benjamin Baumert, Robert Nitschel, Adrian Eilingsfeld, Sebastian Grenz]   # Hung, 2026-11-27, with consent
-supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the same professors every year (Hung, 2026-11-27)
+members: 12 students, 2 supervisors, 5 instructors   # the 2018 wiki's Team page (pasted by Hung, 2026-12-01)
+team_names: [Teresa Gäbele, Benjamin Schäfer, Marco Zimmer, Daniel Hofacker, Natalie Härterich, Lars Höing, Jan Notheisen, Liv Paul, Benjamin Baumert]   # Hung, 2026-11-27, with consent; Grenz, Nitschel and Eilingsfeld moved to instructors (2026-12-01)
+supervisors: [PD Dr. Martin Siemann-Herzberg, Jun.-Prof. Dr. Björn Voß]   # the 2018 wiki, titles as of 2018
+instructors: [Sebastian Grenz, Martin Ziegler, Robert Nitschel, Erik Eppinger, Adrian Eilingsfeld]   # PhD students, the 2018 wiki
 wiki: https://2018.igem.org/Team:Stuttgart
 archive: "https://web.archive.org/web/20240811020401/https://2018.igem.org/Team:Stuttgart"
 logo: { file: tagc.png, width: 640, height: 132, alt: "TAGC logo: the letters T, A, G, C, with a red octagon on the G" }
