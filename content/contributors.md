@@ -24,7 +24,7 @@ press:
     - { label: "Logo, dark on light", file: SynBio_logo.svg, note: "SVG, for light backgrounds" }
     - { label: "Logo, white", file: SynBio_logo_white.svg, note: "SVG, for dark backgrounds" }
     - { label: Team photo 2026, file: SynBio2026_group_photo.jpeg, note: "JPEG, 1600 x 1200" }
-    - { label: Short text about the team, file: downloads/about-the-team.txt, note: "Text, short and long version [VERIFY: written by Build B]" }
+    - { label: Short text about the team, file: downloads/about-the-team.txt, note: "Text, short and long version" }
 form:
   heading: Get in touch
   intro: "To become a contributor to the research group, fill out this form or contact us by e-mail: {email}"
