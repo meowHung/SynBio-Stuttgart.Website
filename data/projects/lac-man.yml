@@ -7,8 +7,9 @@ field: Environment
 organism: Laccases from Trametes versicolor and Streptomyces cyaneus
 medal: Gold
 awards: []
-members: 14 students, 3 supervisors
-supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the same professors every year (Hung, 2026-11-27); the 2020 wiki's Team page names no PIs (checked 2026-12-01)
+members: 14 students, 2 supervisors, 2 advisors   # the 2020 wiki's Team and Attributions pages (pasted by Hung, 2026-12-01)
+supervisors: [apl. Prof. Dr. Martin Siemann-Herzberg, Jun.-Prof. Dr. Björn Voß]   # the 2020 wiki's Attributions page: founder and manager of the team, and the second PI; titles as of 2020
+advisors: [Jun.-Prof. Dr. Michael Heymann, Erik Eppinger]   # the 2020 Attributions page: advice at the start of the project, and advice on lab work
 wiki: https://2020.igem.org/Team:Stuttgart
 archive: "https://web.archive.org/web/20240528173126/https://2020.igem.org/Team:Stuttgart"
 logo: { file: lac-man.png, width: 639, height: 640, alt: "LAC-MAN logo: a blue droplet with the word MAN between a large L and C on a pale teal hexagon" }
