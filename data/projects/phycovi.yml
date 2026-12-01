@@ -8,11 +8,11 @@ organism: Vibrio natriegens, phototrophic algae
 medal: Bronze
 awards: ["Prize for the most innovative reactor, bioreactor competition of the Netzwerk Bioverfahrenstechnik (Bioprocess Engineering Network), 2019, not an iGEM award"]
 members: 14 students, 2 supervisors, 2 instructors, 6 advisors   # the 2019 wiki's Team page (pasted by Hung, 2026-12-01)
-team_names: [Jan Müller, Verena Haug, Sabrina Holl, Benedikt Schober, Jannis Stadager, Katharina Hofer, Corinna Kersten, Hannah Berreth, Kai Schülke, Marvin Bubeck, Katharina Kocher, Dimitri Graf, Sini Münßinger]   # Hung, 2026-11-27, with consent; Verena Haug was on the list twice; 2026-12-01: Notheisen, Kübler, Höing and Horz moved to advisors, Münßinger spelled as on the wiki
+team_names: [Jan Müller, Verena Haug, Sabrina Holl, Benedikt Schober, Jannis Stadager, Katharina Hofer, Corinna Kersten, Hannah Berreth, Kai Schülke, Marvin Bubeck, Katharina Kocher, Dimitri Graf, Sini Münßinger]   # Hung, 2026-11-27, with consent; Verena Haug was on the list twice; 2026-12-01: Notheisen, Kübler, Höing and Horz moved to advisors, Münßinger spelled as on the wiki; Kai Schülke is not on the wiki's Team page but correct (Hung)
 team_photos:                     # with consent (Hung, 2026-11-27)
   - { file: photos/phycovi-team-lab.jpg, alt: "The PhyCoVi team in white lab coats in front of a large lab window, holding a sign with the PhyCoVi logo", caption: The team in the lab }
   - { file: photos/phycovi-team-campus.jpg, alt: "The PhyCoVi team outdoors in front of a large rust-brown steel arch sculpture, holding a sign with the PhyCoVi logo", caption: The team on campus }
-supervisors: [PD Dr. Martin Siemann-Herzberg, Jun.-Prof. Dr. Björn Voß]   # the 2019 wiki's PIs; Voß's title from the 2018 wiki (the 2019 page gives none)
+supervisors: [PD Dr. Martin Siemann-Herzberg, Jun.-Prof. Dr. Björn Voß]   # the 2019 wiki's PIs; Voß's title from the 2018 wiki (the 2019 page gives none; kept, Hung 2026-12-01)
 instructors: [Martin Ziegler, Erik Eppinger]   # the 2019 wiki
 advisors: [Jan Notheisen, Philip Horz, Luca Schelle, Nadine Kübler, Liv Paul, Lars Höing]   # former team members, the 2019 wiki
 wiki: https://2019.igem.org/Team:Stuttgart
