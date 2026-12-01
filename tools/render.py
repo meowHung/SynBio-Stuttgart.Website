@@ -877,7 +877,7 @@ def render_home(site, projects, sponsors, out_dir):
         "projects_text": inline(meta["projects_text"]),
         "sponsors_text": inline(meta["sponsors_text"]),
         "news_heading": esc(news_meta["home_heading"]),
-        "news": news_rows(news[: news_meta.get("home_count", 1)], news_meta["types"]),
+        "news": news_rows(news[: news_meta.get("home_count", 1)], news_meta["types"], empty=news_meta.get("empty", "")),
         "igem_link_href": esc(meta["igem"]["link"]["href"]),
         "igem_link_label": esc(meta["igem"]["link"]["label"]),
     })
@@ -1511,17 +1511,22 @@ def render_sponsor(site, sponsors, out_dir):
 
 
 def load_news(projects):
-    """content/news/*.md: issues in file order (01, 02, …), returned newest first."""
+    """content/news/*.md: issues in file order (01, 02, …), returned newest first.
+    Files starting with "_" (the template, _template.md) are never published."""
     names = {p["slug"]: p["name"] for p in projects}
     items = []
-    for number, path in enumerate(sorted((CONTENT / "news").glob("*.md")), start=1):
+    paths = [p for p in sorted((CONTENT / "news").glob("*.md")) if not p.name.startswith("_")]
+    for number, path in enumerate(paths, start=1):
         meta, body = front_matter(path.read_text(encoding="utf-8"))
         items.append({**meta, "slug": path.stem, "issue": number, "body": body,
                       "project_name": names.get(meta.get("project"), "")})
     return list(reversed(items))
 
 
-def news_rows(items, types, base="", indent="        "):
+def news_rows(items, types, base="", indent="        ", empty=""):
+    if not items and empty:                      # no issue yet: one quiet line instead of an empty list
+        return (f'{indent}<li class="log__row news-row"><div class="log__body">'
+                f'<span class="log__text">{esc(empty)}</span></div></li>')
     rows = []
     for n in items:
         date, title, summary = str(n.get("date", "")), str(n["title"]), str(n.get("summary", ""))
@@ -1547,7 +1552,7 @@ def render_news(site, projects, out_dir):
     types = meta["types"]
     items = load_news(projects)
     content = fill((TEMPLATES / "news.html").read_text(encoding="utf-8"),
-                   {**page_values(meta), "items": news_rows(items, types)})
+                   {**page_values(meta), "items": news_rows(items, types, empty=meta.get("empty", ""))})
     write_page(site, "news", meta, content, out_dir, nav_current="News")
     (out_dir / "news").mkdir(exist_ok=True)
     ordered = sorted(items, key=lambda n: n["issue"])

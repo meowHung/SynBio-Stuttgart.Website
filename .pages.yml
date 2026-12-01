@@ -21,6 +21,7 @@ content:
     label: News from the lab
     type: collection
     path: content/news
+    exclude: [_template.md]                             # the template for hand-written issues
     format: yaml-frontmatter
     filename: "{year}-{month}-{day}-{primary}.md"      # issue numbers follow the file order
     view:
