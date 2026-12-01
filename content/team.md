@@ -20,8 +20,8 @@ areas:
   caption: Areas per person. A filled cell means the person works in that area.
 professors:
   heading: Professors
-  text: "[GAP: how the professors support the team]"
+  text: "The team is supported by three professors from the Institutes of Biochemical Engineering, Biomedical Genetics and Biomaterials and Biomolecular Systems, who give us lab space, equipment and scientific advice."   # Hung, 2026-12-01
 advisors:
   heading: Advisors
-  text: "[GAP: who advises the team, and how]"
+  text: "PhD students and former team members advise us in our weekly meetings, on lab work, planning and the iGEM competition."   # Hung, 2026-12-01
 ---
