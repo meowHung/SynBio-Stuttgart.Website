@@ -72,6 +72,16 @@ def php_choices(php):
 
 
 CHOICES = {}
+LENGTHS = {}      # {form: {field: max length}} from send-mail.php; the pages must allow the same
+
+
+def php_lengths(php):
+    """{form: {field: max length}} from send-mail.php's $FORMS, read as text."""
+    text = Path(php).read_text(encoding="utf-8")
+    out = {}
+    for name, block in re.findall(r"'(\w+)'\s*=>\s*\[\s*(?://[^\n]*\s*)?'page'\s*=>\s*'[^']+'.*?'fields'\s*=>\s*\[(.*?)\]\s*,\s*\]", text, re.S):
+        out[name] = {f: int(n) for f, n in re.findall(r"'(\w+)'\s*=>\s*\[\s*'(?:[^'\\]|\\.)*'\s*,\s*(\d+)", block)}
+    return out
 
 
 def check_pages(contract):
@@ -172,6 +182,11 @@ def check_pages(contract):
                     add(rel, f"{fid}: fields {names} != send-mail.php {want}")
                 if back != rel:                                # where send-mail.php sends the visitor back on an error
                     add(rel, f"{fid}: send-mail.php returns to {back}, the form is on {rel}")
+                for tag in re.findall(r"<(?:input|textarea)\b[^>]*>", form):   # a longer text than the server allows is refused on sending
+                    name, mx = re.search(r'\sname="(\w+)"', tag), re.search(r'\smaxlength="(\d+)"', tag)
+                    server = LENGTHS.get(fid, {}).get(name.group(1)) if name else None
+                    if mx and server and int(mx.group(1)) != server:
+                        add(rel, f"{fid}: {name.group(1)} allows {mx.group(1)} characters, send-mail.php {server}")
     return pages
 
 
@@ -293,6 +308,10 @@ def check_apply_versions(contract):
         if names != contract[spec["form"]][1]:
             add(f"content/apply/{path.name}", f"fields {names} != send-mail.php {contract[spec['form']][1]}")
         for f in spec["fields"]:
+            server = LENGTHS.get(spec["form"], {}).get(f["name"])
+            if f.get("max") and server and f["max"] != server:
+                add(f"content/apply/{path.name}", f'{f["name"]} allows {f["max"]} characters, send-mail.php {server}: '
+                    f"change both (docs/JOIN-FORM.md)")
             if f["type"] == "select" and CHOICES and list(f["options"]) != CHOICES.get(f["name"]):
                 add(f"content/apply/{path.name}", f'dropdown {f["name"]} offers {f["options"]}, send-mail.php accepts {CHOICES.get(f["name"])}')
 
@@ -354,6 +373,7 @@ def main():
     php = args[0] if args else (str(default) if default.exists() else None)
     contract = form_contract(php) if php else None
     CHOICES.update(php_choices(php) if php else {})
+    LENGTHS.update(php_lengths(php) if php else {})
     pages = check_pages(contract)
     check_css()
     check_lettering()

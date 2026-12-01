@@ -85,9 +85,9 @@ $FORMS = [
             'major_term'     => ['Study programme and semester', 100, true, 'line'],
             'team_primary'   => ['Primary team', 60, true, 'choice'],
             'team_secondary' => ['Secondary team', 60, false, 'choice'],
-            'message'        => ['What motivates you to join the team?', 5000, true, 'text'],
-            'project_idea'   => ['Your project idea', 3000, true, 'text'],
-            'additional'     => ['Anything else you want to tell us?', 3000, false, 'text'],
+            'message'        => ['What motivates you to join the team?', 1000, true, 'text'],
+            'project_idea'   => ['Your project idea', 400, true, 'text'],
+            'additional'     => ['Anything else you want to tell us?', 4000, false, 'text'],
         ],
     ],
     'sponsor' => [
