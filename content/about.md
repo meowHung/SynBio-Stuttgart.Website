@@ -68,7 +68,7 @@ lab_photos:                                           # Build A about.html; the 
   - { file: photos/students_pointing_at_monitor.jpeg, width: 1200, height: 1600, alt: Students pointing at results on a monitor, caption: "Students in the lab, 2026", credit: "Photo: SynBio Team Stuttgart" }
 
 people_heading: Who is in the team
-people_text: "The current team, the areas each person works in, and the advisors."
+people_text: "The current team, the areas each person works in, and the instructors."   # "advisors" until 2026-12-01
 people_preview: 4                                       # portraits shown here; all of them on the team page
 people_link: { label: Meet the team, href: team.html }
 ---

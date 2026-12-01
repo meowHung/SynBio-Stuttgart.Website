@@ -154,7 +154,7 @@ def render_project(site, project, previous, following, partials):
             def names(people):
                 return '<ul class="names">' + "".join(f'<li>{esc(p["name"])}</li>' for p in people) + "</ul>"
             people = []
-            for label, group in ((pmeta["supervisors_label"], profs), (pmeta["advisors_label"], advisors)):
+            for label, group in ((pmeta["supervisors_label"], profs), (pmeta["instructors_label"], advisors)):   # the current team's advisors are its instructors (Hung, 2026-12-01)
                 if group:
                     people += [f'<p class="label">{esc(label)}</p>', names(group)]
             sec["html"] += [f'<p class="label">{esc(count)}</p>',

@@ -11,7 +11,7 @@ tabs:
   members:  { name: Members,  meta: "{member_count} people" }
   areas:    { name: Areas,    meta: "{area_count} areas" }
   professors: { name: Professors, meta: "{professor_count} professors" }
-  advisors: { name: Advisors, meta: "" }
+  advisors: { name: Instructors, meta: "" }     # the advisors of data/team.yml are called instructors (Hung, 2026-12-01)
 members:
   heading: Who is in the team
   text: Many of us work in more than one area. The areas are listed with each person.
@@ -22,6 +22,6 @@ professors:
   heading: Professors
   text: "The team is supported by three professors from the Institutes of Biochemical Engineering, Biomedical Genetics and Biomaterials and Biomolecular Systems, who give us lab space, equipment and scientific advice."   # Hung, 2026-12-01
 advisors:
-  heading: Advisors
+  heading: Instructors
   text: "PhD students and former team members advise us in our weekly meetings, on lab work, planning and the iGEM competition."   # Hung, 2026-12-01
 ---
