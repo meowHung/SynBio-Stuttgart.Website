@@ -27,7 +27,7 @@ roles:                       # the two project leads: data/team/lead-1.yml, lead
 
 # members: one file per person in data/team/<slug>.yml, sorted by `order` (project leads first: they also open the About preview and the brobiotics* team)
 
-advisors:                    # name and institute (Hung, 2026-11-26)
+advisors:                    # name and institute (Hung, 2026-11-26); shown as "Instructors" (2026-12-01)
   - { name: "Marvin Höninger", institute: "Institute of Biochemical Engineering" }
   - { name: "Natasha Sihler", institute: "Institute of Biochemical Engineering" }
   - { name: "Kilian Klaus", institute: "Institute of Biochemistry" }

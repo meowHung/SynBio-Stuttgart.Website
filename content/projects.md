@@ -12,8 +12,7 @@ team_heading: The team
 supervisors_label: Supervisors
 instructors_label: Instructors    # a past project's instructors, e.g. PhD students (2026-12-01)
 advisors_label: Advisors          # a past project's advisors, e.g. PhD students (2026-12-01)
-advisors_label: Advisors
-current_count: "{members} members, {supervisors} supervisors, {advisors} advisors"   # the current project's Team section; counted from data/team (Hung, 2026-11-27)
+current_count: "{members} members, {supervisors} supervisors, {advisors} instructors"   # the current project's Team section; counted from data/team (Hung, 2026-11-27); "instructors" since 2026-12-01 (Hung)
 team_link: { label: Meet the whole team, href: ../team.html }
 team_preview: 6                 # portraits in the current project's Team section (project leads first); all on the team page
 ---
