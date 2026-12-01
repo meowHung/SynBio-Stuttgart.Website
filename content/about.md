@@ -43,9 +43,6 @@ what:                                                 # Build A about.html
   - term: Outreach
     icon: outreach
     text: "School visits, SRCSB Day, Science Day and exchange with other student teams."
-  - term: Expert interviews
-    icon: interview
-    text: We talk to experts in our field and use their insights to improve our project.
   - term: Design
     icon: design
     text: Our own logos, colour schemes and visual identity, for presentations and this website.

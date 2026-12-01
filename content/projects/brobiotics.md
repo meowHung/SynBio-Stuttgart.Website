@@ -20,6 +20,10 @@ The two markers are nitric oxide and tetrathionate. The active agent is not publ
 
 {{ include: and-gate }}
 
+## Expert interviews {Experts}
+
+We talk to experts in our field and use their insights to improve brobiotics.
+
 ## The team {Team}
 
 We are students at the University of Stuttgart, based at the Institute of Biomedical Genetics. In 2027 we take part in iGEM, an international competition for synthetic biology in which teams from all over the world work on real scientific problems and present their projects to an expert jury.

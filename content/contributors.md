@@ -13,8 +13,8 @@ tabs:
   press:   { name: Press kit, meta: "{press_count} files" }
 offer:
   heading: How you can help
-  text: "We would highly appreciate donations: they finance our lab supplies and our participation in the iGEM competition. Contributions in kind, such as materials, software or lab equipment, help us too. We name our contributors on this page."   # wording approved in round 6
-  gap: "[GAP: how to donate (account or university fund) and whether a donation receipt is possible]"
+  text: "We would highly appreciate donations: they finance our lab supplies and our participation in the iGEM competition. Contributions in kind, such as materials, software or lab equipment, help us too. We name our contributors on this page, and larger donations may also earn a place on the T-shirts we wear at the iGEM competition. You can get a donation receipt."   # wording approved in round 6; T-shirt and receipt added 2026-12-01 (Hung)
+  gap: "[GAP: how to donate (account or university fund)]"
 current_heading: Our contributors
 cta: { label: Become a contributor, href: "#form" }     # was A's "Your logo here?", reworded in round 5 (it promised a logo in return)
 press:
