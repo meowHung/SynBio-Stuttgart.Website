@@ -22,4 +22,7 @@ game:                            # minigame (DESIGN.md §14); text is content, t
 sources:
   - { label: "Medal confirmed by the team (2026-11-17)", url: null }
   - { label: "iGEM wiki 2021", url: "https://2021.igem.org/Team:Stuttgart" }
+  - { label: "iGEM wiki 2021: Project description", url: "https://2021.igem.org/Team:Stuttgart/Description" }
+  - { label: "iGEM wiki 2021: Parts", url: "https://2021.igem.org/Team:Stuttgart/Parts" }
+  - { label: "iGEM wiki 2021: Results", url: "https://2021.igem.org/Team:Stuttgart/Results" }
 order: 4
