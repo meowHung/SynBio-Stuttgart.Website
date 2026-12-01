@@ -318,7 +318,7 @@ def check_apply_versions(contract):
 
 def check_cms():
     """.pages.yml (Pages CMS) repeats some lists of the data: the team's areas and roles, the
-    outreach kinds, the projects, the news types. They must agree, or the CMS offers a value
+    outreach kinds, the projects. They must agree, or the CMS offers a value
     the build stops on (or leaves one out). Needs PyYAML; skipped without it."""
     try:
         import yaml
@@ -343,10 +343,7 @@ def check_cms():
     compare("team areas", values("team", "areas"), set(team["areas"]))
     compare("team roles", values("team", "roles"), set(team.get("roles", {})))
     slugs = {yaml.safe_load(p.read_text(encoding="utf-8"))["slug"] for p in (ROOT / "data" / "projects").glob("*.yml")}
-    compare("news projects", values("news", "project"), slugs)
     compare("outreach projects", values("outreach", "project"), slugs)
-    news_md = (ROOT / "content" / "news.md").read_text(encoding="utf-8").split("\n---", 1)[0].lstrip("-\n")
-    compare("news types", values("news", "type"), set(yaml.safe_load(news_md)["types"]))
     pictures = set(re.findall(r"^\[([a-z-]+)\]$", (ROOT / "templates" / "pixel-art.txt").read_text(encoding="utf-8"), re.M))
     for kind in sorted(values("outreach", "type") - pictures):
         add(".pages.yml", f'outreach kind "{kind}" has no pixel picture in templates/pixel-art.txt')

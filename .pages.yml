@@ -1,8 +1,8 @@
 # Pages CMS (https://pagescms.org): what the team edits in the browser, without a GitHub
 # account (docs/TECH.md §7). Every save is a commit to this repository. A commit to main
 # builds the site and uploads it (straight to live, .github/workflows/deploy.yml), but only
-# if every check passes: a gap marker, a photo without a description or news text above
-# the first heading stops the upload, and the site online stays as it was.
+# if every check passes: a gap marker or a photo without a description stops the upload,
+# and the site online stays as it was.
 # The value lists below (areas, outreach kinds, projects) must match the data; tools/check.py
 # compares them. Checked against the Pages CMS docs on 2026-11-26.
 
@@ -12,84 +12,12 @@ settings:
                          # public, and authors' names and e-mail addresses would go into its history
 
 media:
-  input: media           # uploads land in media/ (media/news/, media/outreach/, …)
+  input: media           # uploads land in media/ (media/outreach/, media/team/, …)
   output: /media         # and are written into the text as /media/…; the build makes their sizes
 
 content:
-  # ---------------------------------------------------------------------------
-  - name: news
-    label: News from the lab
-    type: collection
-    path: content/news
-    exclude: [_template.md]                             # the template for hand-written issues
-    format: yaml-frontmatter
-    filename: "{year}-{month}-{day}-{primary}.md"      # issue numbers follow the file order
-    view:
-      fields: [title, date, type]
-      primary: title
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - name: date
-        label: Date
-        type: date
-        required: true
-        options: { format: "d MMMM yyyy" }              # written as "3 December 2026", like the other dates
-      - name: type
-        label: Kind of issue
-        type: select
-        required: true
-        options:
-          values:
-            - { name: technique, label: Technique }
-            - { name: breakthrough, label: Breakthrough }
-            - { name: human-practices, label: Human Practices }
-            - { name: team, label: From the team }
-      - name: audience
-        label: Written for
-        type: select
-        required: true
-        options: { values: ["For everyone", "For students in the lab"] }
-      - name: project
-        label: Project
-        type: select
-        required: true                                  # the issue links to its project's page
-        options:
-          values:
-            - { name: brobiotics, label: "brobiotics* (2027)" }
-            - { name: aralex, label: "ARALEX (2025)" }
-            - { name: dentozym, label: "DentoZym (2023)" }
-            - { name: tardisun, label: "TardiSun (2021)" }
-            - { name: lac-man, label: "LAC-MAN (2020)" }
-            - { name: phycovi, label: "PhyCoVi (2019)" }
-            - { name: tagc, label: "The Anti-Germ Coating (2018)" }
-            - { name: lutp, label: "Light up the Pipe (2017)" }
-      - { name: summary, label: "Summary (one or two sentences)", type: text, required: true }
-      - name: in_short
-        label: In short (exactly three points)
-        type: string
-        required: true
-        list: { min: 3, max: 3 }
-      - name: photo
-        label: Photo (optional)
-        type: object
-        fields:
-          - { name: file, label: Image, type: image, options: { path: media/news } }
-          - name: alt
-            label: What the photo shows
-            type: string
-            description: For people who can't see the photo. Needed whenever there is a photo.
-          - { name: caption, label: Caption, type: string }
-          - { name: credit, label: Credit, type: string, default: "Photo: SynBio Team Stuttgart" }
-      - name: body
-        label: Text
-        type: rich-text
-        required: true
-        description: >-
-          Start with a heading (the H2 button), for example "What it is". Text above the first
-          heading is not shown on the page, and the site is not updated until the issue starts
-          with one. Each heading starts a new part of the issue.
-        default: "## What it is\n\n"
-        options: { format: markdown }
+  # News is not in the CMS (Hung, 2026-12-01): issues are written by hand from
+  # content/news/_template.md.
 
   # ---------------------------------------------------------------------------
   - name: outreach
