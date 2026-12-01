@@ -10,6 +10,7 @@ heading: Every year
 page_link: Project page          # under the wiki link of each row; screen readers hear the project's name after it
 team_heading: The team
 supervisors_label: Supervisors
+instructors_label: Instructors    # a past project's instructors, e.g. PhD students (2026-12-01)
 advisors_label: Advisors          # a past project's advisors, e.g. PhD students (2026-12-01)
 advisors_label: Advisors
 current_count: "{members} members, {supervisors} supervisors, {advisors} advisors"   # the current project's Team section; counted from data/team (Hung, 2026-11-27)

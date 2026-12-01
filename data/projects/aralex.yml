@@ -7,9 +7,10 @@ field: Resources and recycling
 organism: Corynebacterium glutamicum
 medal: Gold
 awards: [Nominated for Best Measurement]
-members: 18 students, 4 supervisors
+members: 18 students, 3 supervisors, 1 instructor   # the 2025 wiki's Team page (pasted by Hung, 2026-12-01)
 team_names: [Alexander Hene, Noemi Reusing, Theresa Maurer, Yazan Ahmad, Nathanael Strom, Amasia Schneider Rocha, Amelie Waller, Ayleen Titus, Daniel Dorta Bechel, Daniel Ringel, Janina Strauß, Johannes Meingast, Julius Stark, Lea Wührl, Manuel Baumann, Nio Jess, Olivia Ronczka, Paul Schart]   # Build A projects.html
-supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann, Marvin Höninger]
+supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the 2025 wiki's PIs (Voß primary)
+instructors: [Marvin Höninger]   # PhD student, the 2025 wiki
 wiki: https://2025.igem.wiki/stuttgart/
 archive: projects/aralex/index_aralex.html
 logo: { file: aralex.png, width: 484, height: 640, alt: "ARALEX logo: a chrome bird with spread wings above the word ARALEX" }
