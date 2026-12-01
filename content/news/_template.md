@@ -1,9 +1,9 @@
 ---
 # TEMPLATE for a news issue. This file is never published: files starting with "_" are skipped
-# by the build and hidden in Pages CMS (.pages.yml: exclude).
+# by the build. News is written by hand, not in Pages CMS (Hung, 2026-12-01).
 #
 # How to write a new issue by hand:
-#   1. Copy this file into content/news/ and name the copy like the CMS does:
+#   1. Copy this file into content/news/ and name the copy:
 #      date-short-title.md, for example 2026-12-03-plate-reader.md
 #      (lower case, no spaces). Issues are numbered in file order, so the date first keeps them
 #      in order; the newest is shown first. The name becomes the address: news/2026-12-03-plate-reader.html
@@ -38,7 +38,7 @@ in_short:
   - "[GAP: third point]"
 
 # Photo (optional). Delete the whole block, from "photo:" down to "credit:", if there is none.
-# The file goes into images/photos/ (a hand-written issue) or media/news/ (uploaded in the CMS).
+# The photo file goes into images/photos/.
 photo:
   file: photos/example.jpeg
   alt: "[GAP: what the photo shows, for people who can't see it]"
