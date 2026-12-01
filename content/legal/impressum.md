@@ -5,7 +5,7 @@ title: Legal notice – SynBioTeam Stuttgart
 description: Legal notice of the SynBio Team of the University of Stuttgart.
 statement: Legal notice
 after_link: { label: All credits, href: credits.html }     # FUSION Q15
-note: "[VERIFY: legal review before going live: 'Represented by' names no person; with the News pages, a person responsible for the content (§ 18 (2) MStV) may be needed.]"
+note: ""          # the representative and the person responsible for the content are not needed (supervisor, 2026-12-01)
 ---
 
 ## Information according to § 5 DDG {Provider}
