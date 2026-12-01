@@ -50,7 +50,7 @@ def render_home(site, projects, contributors):
         "igem_quote": esc(igem["quote"]), "igem_quote_source": esc(igem["quote_source"]),
         "igem_link_href": esc(meta["igem_link"]["href"]), "igem_link_label": esc(meta["igem_link"]["label"]),
         "news_heading": esc(news_meta["home_heading"]),
-        "news": r.news_rows(news[: news_meta.get("home_count", 1)], news_meta["types"]),
+        "news": r.news_rows(news[: news_meta.get("home_count", 1)], news_meta["types"], empty=news_meta.get("empty", "")),
         "contributors_heading": esc(meta["contributors_heading"]), "contributors_text": t(meta["contributors_text"]),
         "contributors_link": go(meta["contributors_link"]["label"], meta["contributors_link"]["href"]),
         "contributors": contributor_items(contributors),
@@ -455,7 +455,7 @@ def render_news_list(site, projects):
     meta, _ = front_matter((r.CONTENT / "news.md").read_text(encoding="utf-8"))
     content = fill((r.TEMPLATES / "news-list.html").read_text(encoding="utf-8"), {
         **r.page_values(meta), "list_heading": esc(meta["list_heading"]),
-        "items": r.news_rows(r.load_news(projects), meta["types"])})
+        "items": r.news_rows(r.load_news(projects), meta["types"], empty=meta.get("empty", ""))})
     write(site, "news", meta, content, nav_current="News")
 
 

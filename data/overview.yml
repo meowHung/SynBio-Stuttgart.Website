@@ -9,7 +9,6 @@ pages:
   - { label: Projects, href: projects.html }
   - { label: iGEM, href: igem.html }
   - { label: News from the lab, href: news.html }
-  - { label: "News, issue 02", href: news/02-plate-reader.html }
   - { label: Join, href: join.html }
   - { label: Contact, href: contact.html }
   - { label: Become a contributor, href: contributors.html }

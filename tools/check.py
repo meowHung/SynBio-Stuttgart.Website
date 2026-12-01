@@ -253,6 +253,8 @@ def check_news_sources():
     stays in the repository, but nobody would notice, so it is a finding: the live
     build stops until the issue starts with a heading."""
     for path in sorted((ROOT / "content" / "news").glob("*.md")):
+        if path.name.startswith("_"):                              # the template, never published
+            continue
         text = path.read_text(encoding="utf-8")
         front = re.match(r"---\n.*?\n---\n", text, re.S)            # the front matter: title, date, …
         body = text[front.end():] if front else text
