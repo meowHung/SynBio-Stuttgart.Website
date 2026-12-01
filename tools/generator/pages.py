@@ -101,6 +101,8 @@ def project_rows(projects, page_label):
             team.append(f'<p class="project__team">{esc(", ".join(p["team_names"]))}</p>')
         if p.get("supervisors"):
             team.append(f'<p class="project__team"><b>Supervisors</b> {esc(", ".join(p["supervisors"]))}</p>')
+        if p.get("advisors"):
+            team.append(f'<p class="project__team"><b>Advisors</b> {esc(", ".join(p["advisors"]))}</p>')
         meta_line = '<p class="label meta">In progress</p>' if p.get("current") else r.medal_line(p)
         if p.get("wiki"):
             link = go("iGEM wiki", p["wiki"], "arrow-up-right")
@@ -170,6 +172,9 @@ def render_project(site, project, previous, following, partials):
         if project.get("supervisors"):
             html += [f'<p class="label">{esc(pmeta["supervisors_label"])}</p>',
                      '<ul class="names">' + "".join(f"<li>{esc(n)}</li>" for n in project["supervisors"]) + "</ul>"]
+        if project.get("advisors"):
+            html += [f'<p class="label">{esc(pmeta["advisors_label"])}</p>',
+                     '<ul class="names">' + "".join(f"<li>{esc(n)}</li>" for n in project["advisors"]) + "</ul>"]
         sections.append({"heading": pmeta["team_heading"], "label": "Team", "html": html})
     blocks = []
     if note:
