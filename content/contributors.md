@@ -19,7 +19,7 @@ current_heading: Our contributors
 cta: { label: Become a contributor, href: "#form" }     # was A's "Your logo here?", reworded in round 5 (it promised a logo in return)
 press:
   heading: Logo, photo and a short text
-  text: For posters, articles and your own website. Please use the logo unchanged, and credit photos to the SynBio Team Stuttgart.   # Build B [VERIFY]
+  text: For posters, articles and your own website. Please use the logo unchanged, credit photos to the SynBio Team Stuttgart, and let us know before you publish.   # Build B; the team read it and wants to be notified before publication (Hung, 2026-12-01)
   items:
     - { label: "Logo, dark on light", file: SynBio_logo.svg, note: "SVG, for light backgrounds" }
     - { label: "Logo, white", file: SynBio_logo_white.svg, note: "SVG, for dark backgrounds" }
