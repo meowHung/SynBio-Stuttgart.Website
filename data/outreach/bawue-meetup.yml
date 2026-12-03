@@ -1,11 +1,10 @@
-project: brobiotics              # [VERIFY: which project year the meetup belonged to]
+project: brobiotics              # the 2027 season, from the date (Hung, 2026-12-03)
 type: exchange
 title: Baden-Württemberg meetup
-date: "[GAP: date; Hung says June 2026, the day is open]"
+date: "13 June 2026"             # Hung, 2026-12-03
 place: "KIT, Campus Süd, Karlsruhe"
-# The text below names only what the host team's own announcement states (iGEM KIT:
-# poster session, workshops on poster design and peer mentoring). What our team did
-# there is still open; ask Hung before the event goes on the site (2026-12-03).
-text: "We took part in the meetup of the Baden-Württemberg iGEM teams, hosted by the team of the KIT in Karlsruhe. The day held a poster session and workshops on poster design and peer mentoring."
+# Host and place from the host team's announcement (iGEM KIT); the poster from Hung.
+# Its workshops (poster design, peer mentoring) are left out: not confirmed for our team.
+text: "We took part in the meetup of the Baden-Württemberg iGEM teams, hosted by the team of the KIT in Karlsruhe, and presented our poster there."
 photos: []
 order: 6
