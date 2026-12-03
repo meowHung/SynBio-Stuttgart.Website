@@ -1,7 +1,8 @@
 project: brobiotics              # confirmed by Hung (2026-12-03)
 type: exchange
 title: Exchange with iGEM Heidelberg
-date: "11 June 2026"             # Hung, 2026-12-03; the same day as the school visit in Mannheim
+date: "11 June 2026"             # Hung, 2026-12-03: the same day as the school visit in Mannheim,
+                                 # which was in the morning, so this event stays second in the list
 place: "University of Heidelberg"
 text: "We visited the University of Heidelberg, where its iGEM team showed us around. Both teams presented their projects and gave each other tips."   # Hung, 2026-12-03
 photos: []
