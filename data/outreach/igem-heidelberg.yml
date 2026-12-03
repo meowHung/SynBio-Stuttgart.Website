@@ -1,7 +1,7 @@
-project: brobiotics              # [VERIFY: which project year the exchange belonged to]
+project: brobiotics              # confirmed by Hung (2026-12-03)
 type: exchange
 title: Exchange with iGEM Heidelberg
-date: "[GAP: date]"
+date: "June 2026"                # Hung knows the month, not the day (2026-12-03)
 place: "University of Heidelberg"
 text: "We visited the University of Heidelberg, where its iGEM team showed us around. Both teams presented their projects and gave each other tips."   # Hung, 2026-12-03
 photos: []
