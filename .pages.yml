@@ -63,6 +63,12 @@ content:
         description: An event without a date is not shown.
         options: { format: "d MMMM yyyy" }
       - { name: place, label: Place, type: string }
+      - name: hidden
+        label: Leave this event out for now
+        type: boolean
+        description: >-
+          A hidden event keeps its date, place and text here but is not shown on the website.
+          Use it while the text is still missing.
       - { name: text, label: "What we showed, for whom (one or two sentences)", type: text }
       - name: photos
         label: Photos (optional, one or two)

@@ -200,7 +200,8 @@ def render_project(site, project, previous, following, partials):
         entries.append(build)
     # outreach log only for events with a real date (F33)
     events = [e for e in read_yaml(r.DATA / "outreach.yml")
-              if e["project"] == project["slug"] and not str(e.get("date", "")).startswith("[")]
+              if e["project"] == project["slug"] and not str(e.get("date", "")).startswith("[")
+              and not e.get("hidden")]      # hidden: true keeps an event in the data but off the site (Hung, 2026-12-01)
     if events:
         at = next((i for i, s in enumerate(sections) if s["label"] == "Next"), len(entries))
         entries.insert(at, lambda n: outreach_section(events, n, project.get("flyer"), site["zoom"]))
