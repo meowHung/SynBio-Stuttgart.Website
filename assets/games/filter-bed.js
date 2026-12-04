@@ -1,13 +1,20 @@
 /* Filter Bed — the LAC-MAN minigame (DESIGN.md §14).
    Mechanic: catching. Drops fall into the treatment plant. Catch the
    pharmaceutical molecules with the silica-foam bar and let clean water pass.
-   A molecule that gets through, or a water drop held back, costs a life. */
+   A molecule that gets through, or a water drop held back, costs a life.
+   Fair by construction (2026-12-04): every drop lands where the bar can get to
+   in time from the one before, water never lands right beside a molecule that
+   arrives with it, and the speed has a ceiling. */
 SynGame.register("filter-bed", function (api) {
   "use strict";
 
-  var BAR_W = 56, BAR_H = 8, BAR_Y = api.H - 32, STEP_X = 16;
+  var BAR_W = 56, BAR_H = 8, BAR_Y = api.H - 40, STEP_X = 16;
+  var TOP = 24, FOOT = BAR_Y + BAR_H + 8;     // drops appear below the lives and vanish above the text
   var LABELS = { d: "D", c: "C" };            // diclofenac, carbamazepine
-  var bar, items, speed, spawnIn, lives, time;
+  var REACH = 130;                            // px per second the bar can surely cover (keys held), with time to dodge
+  var APART = BAR_W + 16;                     // water this far from a molecule can be avoided
+  var MAX_SPEED = api.reduced ? 80 : 110;
+  var bar, items, speed, spawnIn, lives, time, last, lastMol;
 
   function reset() {
     bar = (api.W - BAR_W) / 2;
@@ -16,18 +23,45 @@ SynGame.register("filter-bed", function (api) {
     spawnIn = 0.6;
     lives = 3;
     time = 0;
+    last = null;
+    lastMol = null;
   }
 
   function spawn() {
     var r = Math.random();
     var kind = r < 0.35 ? "water" : (r < 0.7 ? "d" : "c");
-    items.push({ kind: kind, x: 16 + Math.floor(Math.random() * ((api.W - 48) / 8)) * 8, y: -16 });
-    spawnIn = Math.max(0.4, 1.1 - time / 60) * (0.8 + Math.random() * 0.4);
+    var lo = 16, hi = api.W - 32, x, gap = 0, mixed = false;
+    if (last) {
+      gap = time - last.t;                               // drops fall together: the same gap at the bar
+      mixed = (kind === "water") !== (last.kind === "water");
+    }
+    if (kind !== "water" && lastMol) {                   // the bar waits where the last molecule was caught
+      var reach = REACH * (time - lastMol.t);
+      lo = Math.max(lo, lastMol.x - reach);
+      hi = Math.min(hi, lastMol.x + reach);
+    }
+    var spots = [];                                      // on the 8px grid, inside the reach
+    for (var o = Math.ceil(lo / 8) * 8; o <= hi; o += 8) spots.push(o);
+    if (!spots.length) spots.push(lastMol ? lastMol.x : 16);
+    if (kind === "water" && lastMol && time - lastMol.t < 1.2) {   // not onto the bar that waits there
+      var dry = spots.filter(function (o) { return Math.abs(o - lastMol.x) >= APART; });
+      if (dry.length) spots = dry;
+    }
+    if (last && mixed && gap < 0.8) {                    // water and a molecule close in time: far apart
+      var apart = spots.filter(function (o) { return Math.abs(o - last.x) >= APART; });
+      if (apart.length) spots = apart;
+      else kind = last.kind === "water" ? "water" : (Math.random() < 0.5 ? "d" : "c");
+    }
+    x = spots[Math.floor(Math.random() * spots.length)];
+    items.push({ kind: kind, x: x, y: TOP - 16 });
+    last = { kind: kind, x: x, t: time };
+    if (kind !== "water") lastMol = last;
+    spawnIn = Math.max(0.45, Math.max(0.45, 1.1 - time / 60) * (0.8 + Math.random() * 0.4));
   }
 
   function update(dt, input) {
     time += dt;
-    speed += dt * (api.reduced ? 0.5 : 1);
+    speed = Math.min(MAX_SPEED, speed + dt * (api.reduced ? 0.5 : 1));
     input.events.forEach(function (e) {
       if (e.type === "key" && e.key === "ArrowLeft") bar -= STEP_X;
       if (e.type === "key" && e.key === "ArrowRight") bar += STEP_X;
@@ -46,7 +80,7 @@ SynGame.register("filter-bed", function (api) {
         if (it.kind === "water") lives -= 1; else api.addScore(1);
         return false;
       }
-      if (it.y > api.H) {
+      if (it.y > FOOT) {
         if (it.kind !== "water") lives -= 1;
         return false;
       }
@@ -75,13 +109,19 @@ SynGame.register("filter-bed", function (api) {
         ctx.fillText(LABELS[it.kind], x + 5, y + 3);
       }
     });
+    // the top and the foot of the plant: drops come out of the top and leave through the foot
+    ctx.fillStyle = col.ground;
+    ctx.fillRect(0, 0, api.W, TOP);
+    ctx.fillRect(0, FOOT, api.W, api.H - FOOT);
+    ctx.fillStyle = col.c;
+    ctx.fillRect(0, TOP - 2, api.W, 2);
     // the silica-foam bar
     ctx.fillStyle = col.light;
     ctx.fillRect(Math.round(bar), BAR_Y, BAR_W, BAR_H);
     for (var i = 4; i < BAR_W; i += 8) { ctx.fillStyle = col.ground; ctx.fillRect(Math.round(bar) + i, BAR_Y + 2, 2, 2); }
 
     ctx.fillStyle = col.light;
-    ctx.fillText("CATCH D AND C, LET WATER PASS", 8, api.H - 16);
+    ctx.fillText("CATCH D AND C, LET WATER PASS", 8, api.H - 18);
     for (var j = 0; j < 3; j++) {
       var lx = api.W - 16 - j * 12;
       if (j < lives) { ctx.fillStyle = col.light; ctx.fillRect(lx, 8, 8, 8); }
@@ -89,5 +129,9 @@ SynGame.register("filter-bed", function (api) {
     }
   }
 
-  return { reset: reset, update: update, draw: draw };
+  return {
+    reset: reset, update: update, draw: draw,
+    // read-only hook for the fairness test (DESIGN.md §14)
+    _state: function () { return { items: items, bar: bar, lives: lives, BAR_W: BAR_W, BAR_Y: BAR_Y }; }
+  };
 });

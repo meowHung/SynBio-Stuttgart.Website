@@ -19,7 +19,7 @@ palette: { ground: "#251D1C", a: "#DC7D71", b: "#BC4A3F", c: "#8A817F" }
 game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
   id: coat
   title: Coat
-  how: "The coating starts in the top-left corner. Each move gives it a new colour, and it takes over every neighbouring patch of that colour. Cover the whole surface within 16 moves to reach the next one."
+  how: "The coating starts in the top-left corner. Each move gives it a new colour, and it takes over every neighbouring patch of that colour. Cover the whole surface within the move limit shown to reach the next one; every surface can be covered in time."
   controls: "Keys 1 to 4 choose a colour, or arrows and Space; on touch, tap a colour or a patch"
 sources:
   - { label: "iGEM wiki 2018", url: "https://2018.igem.org/Team:Stuttgart/Description" }
