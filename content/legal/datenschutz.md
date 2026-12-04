@@ -32,7 +32,7 @@ Diese Website betreibt das SynBio-Team der Universität Stuttgart am Institut f�
 
 ## 2. Überblick {Überblick}
 
-Wir verarbeiten so wenige personenbezogene Daten wie möglich. Diese Website setzt keine Cookies, keine Analyse- oder Tracking-Werkzeuge und keine Werbung ein. Unsere eigenen Seiten laden keine Inhalte von fremden Servern; was die archivierten Projekt-Wikis laden, steht in Abschnitt 8. Die Verbindung zu dieser Website ist mit TLS verschlüsselt (https).
+Wir verarbeiten so wenige personenbezogene Daten wie möglich. Diese Website setzt keine Cookies, keine Analyse- oder Tracking-Werkzeuge und keine Werbung ein. Unsere eigenen Seiten laden keine Inhalte von fremden Servern; was das archivierte Projekt-Wiki lädt, steht in Abschnitt 8. Die Verbindung zu dieser Website ist mit TLS verschlüsselt (https).
 
 ## 3. Hosting und Server-Logdateien {Hosting}
 
@@ -72,9 +72,9 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage einen Vertrag,
 
 Auf den Seiten des Teams, „Über uns“ und den Projektseiten zeigen wir Namen, Studiengang, Fachsemester, Arbeitsbereiche und Porträtfotos von Teammitgliedern. Das geschieht nur mit ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Fotos, auf denen Personen zu erkennen sind, etwa von Veranstaltungen, veröffentlichen wir ebenfalls nur mit Einwilligung der gezeigten Personen. Eine Einwilligung kann jederzeit mit Wirkung für die Zukunft per E-Mail an die oben genannte Adresse widerrufen werden; die Angaben werden dann von der Website entfernt.
 
-## 8. Archivierte Projekt-Wikis {Archiv}
+## 8. Archiviertes Projekt-Wiki {Archiv}
 
-Die Seiten unter /projects/aralex/ und /projects/dentozym/ sind unveränderte Kopien unserer iGEM-Wikis von 2025 und 2023. Einige dieser Seiten laden beim Aufruf Inhalte von fremden Servern: Bilder von der iGEM Foundation (static.igem.wiki), auf der Startseite von ARALEX ein Video von der Videoplattform der iGEM Foundation (video.igem.org) und auf zwei Seiten von ARALEX ein Skript von Cloudflare (cdnjs.cloudflare.com). Ihr Browser verbindet sich dann mit diesen Servern und übermittelt dabei Ihre IP-Adresse und die in Abschnitt 3 genannten Angaben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist es, die Wikis so zu zeigen, wie sie für den Wettbewerb entstanden sind. Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) ist nach dem EU-US Data Privacy Framework zertifiziert; für Übermittlungen in die USA besteht damit ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Die iGEM Foundation, Inc. (45 Prospect Street, Cambridge, MA 02139, USA) betreibt ihre Systeme nach eigenen Angaben überwiegend in der EU; soweit sie Daten in die USA übermittelt, stützt sie sich auf Standardvertragsklauseln der EU-Kommission oder das EU-US Data Privacy Framework. Einzelheiten stehen in der Datenschutzerklärung der iGEM Foundation (igem.org/legal).
+Die Seiten unter /projects/dentozym/ sind eine unveränderte Kopie unseres iGEM-Wikis von 2023. Einige dieser Seiten laden beim Aufruf Inhalte von Servern der iGEM Foundation: Bilder (static.igem.wiki) und auf der Seite „Attributions“ eine Liste der Beteiligten (attributions.igem.org). Ihr Browser verbindet sich dann mit diesen Servern und übermittelt dabei Ihre IP-Adresse und die in Abschnitt 3 genannten Angaben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist es, das Wiki so zu zeigen, wie es für den Wettbewerb entstanden ist. Die iGEM Foundation, Inc. (45 Prospect Street, Cambridge, MA 02139, USA) betreibt ihre Systeme nach eigenen Angaben überwiegend in der EU; soweit sie Daten in die USA übermittelt, stützt sie sich auf Standardvertragsklauseln der EU-Kommission oder das EU-US Data Privacy Framework. Einzelheiten stehen in der Datenschutzerklärung der iGEM Foundation (igem.org/legal).
 
 ## 9. Links zu anderen Websites {Links}
 
@@ -113,7 +113,7 @@ This website is run by the SynBio Team of the University of Stuttgart at the Ins
 
 ## 2. Overview {Overview}
 
-We keep the processing of personal data to a minimum. This website does not use cookies, analytics or tracking tools, or advertising. Our own pages load no content from other servers; what the archived project wikis load is described in section 8. The connection to this website is encrypted with TLS (https).
+We keep the processing of personal data to a minimum. This website does not use cookies, analytics or tracking tools, or advertising. Our own pages load no content from other servers; what the archived project wiki loads is described in section 8. The connection to this website is encrypted with TLS (https).
 
 ## 3. Hosting and server log files {Hosting}
 
@@ -153,9 +153,9 @@ The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or to
 
 On the team pages, the About us page and the project pages we show the names, study programmes, semesters, areas of work and portrait photos of team members. We do this only with their consent (Art. 6(1)(a) GDPR). Photos in which people can be recognised, for example from events, are also published only with the consent of the people shown. Consent can be withdrawn at any time, with effect for the future, by email to the address above; the details are then removed from the website.
 
-## 8. Archived project wikis {Archive}
+## 8. Archived project wiki {Archive}
 
-The pages under /projects/aralex/ and /projects/dentozym/ are unchanged copies of our iGEM wikis from 2025 and 2023. Some of these pages load content from other servers when you open them: images from the iGEM Foundation (static.igem.wiki), on the ARALEX home page a video from the iGEM Foundation's video platform (video.igem.org), and on two ARALEX pages a script from Cloudflare (cdnjs.cloudflare.com). Your browser then connects to these servers and transmits your IP address and the information listed in section 3. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is showing the wikis as they were made for the competition. Cloudflare, Inc. (101 Townsend St, San Francisco, CA 94107, USA) is certified under the EU-U.S. Data Privacy Framework, so transfers to the USA are covered by an adequacy decision of the European Commission (Art. 45 GDPR). The iGEM Foundation, Inc. (45 Prospect Street, Cambridge, MA 02139, USA) states that its systems run mainly in the EU; where it transfers data to the USA, it relies on the European Commission's standard contractual clauses or the EU-U.S. Data Privacy Framework. Details are in the iGEM Foundation's privacy policy (igem.org/legal).
+The pages under /projects/dentozym/ are an unchanged copy of our iGEM wiki from 2023. Some of these pages load content from the iGEM Foundation's servers when you open them: images (static.igem.wiki) and, on the "Attributions" page, a list of the people involved (attributions.igem.org). Your browser then connects to these servers and transmits your IP address and the information listed in section 3. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is showing the wiki as it was made for the competition. The iGEM Foundation, Inc. (45 Prospect Street, Cambridge, MA 02139, USA) states that its systems run mainly in the EU; where it transfers data to the USA, it relies on the European Commission's standard contractual clauses or the EU-U.S. Data Privacy Framework. Details are in the iGEM Foundation's privacy policy (igem.org/legal).
 
 ## 9. Links to other websites {Links}
 

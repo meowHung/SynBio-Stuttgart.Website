@@ -33,8 +33,11 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.igem-stuttgart\.de$ [NC]
 RewriteRule ^ https://igem-stuttgart.de%{REQUEST_URI} [R=301,L]
 
+# the local copy of the ARALEX wiki was removed (2026-12-04): its addresses → the project page
+RewriteRule ^projects/aralex/.+ /projects/aralex [R=301,L]
+
 # archived wikis: served exactly as they are, no rewriting
-RewriteRule ^projects/(aralex|dentozym|brobiotics_old)/.+ - [L]
+RewriteRule ^projects/(dentozym|brobiotics_old)/.+ - [L]
 
 # old Build A addresses → new ones (301)
 RewriteRule ^projects/LOTP/index_LOTP\.html$          /projects/lutp       [R=301,L]
@@ -65,7 +68,7 @@ RewriteRule ^ / [R=301,L]
 
 # /page.html → /page (301), but never for the PHP handler or the archives
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?]
-RewriteCond %{REQUEST_URI} !^/projects/(aralex|dentozym|brobiotics_old)/
+RewriteCond %{REQUEST_URI} !^/projects/(dentozym|brobiotics_old)/
 RewriteRule ^ /%1 [R=301,L]
 
 # /page/ → /page (301) where page.html exists: one address per page, and its relative

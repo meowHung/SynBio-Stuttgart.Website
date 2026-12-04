@@ -12,7 +12,7 @@ team_names: [Alexander Hene, Noemi Reusing, Theresa Maurer, Yazan Ahmad, Nathana
 supervisors: [Prof. Dr. Björn Voß, Prof. Dr. Martin Siemann-Herzberg, Prof. Dr. Michael Heymann]   # the 2025 wiki's PIs (Voß primary)
 instructors: [Marvin Höninger]   # PhD student, the 2025 wiki
 wiki: https://2025.igem.wiki/stuttgart/
-archive: projects/aralex/index_aralex.html
+archive: null   # the local copy of the 2025 wiki was removed (Hung, 2026-12-04); the iGEM wiki link stays
 logo: { file: aralex.png, width: 484, height: 640, alt: "ARALEX logo: a chrome bird with spread wings above the word ARALEX" }
 palette: { ground: "#1C2023", a: "#969CA3", b: "#6E757D", c: "#7E848A" }
 game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
