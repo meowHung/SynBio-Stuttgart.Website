@@ -11,7 +11,27 @@ ErrorDocument 404 /404.html
 # Round 15: the old site exposed /.git (docs/FIX-git-exposure.md)
 RedirectMatch 404 "/\.(?!well-known(/|$))"
 
+# security headers on every answer, also on redirects and error pages (2026-12-04).
+# HSTS: browsers use only HTTPS for a year (http already redirects to https; no
+# includeSubDomains, other subdomains may exist). frame-ancestors / X-Frame-Options: no
+# other site may show these pages in a frame (protects the forms); frames inside the
+# archives still work. IfModule: without mod_headers the site still works, and
+# tools/dev/check_server.py reports the missing headers.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
 RewriteEngine On
+
+# www.igem-stuttgart.de → igem-stuttgart.de (301), the same path: one address for the site.
+# First, so it also covers the archives and the old addresses
+RewriteCond %{HTTP_HOST} ^www\.igem-stuttgart\.de$ [NC]
+RewriteRule ^ https://igem-stuttgart.de%{REQUEST_URI} [R=301,L]
 
 # archived wikis: served exactly as they are, no rewriting
 RewriteRule ^projects/(aralex|dentozym|brobiotics_old)/.+ - [L]
