@@ -143,6 +143,29 @@ def main():
     if font:
         expect_status("/" + font.relative_to(dist).as_posix(), lambda c: c == 200, "200 (font)")
 
+    # security headers (static/.htaccess), on a page and on an error page
+    wanted = {
+        "Strict-Transport-Security": "max-age=31536000",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Content-Security-Policy": "frame-ancestors 'self'",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    }
+    for path in ("/", "/does-not-exist"):
+        _, headers, _ = fetch(base + path)
+        for name, value in wanted.items():
+            got = headers.get(name) if headers else None
+            record(got == value, f"{path} header {name}", got or "missing")
+
+    # www → the address without www, same path (only for the real domain)
+    if root.netloc == "igem-stuttgart.de":
+        for path in ("/about", "/projects/aralex/"):
+            code, headers, _ = fetch(f"https://www.igem-stuttgart.de{prefix}{path}")
+            loc = headers.get("Location", "") if headers else ""
+            want = f"https://igem-stuttgart.de{prefix}{path}"
+            record(code == 301 and loc == want, f"www{prefix}{path} → 301 without www", f"{code} {loc}")
+
     # never served
     expect_status("/.git/config", lambda c: c == 404, "404")
     expect_status("/.htaccess", lambda c: c in (403, 404), "403 or 404")
