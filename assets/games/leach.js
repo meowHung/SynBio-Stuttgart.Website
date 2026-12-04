@@ -1,24 +1,28 @@
 /* Leach — the ARALEX minigame (DESIGN.md §14).
    Mechanic: clearing connected clusters on a grid. Each acid drop dissolves a
    connected cluster (two or more tiles) of one metal; the tiles above fall
-   down and empty columns close up. Bigger clusters recover more metal. The
-   round ends when the drops run out or no cluster is left. */
+   down and empty columns close up. Bigger clusters recover more metal. When no
+   cluster is left, the next board starts (a cleared board earns a bonus and more
+   acid); the round ends only when the acid runs out (2026-12-04: it used to end on
+   the first board with single tiles left). */
 SynGame.register("leach", function (api) {
   "use strict";
 
   var COLS = 10, ROWS = 7, CELL = 24;
   var OX = (api.W - COLS * CELL) / 2, OY = 12;
   var METALS = ["PT", "RH", "PD"];          // platinum, rhodium, palladium
-  var DROPS = 14;
+  var DROPS = 14, MORE = 6, SHOWN = 12;       // acid at the start, per new board, drawn as cells
 
   var grid, cursor, drops, board;
 
   function fill() {
-    grid = [];
-    for (var c = 0; c < COLS; c++) {
-      grid.push([]);
-      for (var r = 0; r < ROWS; r++) grid[c].push(Math.floor(Math.random() * METALS.length));
-    }
+    do {                                                    // a new board always has a cluster
+      grid = [];
+      for (var c = 0; c < COLS; c++) {
+        grid.push([]);
+        for (var r = 0; r < ROWS; r++) grid[c].push(Math.floor(Math.random() * METALS.length));
+      }
+    } while (!anyMove());
   }
 
   function reset() { fill(); cursor = { c: 0, r: ROWS - 1 }; drops = DROPS; board = 1; }
@@ -55,16 +59,19 @@ SynGame.register("leach", function (api) {
     group.sort(function (a, b) { return b[1] - a[1]; });      // remove from the top down
     group.forEach(function (p) { grid[p[0]].splice(p[1], 1); });
     grid = grid.filter(function (col) { return col.length; });
-    if (!grid.length) {                                       // board cleared: a new one, more drops
-      api.addScore(50);
+    if (drops <= 0) { api.end("Out of acid."); return; }
+    if (!grid.length || !anyMove()) {                         // board done: the next one
+      if (!grid.length) { api.addScore(50); drops += MORE; }  // cleared completely: bonus and acid
+      else drops += Math.max(0, MORE - leftover());            // fewer tiles left, more acid
       board += 1;
-      drops += 6;
       fill();
     }
     cursor.c = Math.min(cursor.c, grid.length - 1);
     cursor.r = Math.min(cursor.r, ROWS - 1);
-    if (drops <= 0) api.end("Out of acid.");
-    else if (!anyMove()) api.end("No cluster left.");
+  }
+
+  function leftover() {
+    return grid.reduce(function (n, col) { return n + col.length; }, 0);
   }
 
   function update(dt, input) {
@@ -107,9 +114,15 @@ SynGame.register("leach", function (api) {
     var y0 = OY + ROWS * CELL + 12;
     ctx.fillStyle = col.light;
     ctx.fillText("ACID", OX, y0 + 1);
-    for (var i = 0; i < Math.min(drops, 20); i++) ctx.fillRect(OX + 40 + i * 8, y0, 6, 10);
-    ctx.fillText("BOARD " + board, OX + COLS * CELL - 56, y0 + 1);
+    for (var i = 0; i < Math.min(drops, SHOWN); i++) ctx.fillRect(OX + 40 + i * 8, y0, 6, 10);
+    if (drops > SHOWN) ctx.fillText("+" + (drops - SHOWN), OX + 40 + SHOWN * 8 + 2, y0 + 1);
+    var label = "BOARD " + board;
+    ctx.fillText(label, OX + COLS * CELL - ctx.measureText(label).width, y0 + 1);
   }
 
-  return { reset: reset, update: update, draw: draw };
+  return {
+    reset: reset, update: update, draw: draw,
+    // read-only hook for the fairness test (DESIGN.md §14)
+    _state: function () { return { grid: grid, drops: drops, board: board }; }
+  };
 });

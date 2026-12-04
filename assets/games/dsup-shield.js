@@ -1,13 +1,17 @@
 /* Dsup Shield — the TardiSun minigame (DESIGN.md §14).
    Mechanic: turn a shield to block. UV rays come from four sides towards the
    tardigrade. Point the Dsup shield at the incoming ray; every blocked ray
-   counts, every hit costs one of three lives. */
+   counts, every hit costs one of three lives.
+   Fair by construction (2026-12-04): rays from every side start just outside the
+   playfield, a ray from another side than the one before arrives at least 0.4 s
+   after it (time to turn), and the speed has a ceiling. */
 SynGame.register("dsup-shield", function (api) {
   "use strict";
 
   var CX = api.W / 2, CY = api.H / 2, R = 36;
   var SIDES = { up: [0, -1], right: [1, 0], down: [0, 1], left: [-1, 0] };
   var KEYMAP = { ArrowUp: "up", ArrowRight: "right", ArrowDown: "down", ArrowLeft: "left" };
+  var TURN = 0.4, MAX_SPEED = api.reduced ? 70 : 130;
   var rays, side, lives, speed, spawnIn, time, hit;
 
   function reset() {
@@ -22,14 +26,19 @@ SynGame.register("dsup-shield", function (api) {
 
   function spawn() {
     var names = Object.keys(SIDES), s = names[Math.floor(Math.random() * 4)], d = SIDES[s];
-    var dist = Math.max(api.W, api.H) / 2 + 8;
+    var dist = (d[0] ? api.W : api.H) / 2 + 12;            // just outside the playfield on every side
+    var last = rays[rays.length - 1];
+    if (last) {                                            // all rays move at one speed: distance is time
+      var gap = last.side === s ? 20 : TURN * speed;
+      dist = Math.max(dist, last.dist + gap);
+    }
     rays.push({ side: s, dist: dist, d: d });
     spawnIn = Math.max(0.45, 1.3 - time / 50) * (0.8 + Math.random() * 0.4);
   }
 
   function update(dt, input) {
     time += dt;
-    speed += dt * (api.reduced ? 0.6 : 1.2);
+    speed = Math.min(MAX_SPEED, speed + dt * (api.reduced ? 0.6 : 1.2));
     if (hit > 0) hit -= dt;
     input.events.forEach(function (e) {
       if (e.type === "key" && KEYMAP[e.key]) side = KEYMAP[e.key];
@@ -86,5 +95,9 @@ SynGame.register("dsup-shield", function (api) {
     }
   }
 
-  return { reset: reset, update: update, draw: draw };
+  return {
+    reset: reset, update: update, draw: draw,
+    // read-only hook for the fairness test (DESIGN.md §14)
+    _state: function () { return { rays: rays, side: side, speed: speed, lives: lives, R: R }; }
+  };
 });

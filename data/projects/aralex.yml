@@ -18,7 +18,7 @@ palette: { ground: "#1C2023", a: "#969CA3", b: "#6E757D", c: "#7E848A" }
 game:                            # minigame (DESIGN.md §14); text is content, the code is in assets/games/
   id: leach
   title: Leach
-  how: "Each acid drop dissolves a connected cluster of one metal, platinum, rhodium or palladium, and the tiles above fall down. Bigger clusters recover more metal. The round ends when the acid runs out or no cluster of two or more is left."
+  how: "Each acid drop dissolves a connected cluster of one metal, platinum, rhodium or palladium, and the tiles above fall down. Bigger clusters recover more metal. When no cluster of two or more is left, the next board starts, with more acid the fewer tiles remain. The round ends when the acid runs out."
   controls: "Arrow keys move, Space dissolves; on touch, tap a cluster"
 sources:
   - { label: "iGEM wiki 2025", url: "https://2025.igem.wiki/stuttgart/" }

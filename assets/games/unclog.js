@@ -2,7 +2,10 @@
    Mechanic: rotating pipe tiles. Turn the pieces until the enzymes can flow
    from the inlet (left) to the outlet (right) before the fat plug closes the
    drain. Every level is solvable: a path is laid first, then every piece is
-   turned at random. */
+   turned at random.
+   Fair by construction (2026-12-04): the time for a level is worked out from the
+   turns and moves its path needs (about a second per turn), more generous on the
+   first levels; it used to shrink to 9 s however long the path was. */
 SynGame.register("unclog", function (api) {
   "use strict";
 
@@ -55,7 +58,7 @@ SynGame.register("unclog", function (api) {
       grid.push([]);
       for (var c = 0; c < COLS; c++) grid[r].push(randomPiece());
     }
-    var path = layPath();
+    var path = layPath(), solution = [];
     path.forEach(function (cell, i) {
       var m = 0;
       var prev = i === 0 ? [cell[0], -1] : path[i - 1];
@@ -66,6 +69,7 @@ SynGame.register("unclog", function (api) {
         });
       });
       grid[cell[0]][cell[1]] = m;
+      solution.push(m);
     });
     for (r = 0; r < ROWS; r++) {
       for (c = 0; c < COLS; c++) {
@@ -74,7 +78,15 @@ SynGame.register("unclog", function (api) {
       }
     }
     if (check()) grid[path[0][0]][path[0][1]] = rotate(grid[path[0][0]][path[0][1]]);
-    timeTotal = Math.max(9, 26 - level * 2) * (api.reduced ? 1.5 : 1);
+    // turns the path needs, at the least: a straight piece is right after 0 or 1 turn
+    var turnsNeeded = 0;
+    path.forEach(function (cell, i) {
+      var m = grid[cell[0]][cell[1]], k = 0;
+      while (m !== solution[i] && k < 4) { m = rotate(m); k += 1; }
+      turnsNeeded += k;
+    });
+    var ease = Math.max(1, 1.8 - 0.1 * (level - 1));
+    timeTotal = (5 + 1.0 * turnsNeeded + 0.45 * path.length) * ease * (api.reduced ? 1.5 : 1);
     timeLeft = timeTotal;
     solved = false;
     flowT = 0;
@@ -194,7 +206,7 @@ SynGame.register("unclog", function (api) {
 
   return {
     reset: reset, update: update, draw: draw,
-    // read-only hook for the solvability test (docs/design/mockups/tools/, see DESIGN.md §14)
-    _state: function () { return { grid: grid, inRow: inRow, outRow: outRow, cols: COLS, rows: ROWS }; }
+    // read-only hook for the solvability test (DESIGN.md §14)
+    _state: function () { return { grid: grid, inRow: inRow, outRow: outRow, cols: COLS, rows: ROWS, time: timeTotal }; }
   };
 });

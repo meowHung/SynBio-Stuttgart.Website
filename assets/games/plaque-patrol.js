@@ -2,7 +2,9 @@
    Mechanic: grid defence against spreading. Plaque appears on the tooth
    surface and grows in three stages; at the third stage it spreads to its
    neighbours. Move the enzyme mix and clear spots before the biofilm covers
-   half of the surface. */
+   half of the surface.
+   Fair by construction (2026-12-04): new spots and growth have a floor of 0.9 s and
+   1.2 s, so the spread never outruns a player who moves a few cells per spot. */
 SynGame.register("plaque-patrol", function (api) {
   "use strict";
 
@@ -47,16 +49,16 @@ SynGame.register("plaque-patrol", function (api) {
       var free = [];
       cells.forEach(function (v, i) { if (!v) free.push(i); });
       if (free.length) cells[free[Math.floor(Math.random() * free.length)]] = 1;
-      spawnIn = Math.max(0.35, 1.1 - time / 60) * slow;
+      spawnIn = Math.max(0.9, 1.4 - time / 90) * slow;
     }
 
     growIn -= dt;
     if (growIn <= 0) {
-      growIn = Math.max(0.6, 1.6 - time / 50) * slow;
+      growIn = Math.max(1.2, 1.8 - time / 80) * slow;
       var next = cells.slice();
       cells.forEach(function (v, i) {
         if (v > 0 && v < 3 && Math.random() < 0.5) next[i] = v + 1;
-        if (v === 3 && Math.random() < 0.4) {                 // mature biofilm spreads
+        if (v === 3 && Math.random() < 0.3) {                 // mature biofilm spreads
           var c = i % COLS, r = Math.floor(i / COLS);
           var n = [[c + 1, r], [c - 1, r], [c, r + 1], [c, r - 1]][Math.floor(Math.random() * 4)];
           if (n[0] >= 0 && n[0] < COLS && n[1] >= 0 && n[1] < ROWS && !next[idx(n[0], n[1])]) next[idx(n[0], n[1])] = 1;
@@ -103,5 +105,9 @@ SynGame.register("plaque-patrol", function (api) {
     ctx.fillText("BIOFILM", OX, y0 + 12);
   }
 
-  return { reset: reset, update: update, draw: draw };
+  return {
+    reset: reset, update: update, draw: draw,
+    // read-only hook for the fairness test (DESIGN.md §14)
+    _state: function () { return { cells: cells, cursor: cursor, COLS: COLS, ROWS: ROWS }; }
+  };
 });

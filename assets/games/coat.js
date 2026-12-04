@@ -2,31 +2,58 @@
    Mechanic: flood fill in few moves. The coating starts in the top-left
    corner. Each move gives it a new colour, and it takes over every
    neighbouring patch of that colour. Cover the whole surface within the
-   move limit; every covered surface brings the next one. */
+   move limit; every covered surface brings the next one.
+   Fair by construction (2026-12-04): each surface is solved by a simple strategy
+   when it is made, and its move limit is that solution plus three, so it can
+   always be covered in time. */
 SynGame.register("coat", function (api) {
   "use strict";
 
   var COLS = 12, ROWS = 8, CELL = 20;
   var OX = (api.W - COLS * CELL) / 2, OY = 8;
-  var KINDS = 4, LIMIT = 16;
-  var grid, moves, choice, surface;
+  var KINDS = 4, SLACK = 3, MOST = 20;
+  var grid, moves, choice, surface, limit;
 
   function newSurface() {
-    grid = [];
-    for (var r = 0; r < ROWS; r++) {
-      grid.push([]);
-      for (var c = 0; c < COLS; c++) grid[r].push(Math.floor(Math.random() * KINDS));
-    }
+    var need;
+    do {
+      grid = [];
+      for (var r = 0; r < ROWS; r++) {
+        grid.push([]);
+        for (var c = 0; c < COLS; c++) grid[r].push(Math.floor(Math.random() * KINDS));
+      }
+      need = solve(grid);
+    } while (need + SLACK > MOST);
+    limit = need + SLACK;
     moves = 0;
+  }
+
+  // a simple strategy: always take the colour that coats the most cells next
+  function solve(start) {
+    var g = start.map(function (row) { return row.slice(); }), n = 0;
+    while (region(g).length < COLS * ROWS) {
+      var best = -1, bestSize = -1, kind = g[0][0];
+      for (var k = 0; k < KINDS; k++) {
+        if (k === kind) continue;
+        var t = g.map(function (row) { return row.slice(); });
+        region(t).forEach(function (p) { t[p[0]][p[1]] = k; });
+        var size = region(t).length;
+        if (size > bestSize) { bestSize = size; best = k; }
+      }
+      region(g).forEach(function (p) { g[p[0]][p[1]] = best; });
+      n += 1;
+    }
+    return n;
   }
 
   function reset() { surface = 1; choice = 0; newSurface(); }
 
-  function region() {
-    var kind = grid[0][0], seen = {}, stack = [[0, 0]], out = [];
+  function region(g) {
+    g = g || grid;
+    var kind = g[0][0], seen = {}, stack = [[0, 0]], out = [];
     while (stack.length) {
       var p = stack.pop(), key = p[0] + "," + p[1];
-      if (seen[key] || p[0] < 0 || p[0] >= ROWS || p[1] < 0 || p[1] >= COLS || grid[p[0]][p[1]] !== kind) continue;
+      if (seen[key] || p[0] < 0 || p[0] >= ROWS || p[1] < 0 || p[1] >= COLS || g[p[0]][p[1]] !== kind) continue;
       seen[key] = true;
       out.push(p);
       stack.push([p[0] + 1, p[1]], [p[0] - 1, p[1]], [p[0], p[1] + 1], [p[0], p[1] - 1]);
@@ -39,10 +66,10 @@ SynGame.register("coat", function (api) {
     region().forEach(function (p) { grid[p[0]][p[1]] = kind; });
     moves += 1;
     if (region().length === COLS * ROWS) {
-      api.addScore(10 + (LIMIT - moves) * 2);
+      api.addScore(10 + (limit - moves) * 2);
       surface += 1;
       newSurface();
-    } else if (moves >= LIMIT) {
+    } else if (moves >= limit) {
       api.end("Germs remain on surface " + surface + ".");
     }
   }
@@ -106,9 +133,14 @@ SynGame.register("coat", function (api) {
       ctx.fillStyle = col.light;
       ctx.fillText(String(i + 1), sx + 9, sy + 28);
     }
-    ctx.fillText("MOVES " + moves + "/" + LIMIT, OX + COLS * CELL - 80, sy + 2);
-    ctx.fillText("SURFACE " + surface, OX + COLS * CELL - 80, sy + 16);
+    var right = OX + COLS * CELL, m = "MOVES " + moves + "/" + limit, f = "SURFACE " + surface;
+    ctx.fillText(m, right - ctx.measureText(m).width, sy + 2);
+    ctx.fillText(f, right - ctx.measureText(f).width, sy + 16);
   }
 
-  return { reset: reset, update: update, draw: draw };
+  return {
+    reset: reset, update: update, draw: draw,
+    // read-only hook for the fairness test (DESIGN.md §14)
+    _state: function () { return { grid: grid, limit: limit, moves: moves, surface: surface }; }
+  };
 });
