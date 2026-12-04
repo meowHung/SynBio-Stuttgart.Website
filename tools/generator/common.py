@@ -14,7 +14,7 @@ ROOT = TOOLS.parent         # the repository root
 SRC = ROOT                  # sources live at the root (TECH.md §2)
 SITE = ROOT / "dist"        # output, git-ignored; never written into the sources
 STATIC = ROOT / "static"    # copied to dist/ byte for byte (TECH.md §6)
-ARCHIVES = re.compile(r"^projects/(aralex|dentozym|brobiotics_old)/")
+ARCHIVES = re.compile(r"^projects/(dentozym|brobiotics_old)/")
 
 r.ROOT, r.CONTENT, r.DATA, r.TEMPLATES = SITE, SRC / "content", SRC / "data", SRC / "templates"
 esc, fill, front_matter, read_yaml = r.esc, r.fill, r.front_matter, r.read_yaml

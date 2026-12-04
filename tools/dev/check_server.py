@@ -22,7 +22,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 UA = "Mozilla/5.0 (site check)"
-ARCHIVES = re.compile(r"^projects/(aralex|dentozym|brobiotics_old)/")
+ARCHIVES = re.compile(r"^projects/(dentozym|brobiotics_old)/")
 results = []
 
 
@@ -101,13 +101,18 @@ def main():
     expect_redirect("/news/", "/news")
 
     # the archived wikis: served as they are, no redirect
-    for name in ("aralex", "dentozym", "brobiotics_old"):
+    for name in ("dentozym", "brobiotics_old"):
         index = dist / "projects" / name / f"index_{name}.html"
         if index.exists():
             expect_page(f"/projects/{name}/index_{name}.html", index.relative_to(dist).as_posix())
             other = next((p for p in sorted((dist / "projects" / name).rglob("*")) if p.is_file() and p.suffix != ".html"), None)
             if other:
                 expect_status("/" + other.relative_to(dist).as_posix(), lambda c: c == 200, "200 (archive file)")
+
+    # the removed ARALEX wiki copy (2026-12-04): its addresses go to the project page
+    for old in ("projects/aralex/index_aralex.html", "projects/aralex/results.html",
+                "projects/aralex/assets/teams/5829/images/alex-icon.webp"):
+        expect_redirect("/" + old, "/projects/aralex")
 
     # old Build A addresses
     for old, new in (("LOTP/index_LOTP", "lutp"), ("TAGC/index_TAGC", "tagc"), ("PhyCoVi/index_PhyCoVi", "phycovi"),
