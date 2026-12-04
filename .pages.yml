@@ -3,8 +3,8 @@
 # builds the site and uploads it (straight to live, .github/workflows/deploy.yml), but only
 # if every check passes: a gap marker or a photo without a description stops the upload,
 # and the site online stays as it was.
-# The value lists below (areas, outreach kinds, projects) must match the data; tools/check.py
-# compares them. Checked against the Pages CMS docs on 2026-11-26.
+# The value lists below (areas, roles, projects) must match the data; tools/check.py
+# compares them. Dropdown choices are { value, label } (Pages CMS docs, checked 2026-12-04).
 
 settings:
   commit:
@@ -34,29 +34,26 @@ content:
       - { name: title_en, label: "English name (only if the event's name is German)", type: string }
       - name: type
         label: Kind of event
-        type: select
+        type: string
         required: true
-        options:
-          values:
-            - { name: school, label: School visit }
-            - { name: girls-day, label: "Girls' Day" }
-            - { name: science-day, label: Science day }
-            - { name: study-day, label: Study information day }
-            - { name: exchange, label: Exchange with another iGEM team }
+        description: >-
+          In your own words, for example School visit, Girls' Day, Science day, Study information day,
+          Exchange with another iGEM team, Meetup, Workshop, Fair. It chooses the small picture next
+          to the event; a kind the website doesn't know gets a calendar picture.
       - name: project
         label: Project (the event appears on its page)
         type: select
         required: true
         options:
           values:
-            - { name: brobiotics, label: "brobiotics* (2027)" }
-            - { name: aralex, label: "ARALEX (2025)" }
-            - { name: dentozym, label: "DentoZym (2023)" }
-            - { name: tardisun, label: "TardiSun (2021)" }
-            - { name: lac-man, label: "LAC-MAN (2020)" }
-            - { name: phycovi, label: "PhyCoVi (2019)" }
-            - { name: tagc, label: "The Anti-Germ Coating (2018)" }
-            - { name: lutp, label: "Light up the Pipe (2017)" }
+            - { value: brobiotics, label: "brobiotics* (2027)" }
+            - { value: aralex, label: "ARALEX (2025)" }
+            - { value: dentozym, label: "DentoZym (2023)" }
+            - { value: tardisun, label: "TardiSun (2021)" }
+            - { value: lac-man, label: "LAC-MAN (2020)" }
+            - { value: phycovi, label: "PhyCoVi (2019)" }
+            - { value: tagc, label: "The Anti-Germ Coating (2018)" }
+            - { value: lutp, label: "Light up the Pipe (2017)" }
       - name: date
         label: Date
         type: date
@@ -114,21 +111,21 @@ content:
       - name: roles
         label: Role
         type: select
-        options: { multiple: true, values: [{ name: lead, label: Project lead }] }
+        options: { multiple: true, values: [{ value: lead, label: Project lead }] }
       - name: areas
         label: Works on
         type: select
         options:
           multiple: true
           values:
-            - { name: lab, label: Lab work }
-            - { name: modeling, label: Modeling }
-            - { name: funding, label: Funding }
-            - { name: outreach, label: Outreach }
-            - { name: design, label: Design }
-            - { name: drylab, label: Dry lab }
-            - { name: it, label: IT }
-            - { name: organisation, label: Organisation }
+            - { value: lab, label: Lab work }
+            - { value: modeling, label: Modeling }
+            - { value: funding, label: Funding }
+            - { value: outreach, label: Outreach }
+            - { value: design, label: Design }
+            - { value: drylab, label: Dry lab }
+            - { value: it, label: IT }
+            - { value: organisation, label: Organisation }
       - name: photo
         label: Portrait
         type: image

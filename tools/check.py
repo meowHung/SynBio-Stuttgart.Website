@@ -318,7 +318,7 @@ def check_apply_versions(contract):
 
 def check_cms():
     """.pages.yml (Pages CMS) repeats some lists of the data: the team's areas and roles, the
-    outreach kinds, the projects. They must agree, or the CMS offers a value
+    projects. They must agree, or the CMS offers a value
     the build stops on (or leaves one out). Needs PyYAML; skipped without it."""
     try:
         import yaml
@@ -332,7 +332,7 @@ def check_cms():
     def values(collection, field):
         for f in cms[collection]["fields"]:
             if f["name"] == field:
-                return {v["name"] if isinstance(v, dict) else v for v in f["options"]["values"]}
+                return {(v.get("value", v.get("name")) if isinstance(v, dict) else v) for v in f["options"]["values"]}
         return set()
 
     def compare(what, have, want):
@@ -344,9 +344,15 @@ def check_cms():
     compare("team roles", values("team", "roles"), set(team.get("roles", {})))
     slugs = {yaml.safe_load(p.read_text(encoding="utf-8"))["slug"] for p in (ROOT / "data" / "projects").glob("*.yml")}
     compare("outreach projects", values("outreach", "project"), slugs)
+    # the kind of event is free text (2026-12-04): every picture its words can choose must exist
     pictures = set(re.findall(r"^\[([a-z-]+)\]$", (ROOT / "templates" / "pixel-art.txt").read_text(encoding="utf-8"), re.M))
-    for kind in sorted(values("outreach", "type") - pictures):
-        add(".pages.yml", f'outreach kind "{kind}" has no pixel picture in templates/pixel-art.txt')
+    from generator.common import OUTREACH_WORDS
+    for picture in sorted({p for p, _ in OUTREACH_WORDS} | {"event"}) :
+        if picture not in pictures:
+            add("templates/pixel-art.txt", f'no pixel picture "{picture}" for the outreach log')
+    for f in cms["outreach"]["fields"]:
+        if f["name"] == "type" and f["type"] != "string":
+            add(".pages.yml", "outreach: the kind of event must stay free text (type: string)")
     for c in cms.values():
         if not (ROOT / c["path"]).is_dir():
             add(".pages.yml", f'{c["name"]}: folder {c["path"]} does not exist')

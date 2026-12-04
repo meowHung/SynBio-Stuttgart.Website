@@ -3,7 +3,7 @@ facts from data/ and fills its template. Plus overview.html, the list of every p
 
 import re
 
-from .common import ROOT, SITE, SRC, esc, fill, front_matter, r, read_yaml
+from .common import ROOT, SITE, SRC, esc, fill, front_matter, outreach_picture, r, read_yaml
 from .design import lettering_marks, logo_lettering
 from .parts import (contributor_items, current_of, form_html, gapify, go, icon, member_cards, shown,
                     para, t, write)
@@ -286,7 +286,7 @@ def outreach_section(events, number, flyer=None, zoom=None):
         rows.append(
             f'        <li class="log__row">\n'
             f'          {val("date", "log__date")}\n'
-            f'          {r.pixel_art(r.OUTREACH_PIXELS.get(e["type"], "school"))}\n'
+            f'          {r.pixel_art(outreach_picture(e.get("type")))}\n'
             f'          <div class="log__body"><h3>{esc(e["title"])}</h3>{val("place", "log__place")}'
             f'{val("text", "log__text")}</div>\n'
             + block

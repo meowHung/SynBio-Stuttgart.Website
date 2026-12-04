@@ -55,3 +55,24 @@ r.line_figure = lambda slug, caption="": ""                     # F20: line figu
 
 # outreach event types beyond B's four: an exchange with another iGEM team (2026-11-26)
 r.OUTREACH_PIXELS["exchange"] = "exchange"
+
+# Since 2026-12-04 the kind of event is free text (Hung: not limited to a fixed list; Pages CMS
+# dropdowns can't take new values). Its words choose the pixel picture; a kind no rule knows gets
+# the general event picture (a calendar page), never silently the school one.
+OUTREACH_WORDS = [
+    ("girls-day", ("girls",)),
+    ("school", ("school", "schule", "pupil", "class")),
+    ("study-day", ("study", "studien", "open day", "information day", "infotag")),
+    ("science-day", ("science", "wissenschaft", "fair", "museum", "festival")),
+    ("exchange", ("exchange", "meetup", "meet-up", "igem", "team", "conference", "jamboree")),
+]
+
+
+def outreach_picture(kind):
+    k = str(kind or "").strip().lower()
+    if k in r.OUTREACH_PIXELS:                 # the old keys (school, girls-day, …)
+        return r.OUTREACH_PIXELS[k]
+    for picture, words in OUTREACH_WORDS:
+        if any(w in k for w in words):
+            return picture
+    return "event"
