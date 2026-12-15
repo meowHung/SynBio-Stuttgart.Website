@@ -1,10 +1,10 @@
-name: 'Inigo Sanchez de Tagle'
+name: Inigo Sanchez de Tagle
 slug: member-22
-programme: 'Biochemistry, B.Sc.'
-semester: '3'
+programme: Chemical and Bioengineering, B.Sc.
+semester: 3
 areas:
-- funding
-- lab
-photo: null
+  - funding
+  - lab
 consent: true
 order: 24
+roles: []
