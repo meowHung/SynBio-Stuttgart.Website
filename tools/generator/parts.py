@@ -82,6 +82,7 @@ def base_page(site, *, title, description, base, body_class, content, nav_curren
     line = "".join(f"<span>{esc(x)}</span>" for x in site["footer_line"])
     page = fill(template, {
         "title": esc(title), "description": esc(description), "base": base,
+        "url": esc(site["url"].rstrip("/")), "preview_alt": esc(site["preview_alt"]),
         "body_class": f' class="{body_class}"' if body_class else "",
         "icons": (r.TEMPLATES / "icons.svg").read_text(encoding="utf-8").rstrip(),
         "nav": nav, "content": content, "address": address, "email": esc(site["email"]),

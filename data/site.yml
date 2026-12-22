@@ -1,5 +1,7 @@
 # Site-wide facts. Every page reads these; nothing here is repeated in layout code.
 name: SynBioTeam
+url: https://igem-stuttgart.de                       # the live address; link previews need it in full (no slash at the end)
+preview_alt: "SynBioTeam, Universität Stuttgart: The SynBio Team gives students the opportunity to carry out their own research project."   # says what assets/preview.png shows
 legal_name: SynBio-Team of the University of Stuttgart
 institute: Institute of Biomedical Genetics          # full English name (FUSION Q26)
 department: Department RNA-Biology & Bioinformatics

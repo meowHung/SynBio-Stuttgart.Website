@@ -152,6 +152,10 @@ def check_pages(contract):
                     add(rel, f"image from another server (privacy policy): {url[:60]}")
                 elif not target_of(page, html.unescape(url)).exists():
                     add(rel, f"missing image {url}")
+        og = re.search(r'<meta property="og:image" content="([^"]*)"', doc)      # messengers need the full address
+        own = re.match(r"https://[^/]+/(.+)", og.group(1)) if og else None
+        if not own or not (SITE / own.group(1)).is_file():
+            add(rel, f"link-preview image must be a full https:// address of a file in dist/: {og.group(1) if og else 'missing'}")
         ids = Counter(re.findall(r'\sid="([^"]+)"', doc))
         for i, n in ids.items():
             if n > 1:
