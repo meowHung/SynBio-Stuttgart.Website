@@ -1,4 +1,6 @@
 # Build the site and upload it to Strato (docs/TECH.md §5, way A).
+# Actions on Node.js 24 since 2026-12-22 (checkout v7, setup-python v7, upload-artifact v7,
+# download-artifact v8; their options checked against each version's action.yml).
 #
 #   push to main         build, all checks, upload, then check the live site from outside
 #   pull request         build and checks only: no upload, no secrets
@@ -28,9 +30,9 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -44,7 +46,7 @@ jobs:
 
       - name: Keep the built site for the upload
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -56,12 +58,19 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4         # for tools/dev/check_server.py
+      - uses: actions/checkout@v7         # for tools/dev/check_server.py
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist/
+
+      - name: The built site is complete
+        # the upload below deletes what is missing; without .htaccess the server rules (headers,
+        # redirects, the .git and mail-config blocks) would be gone. Stop instead.
+        run: |
+          test -f dist/.htaccess || { echo "dist/.htaccess is missing: nothing uploaded"; exit 1; }
+          test -f dist/index.html || { echo "dist/index.html is missing: nothing uploaded"; exit 1; }
 
       - name: SSH key and the server's fingerprint
         env:
