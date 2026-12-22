@@ -26,8 +26,8 @@ require __DIR__ . '/lib/PHPMailer/Exception.php';
 require __DIR__ . '/lib/PHPMailer/PHPMailer.php';
 require __DIR__ . '/lib/PHPMailer/SMTP.php';
 
-const RATE_LIMIT   = 100;        // messages per visitor ...
-const RATE_WINDOW  = 0;     // ... per hour
+const RATE_LIMIT   = 10;        // messages per visitor ...
+const RATE_WINDOW  = 3600;     // ... per hour
 const MAX_UPLOAD   = 10485760; // 10 MB
 const UPLOAD_TYPES = ['pdf', 'doc', 'docx', 'odt', 'txt', 'jpg', 'jpeg', 'png'];
 const SENT_PAGE    = 'email-sent.html';
