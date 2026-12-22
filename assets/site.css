@@ -599,6 +599,7 @@ h3 { font-size: var(--t-h3); line-height: 1.25; font-weight: 600; letter-spacing
     16px 100%, 16px calc(100% - 8px), 8px calc(100% - 8px), 8px calc(100% - 16px), 0 calc(100% - 16px),
     0 16px, 8px 16px, 8px 8px, 16px 8px);
 }
+.contributor-logo .label { color: var(--logo-plate-ink); }   /* a category in place of a logo: the plate is light in both themes */
 .contributor-logo img { max-height: 44px; max-width: 70%; width: auto; }
 :root[data-theme="dark"] { --contributor-plate: color-mix(in srgb, var(--logo-plate) 86%, var(--paper)); }
 @media (prefers-color-scheme: dark) {
