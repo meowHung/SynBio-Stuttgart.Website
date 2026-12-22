@@ -198,9 +198,13 @@ def render_project(site, project, previous, following, partials):
                     + "\n".join("        " + line for line in sec["html"])
                     + "\n      </div>\n    </div>\n  </section>")
         entries.append(build)
-    # outreach log only for events with a real date (F33)
+    # outreach log only for events with a real date (F33); an empty date from Pages CMS counts as none
+    # (2026-12-22: the CMS form promises "An event without a date is not shown")
+    def dated(e):
+        d = str(e.get("date") or "").strip()
+        return bool(d) and not d.startswith("[")
     events = [e for e in read_yaml(r.DATA / "outreach.yml")
-              if e["project"] == project["slug"] and not str(e.get("date", "")).startswith("[")
+              if e["project"] == project["slug"] and dated(e)
               and not e.get("hidden")]      # hidden: true keeps an event in the data but off the site (Hung, 2026-12-01)
     if events:
         at = next((i for i, s in enumerate(sections) if s["label"] == "Next"), len(entries))
