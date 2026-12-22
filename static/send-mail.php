@@ -11,8 +11,8 @@
  * 3. Answers with JSON when the page sends the form in the background (fetch);
  *    without JavaScript it redirects to email-sent.html or back to the form.
  *
- * Mail goes through STRATO SMTP with PHPMailer. Settings live in mail-config.php,
- * best outside the web folder (it is looked for here and up to two folders above).
+ * PHPMailer sends the mails through the mail server named in mail-config.php. That file is
+ * best kept outside the web folder (it is looked for here and up to two folders above).
  *
  * The labels below are the ones on the pages: they appear in the error messages
  * ("Last name is missing") and in the mail to the team. tools/check.py compares the
