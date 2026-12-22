@@ -33,8 +33,8 @@ GLYPH_ARROWS = re.compile(r"[→►▶]|──|&rarr;|&#9662;")
 LEFTOVERS = re.compile(r"\bwf-|wireframe|--wf|\bpill\b|Share Tech|Plus Jakarta|Space Grotesk|JetBrains|#8E82FE|#7B6EED|#6455DC", re.I)
 GERMAN = ["Tag der Wissenschaft", "Studieninfotag", "Netzwerk Bioverfahrenstechnik"]
 
-# Newsletter text is the writers' own: exclamation marks, the banned words and emoji are only
-# noted there and never stop the build (Hung, 2026-12-22; ANTIPATTERNS §8). It shows on the
+# Newsletter text is the writers' own: exclamation marks, the banned words, emoji, typed arrows and
+# dots or bullets are only noted there and never stop the build (Hung, 2026-12-22; ANTIPATTERNS §8). It shows on the
 # issue pages and as rows in the news list and on the home page.
 NEWS_ROW = re.compile(r'<li class="log__row news-row\b.*?</li>', re.S)
 
@@ -45,8 +45,9 @@ def add(page, what):
     findings.append(f"{page}: {what}")
 
 
-def check_wording(text, report):
-    """Exclamation marks, banned words and emoji; report(message) for each."""
+def check_wording(doc, report):
+    """Exclamation marks, banned words, emoji, dots or bullets and typed arrows; report(message) for each."""
+    text = visible_text(doc)
     for m in BANNED.finditer(text):
         ctx = text[max(0, m.start() - 40): m.end() + 40]
         if not any(ok in ctx for ok in BANNED_OK):
@@ -56,6 +57,10 @@ def check_wording(text, report):
             report(f'exclamation mark: "…{m.group(0).strip()[-50:]}"')
     if EMOJI.search(text):
         report("emoji")
+    if re.search(r"[·•]", text):
+        report("middle dot or bullet used as separator")
+    if GLYPH_ARROWS.search(re.sub(r"<(script|style)\b.*?</\1>", "", doc, flags=re.S)):
+        report("text-glyph arrow")
 
 
 def target_of(page, path):
@@ -112,13 +117,9 @@ def check_pages(contract):
         # gap markers and the placeholders of the mockup ([Name], [Study programme], …): the live build stops on any
         gaps[rel] = len(re.findall(r"\[(?:GAP|VERIFY|Name|Study programme|Advisor|Role|Institute|Placeholder|Mockup)\b", text))
         if rel.startswith("news/"):                                # an issue: noted, never blocking
-            check_wording(text, lambda what: notes.append(f"{rel}: {what}"))
+            check_wording(doc, lambda what: notes.append(f"{rel}: {what}"))
         else:
-            check_wording(visible_text(NEWS_ROW.sub(" ", doc)), lambda what: add(rel, what))
-        if re.search(r"[·•]", text):
-            add(rel, "middle dot or bullet used as separator")
-        if GLYPH_ARROWS.search(re.sub(r"<(script|style)\b.*?</\1>", "", doc, flags=re.S)):
-            add(rel, "text-glyph arrow")
+            check_wording(NEWS_ROW.sub(" ", doc), lambda what: add(rel, what))
         if re.search(r'\sstyle="', doc):
             add(rel, "inline style attribute")
         tags = " ".join(re.findall(r"<[^>]+>", doc))           # class names and attributes, not visible text
