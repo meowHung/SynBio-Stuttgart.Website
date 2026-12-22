@@ -112,15 +112,14 @@ def logo_size(svg, height=44):
 
 
 def contributor_items(contributors, cta=None):
+    """The contributors: logo (or, for a person or a company without one, the category),
+    name and category. No links to their websites (Hung, 2026-12-22: only the logo stays)."""
     items = []
     for s in contributors:
         if s.get("individual") or not s.get("logo"):
             # a person, or a company without a logo (optional in Pages CMS): the category on the plate
             plate = f'<div class="contributor-logo"><span class="label">{esc(s["category"])}</span></div>'
             body = f'<div><h3>{esc(s["name"])}</h3></div>'
-            link = ""
-            if not s.get("individual") and s.get("url"):
-                link = "\n            " + go(f'Visit {s.get("short") or s["name"]}', s["url"], "arrow-up-right")
         else:
             # a bare file name is in images/contributors/; a CMS upload is /media/contributors/<file>
             logo = str(s["logo"])
@@ -133,9 +132,7 @@ def contributor_items(contributors, cta=None):
             plate = (f'<div class="contributor-logo"><img src="/{esc(address)}" '       # made relative per page (from_root)
                      f'alt="{esc(s["name"])} logo" width="{w}" height="{h}" loading="lazy"></div>')
             body = f'<div><h3>{esc(s["name"])}</h3><p class="label">{esc(s["category"])}</p></div>'
-            # the website is optional in Pages CMS (2026-12-22: a save without it stopped every build)
-            link = ("\n            " + go(f'Visit {s.get("short") or s["name"]}', s["url"], "arrow-up-right")) if s.get("url") else ""
-        items.append(f"          <li>\n            {plate}\n            {body}{link}\n          </li>")
+        items.append(f"          <li>\n            {plate}\n            {body}\n          </li>")
     if cta:
         items.append(f'          <li class="contributor-cta">\n            <div class="contributor-logo">{go(cta["label"], cta["href"])}</div>\n          </li>')
     return "\n".join(items)

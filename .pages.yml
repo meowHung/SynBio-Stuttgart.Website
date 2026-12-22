@@ -151,23 +151,18 @@ content:
       primary: name
     fields:
       - { name: name, label: Name, type: string, required: true }
-      - { name: short, label: Short name for the link (optional), type: string }
       - name: category
         label: What they contribute
         type: string
         required: true
         description: For example "Chemicals & Lab Supplies"
-      - name: url
-        label: Website
-        type: string
-        pattern: { regex: "^https?://", message: "Start with https://" }
       - name: logo
         label: Logo
         type: image
         description: SVG if possible, in the original colours.
         options: { path: media/contributors, extensions: [svg, png, jpg, jpeg] }
       - name: individual
-        label: A person, not a company (no logo, no link)
+        label: A person, not a company (no logo)
         type: boolean
         default: false
       - { name: order, label: Position in the list, type: number, required: true }
