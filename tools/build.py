@@ -65,7 +65,34 @@ def readable_for_the_server():
         p.chmod(0o755 if p.is_dir() else 0o644)
 
 
+def check_files_readable():
+    """Before building: every news issue's top part and every data file must be valid YAML.
+    A broken one (a missing quotation mark, a wrong indent) used to stop the build with a
+    message that named no file; people edit these on GitHub and in Pages CMS (2026-12-22)."""
+    import yaml
+    problems = []
+    for path in sorted((SRC / "content" / "news").glob("*.md")) + sorted((SRC / "data").rglob("*.yml")):
+        text = path.read_text(encoding="utf-8")
+        start = 0
+        if path.suffix == ".md":
+            if not text.startswith("---\n") or "\n---\n" not in text[4:]:
+                problems.append(f"{path.relative_to(SRC)}: the top part must start and end with a line '---'")
+                continue
+            text, start = text[4:text.index("\n---\n", 4)], 1      # line 1 is the opening '---'
+        try:
+            yaml.safe_load(text)
+        except yaml.YAMLError as e:
+            mark = getattr(e, "problem_mark", None)
+            where = f" at line {mark.line + 1 + start} or just before" if mark else ""
+            problems.append(f"{path.relative_to(SRC)}: this file can't be read{where} "
+                            f"({getattr(e, 'problem', None) or e}); often a missing or extra "
+                            f"quotation mark, or a wrong indent")
+    if problems:
+        raise SystemExit("\n".join(problems))
+
+
 def main():
+    check_files_readable()
     if SITE.exists():
         shutil.rmtree(SITE)
     shutil.copytree(SRC / "assets", SITE / "assets", ignore=shutil.ignore_patterns(".DS_Store"))

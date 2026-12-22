@@ -284,6 +284,56 @@ def check_news_sources():
                 f"start the issue with a heading (\"{before[0][:50]}\")")
 
 
+PLACEHOLDER = re.compile(r"\[([^\]\n]+)\](?!\()")        # [anything], but not a Markdown link [text](url)
+
+
+def check_placeholders():
+    """Text in square brackets in what people write (news issues; outreach, team and
+    contributor entries) is an unfilled placeholder, like "[title of the issue]" in the
+    newsletter template. The page check only knows [GAP:, [VERIFY: and a few mockup words,
+    so such a placeholder would go live (found 2026-12-22). Live build only: the preview
+    may show them. Returns the findings for main() to add when --live."""
+    out = []
+
+    def walk(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, dict):
+            for v in value.values():
+                yield from walk(v)
+        elif isinstance(value, list):
+            for v in value:
+                yield from walk(v)
+
+    try:
+        import yaml
+    except ImportError:
+        return out
+    sources = [p for p in sorted((ROOT / "content" / "news").glob("*.md")) if not p.name.startswith("_")]
+    for folder in ("outreach", "team", "contributors"):
+        sources += [p for p in sorted((ROOT / "data" / folder).glob("*.yml")) if not p.name.startswith("_")]
+    for path in sources:
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".md":
+            front = re.match(r"---\n(.*?)\n---\n", text, re.S)
+            data = yaml.safe_load(front.group(1)) if front else {}
+            strings = list(walk(data)) + [text[front.end():] if front else text]
+        else:
+            data = yaml.safe_load(text) or {}
+            # entries that never reach a page may keep their notes: a hidden or undated event,
+            # a member without consent
+            folder = path.parent.name
+            if folder == "outreach" and (data.get("hidden") or not str(data.get("date") or "").strip()):
+                continue
+            if folder == "team" and not data.get("consent"):
+                continue
+            strings = list(walk(data))
+        for s in strings:
+            for m in PLACEHOLDER.finditer(s):
+                out.append((f"{path.relative_to(ROOT)}", f'placeholder in square brackets: "{m.group(0)[:60]}" (replace it before publishing)'))
+    return out
+
+
 def check_apply_versions(contract):
     """The three versions of Join's section 02 (content/apply/*.yml): the one chosen in
     join.md must exist, and every version with a form must match send-mail.php (fields in
@@ -389,6 +439,8 @@ def main():
         for page, n in sorted(gaps.items()):
             if n:
                 add(page, f"{n} gap/verify marker{'s' if n > 1 else ''}: the live site must not show them")
+        for source, message in check_placeholders():
+            add(source, message)
     for f in findings:
         print(f)
     print(f"\n{len(pages)} pages, {len(findings)} findings")
