@@ -214,7 +214,30 @@ def write_design(projects):
                 css.write(f'.theme-{p["slug"]} {{ {" ".join(decl)} }}\n')
         css.write(rim_tokens(projects))
     tokens.unlink()
-    r.write_favicon(SITE / "assets" / "favicon.svg")
+    write_favicon(SITE / "assets" / "favicon.svg")
+
+
+def write_favicon(out_path):
+    """assets/favicon.svg (DESIGN §9b): the logo pictogram on a paper tile with stepped corners.
+    Search engines keep one picture for light and dark pages, and there an ink ring without a
+    ground disappears on dark (Google, 2026-12-22). In a dark browser tab the tile goes away and
+    the ring turns light and larger. Square, as Google asks. favicon.ico is the light version
+    (tools/dev/favicon_ico.py in the notes folder)."""
+    ring, piece = r.logo_parts()
+    side, x, y = 312, 1309, 126.5                    # the tile, centred on the pictogram (logo units)
+    s = side / 16                                    # one step
+    corner = [(0, 2), (1, 2), (1, 1), (2, 1), (2, 0)]
+    pts = (corner + [(16 - b, a) for a, b in [(0, 2), (1, 2), (1, 1), (2, 1), (2, 0)]]
+           + [(16 - a, 16 - b) for a, b in corner] + [(b, 16 - a) for a, b in corner])
+    tile = " ".join(f"{x + a * s:g},{y + b * s:g}" for a, b in pts)
+    out_path.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x} {y} {side} {side}">'
+        '<style>.t{fill:#F4F3EE}.r{fill:#131613}.p{fill:#9588FC}'
+        f'@media (prefers-color-scheme:dark){{.t{{display:none}}.r{{fill:#ECEBE4}}'
+        f'.m{{transform-origin:{x + side / 2:g}px {y + side / 2:g}px;transform:scale(1.18)}}}}</style>'
+        f'<polygon class="t" points="{tile}"/>'
+        '<g class="m"><g transform="translate(0,567) scale(0.1,-0.1)">'
+        f'<path class="r" d="{ring}"/><path class="p" d="{piece}"/></g></g></svg>\n', encoding="utf-8")
 
 
 def hash_stylesheet():
