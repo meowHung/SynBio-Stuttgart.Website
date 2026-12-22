@@ -167,11 +167,29 @@ function megabytes($bytes)
     return rtrim(rtrim(number_format($bytes / 1048576, 1), '0'), '.') . ' MB';
 }
 
+/* The files that count a visitor's messages (see rateLimited) */
+function countFile($name)
+{
+    return rtrim(sys_get_temp_dir(), '/') . '/synbio-contact-' . $name;
+}
+
+/* Delete the count files whose last message is more than an hour old (privacy policy, section 6).
+   Runs whenever this script is called, so also for bots and incomplete forms. */
+function deleteOldCounts()
+{
+    foreach (glob(countFile('*')) ?: [] as $file) {
+        $time = @filemtime($file);
+        if ($time !== false && $time <= time() - RATE_WINDOW) {
+            @unlink($file);
+        }
+    }
+}
+
 /* Simple limit per visitor. Only a hash of the IP address is stored, for one hour. */
 function rateLimited()
 {
     $ip = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : 'unknown';
-    $file = rtrim(sys_get_temp_dir(), '/') . '/synbio-contact-' . hash('sha256', $ip . __FILE__);
+    $file = countFile(hash('sha256', $ip . __FILE__));
     $now = time();
     $times = [];
     if (is_file($file)) {
@@ -202,6 +220,8 @@ function newMailer($config)
     $mail->isHTML(false);
     return $mail;
 }
+
+deleteOldCounts();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Allow: POST');
